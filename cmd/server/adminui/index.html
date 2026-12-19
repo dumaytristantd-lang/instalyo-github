@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-key" content="__LOCAL_KEY__">
+<title>Instalyo Admin</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--accent:#b8f5d0;--dark:#0b0b0b;--hl:#2bbf6a;--bg:#f6f6f4;--card:#fff;--ink:#0b0b0b;--soft:#5f5f5f;--line:#e4e4e0;--bad:#d64545;--warn:#c98a00}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--dark);color:#eee;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Segoe UI",sans-serif;padding:4px 8px 18px}
+.logo{width:28px;height:28px;border-radius:8px;background:#fff;display:grid;place-items:center}.logo i{width:11px;height:11px;border-radius:3px;background:var(--accent);display:block}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#cfcfcf;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:15px}
+nav button:hover{background:#1c1c1c;color:#fff}
+nav button[aria-current=true]{background:var(--accent);color:#0b0b0b;font-weight:600}
+nav .badge{margin-left:auto;background:#e8453c;color:#fff;border-radius:99px;font-size:12px;padding:0 7px;font-weight:600}
+aside .conn{margin-top:auto;font-size:12px;color:#9a9a9a;padding:8px;word-break:break-all}
+aside .conn b{display:block;color:#ddd;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:6px}.dot.ok{background:var(--hl)}.dot.bad{background:var(--bad)}
+main{padding:28px 32px 60px;max-width:1200px;width:100%}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.head h1{font-size:28px}
+.head .sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:18px;margin-bottom:12px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.g2,.g3,.g4{grid-template-columns:1fr}main{padding:20px 16px}}
+.kpi b{display:block;font-size:32px;font-weight:700;line-height:1.1}.kpi span{color:var(--soft);font-size:13px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--dark);color:#fff;min-height:40px}
+.btn.mint{background:var(--accent);color:#0b0b0b}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff;border:1px solid #f0c5c5;color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}.btn.sm{padding:6px 10px;min-height:32px;font-size:13px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:14px}
+label.f small{font-weight:400;color:var(--soft)}
+.f input:not([type=checkbox]):not([type=color]):not([type=range]),.f select,.f textarea{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;min-height:40px;font-weight:400}
+.f textarea{min-height:70px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--dark)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--soft);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:#fafaf7}
+.scroll{overflow-x:auto}
+.av{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:1px 8px;background:#eee;white-space:nowrap}
+.pill.ok{background:#dcf5e6;color:#11633a}.pill.bad{background:#fde2e2;color:#9b1c1c}.pill.warn{background:#fff1cc;color:#7a5200}
+.muted{color:var(--soft)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--dark);color:#fff;padding:12px 16px;border-radius:12px;max-width:420px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+.toast.show{display:block}.toast.err{background:var(--bad)}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;justify-content:flex-end;z-index:40}
+.drawer.show{display:flex}
+.drawer .panel{background:#fff;width:min(560px,100%);height:100%;overflow:auto;padding:24px;display:grid;gap:14px;align-content:start}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--soft)}
+.bars i{display:block;width:100%;background:var(--accent);border-radius:5px 5px 0 0;min-height:2px}
+.prog{height:8px;background:#eee;border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--hl);width:0}
+.st li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.st{padding:0;margin:0}.st b{min-width:230px}
+.prev{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.prev .h{padding:26px}.prev h3{font-size:26px;margin-bottom:8px}
+.prev .b{padding:16px 26px;display:flex;gap:10px;flex-wrap:wrap;background:#fff}
+.prev .c{padding:10px 14px;display:flex;gap:8px;align-items:center;background:#fafafa}
+.req{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fff}
+.req .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.req p{margin:8px 0}
+.picks{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px}
+.picks label{display:flex;gap:8px;align-items:center;padding:4px 6px;font-size:14px;cursor:pointer}
+.login{max-width:520px;margin:60px auto}
+code{background:#f0f0ec;border-radius:5px;padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app" id="app" hidden>
+  <aside>
+    <div class="brand"><span class="logo"><i></i></span>Instalyo Admin</div>
+    <nav id="nav"></nav>
+    <div class="conn"><span class="dot" id="connDot"></span><b id="connSrv"></b><span id="connInfo"></span></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="login" id="login" hidden>
+  <div class="card">
+    <h1 style="font-size:26px;margin-bottom:6px">Connexion au serveur</h1>
+    <p class="muted">Indiquez l'adresse de votre site Instalyo et le jeton administrateur affiché au premier démarrage du serveur.</p>
+    <div class="grid">
+      <label class="f">Adresse du serveur<input id="lgSrv" placeholder="https://instalyo.com" autocomplete="url"></label>
+      <label class="f">Jeton administrateur<input id="lgTok" type="password" autocomplete="off" placeholder="Collez le jeton ici"></label>
+      <button class="btn mint" id="lgGo" type="button">Se connecter</button>
+      <p class="muted" id="lgMsg" role="status" style="margin:0"></p>
+      <p class="muted" style="margin:0;font-size:13px">Le jeton est chiffré avec votre compte Windows et n'est jamais envoyé ailleurs qu'à votre serveur, en HTTPS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="admin.js"></script>
+</body>
+</html>

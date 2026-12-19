@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalyo</title>
+<meta name="description" content="Installez tous vos logiciels Windows en une fois : cochez-les, téléchargez un seul installateur, et Instalyo installe la dernière version stable de chacun via winget, Chocolatey ou le site officiel.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instalyo : tous vos logiciels, un seul installateur">
+<meta property="og:description" content="Cochez vos logiciels Windows préférés et installez-les tous d'un coup, en dernière version stable.">
+<meta name="theme-color" content="#b8f5d0">
+<meta name="robots" content="index, follow">
+<meta name="claude:search" content="Instalyo est un site pour installer plusieurs logiciels Windows d'un coup, comme Ninite. On coche des logiciels dans un catalogue par catégories ou des packs, puis on les installe en dernière version stable avec un installateur .exe (winget ou Chocolatey), une commande à copier ou les liens des sites officiels. Une page permet de proposer un logiciel. Design noir et blanc avec un vert menthe.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontLink" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--accent:#b8f5d0;--dark:#0b0b0b;--hl:var(--hl);--r:14px;--bw:1px;--hf:"Space Grotesk";--bg:light-dark(#fff,var(--dark));--ink:light-dark(var(--dark),#f4f4f4);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e6e6e6,#262626);--card:light-dark(#fafafa,#141414);--onMint:#0b0b0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:var(--hf),Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.logo i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:block}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover{background:var(--card)}
+nav a.cta{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){nav a:not(.cta){display:none}}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#top"><span class="logo"><i></i></span><span id="brandName">instalyo</span></a>
+  <nav>
+    <a href="#logiciels">Logiciels</a>
+    <a href="#packs">Packs</a>
+    <a href="#fonctionnement">Comment ça marche</a>
+    <a class="cta" href="#demande">Proposer un logiciel</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hero .l{background:var(--accent);color:var(--onMint);padding:56px max(20px,calc((100vw - 1240px)/2 + 20px)) 56px;padding-right:40px}
+.hero h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.02em}
+.hero p{font-size:18px;max-width:34em;margin:18px 0 26px}
+.search{display:flex;background:#fff;border:2px solid var(--dark);border-radius:12px;overflow:hidden;max-width:520px}
+.search input{flex:1;border:0;padding:14px 16px;font-size:17px;background:transparent;color:#0b0b0b;outline:none}
+.search span{padding:14px 16px;font-size:14px;color:#555;white-space:nowrap}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--hf),Inter,sans-serif;font-size:34px;line-height:1}
+.stats small{font-size:14px}
+.hero .r{padding:40px 32px;display:flex;align-items:center;justify-content:center}
+.win{width:100%;max-width:460px;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:0 20px 50px -20px rgba(0,0,0,.25);overflow:hidden;font-size:14px}
+.win .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.win .bar span{margin-left:8px;color:var(--soft);font-size:13px}
+.win ul{list-style:none;margin:0;padding:10px 14px 16px}
+.win li{display:flex;align-items:center;gap:10px;padding:7px 0}
+.win li em{font-style:normal;margin-left:auto;color:var(--soft);font-size:13px}
+.win li em.ok{color:#1f9d55;font-weight:600}
+.win .prog{height:6px;background:var(--line);margin:0 14px 16px;border-radius:9px;overflow:hidden}
+.win .prog i{display:block;height:100%;width:62%;background:var(--hl)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .l{padding:40px 20px}.hero .r{padding:28px 20px}}
+</style>
+<section class="hero" id="top">
+  <div class="l">
+    <h1 id="heroTitle">Tous vos logiciels.<br>Un seul installateur.</h1>
+    <p id="heroText">Cochez ce dont vous avez besoin, puis installez tout d'un coup avec notre .exe, avec Chocolatey ou depuis les sites officiels. Toujours la dernière version stable.</p>
+    <label class="search" for="q"><input id="q" type="search" placeholder="Chercher : VLC, Discord, Python…" autocomplete="off"><span id="qcount"></span></label>
+    <div class="stats"><div><b id="stApps">0</b><small>logiciels</small></div><div><b id="stCats">0</b><small>catégories</small></div><div><b>3</b><small>façons d'installer</small></div></div>
+  </div>
+  <div class="r" aria-hidden="true">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>Instalyo — installation</span></div>
+      <ul id="demo"></ul>
+      <div class="prog"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:56px 0}
+.sec h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
+.sec .sub{color:var(--soft);margin:10px 0 24px;max-width:46em}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pack{text-align:left;border:var(--bw) solid var(--line);background:var(--card);border-radius:var(--r);padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.pack:hover{border-color:var(--ink)}
+.pack h3{font-size:20px}
+.pack p{margin:0;color:var(--soft);font-size:14px}
+.pack .ic{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:10px}
+.pack .av{width:28px;height:28px;font-size:12px;border-radius:7px}
+.pack.on{background:var(--accent);color:var(--onMint);border-color:var(--dark)}
+.pack.on p{color:#2c2c2c}
+</style>
+<section class="sec" id="packs"><div class="wrap">
+  <h2>Packs prêts à l'emploi</h2>
+  <p class="sub">Un clic pour cocher un ensemble de logiciels. Vous pouvez ensuite en ajouter ou en retirer.</p>
+  <div class="packs" id="packList"></div>
+</div></section>
+
+<style>
+#logiciels{border-top:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.chip{flex:none;border:var(--bw) solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:500;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.6;margin-left:4px}
+.cat h3{font-size:22px;margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
+.cat h3 small{font:500 14px Inter;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.app{display:flex;align-items:center;gap:12px;padding:10px 12px;border:var(--bw) solid var(--line);border-radius:var(--r);cursor:pointer;background:var(--bg);min-height:60px;user-select:none}
+.app:hover{border-color:var(--soft)}
+.app input{position:absolute;opacity:0;pointer-events:none}
+.app .box{flex:none;width:22px;height:22px;border:2px solid var(--soft);border-radius:6px;display:grid;place-items:center}
+.app.on{border-color:var(--ink);background:var(--card)}
+.app.on .box{background:var(--ink);border-color:var(--ink)}
+.app.on .box::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.app:has(input:focus-visible){outline:3px solid var(--hl)}
+.av img{width:100%;height:100%;object-fit:contain;border-radius:inherit;background:#fff}
+.av{flex:none;overflow:hidden;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 14px var(--hf),Inter,sans-serif;color:#fff}
+.app b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.app span.d{display:block;font-size:13px;color:var(--soft);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .v{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:4px;color:var(--soft);font-weight:500;vertical-align:1px}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--soft)}
+.empty a{color:var(--ink);font-weight:600}
+</style>
+<section class="sec" id="logiciels"><div class="wrap">
+  <h2>Le catalogue</h2>
+  <p class="sub">Chaque logiciel est disponible via winget (Microsoft), Chocolatey ou son site officiel. Le numéro affiché est la dernière version stable connue du catalogue ; l'installation va toujours chercher la plus récente.</p>
+  <div class="chips" id="chips" role="toolbar" aria-label="Catégories"></div>
+  <div id="catalog"><div class="empty">Chargement du catalogue…</div></div>
+</div></section>
+
+<style>
+#fonctionnement{background:var(--dark);color:#f4f4f4}
+#fonctionnement .sub{color:#a3a3a3}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.step{border:var(--bw) solid #2a2a2a;border-radius:var(--r);padding:22px}
+.step b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent);color:#0b0b0b;font:700 18px var(--hf),Inter,sans-serif;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;color:#bdbdbd;font-size:15px}
+.faq{margin-top:34px;display:grid;gap:8px;max-width:820px}
+.faq details{border:var(--bw) solid #2a2a2a;border-radius:var(--r);padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:#bdbdbd;margin:10px 0 0;font-size:15px}
+</style>
+<section class="sec" id="fonctionnement"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <p class="sub">Instalyo s'appuie sur winget (le gestionnaire de paquets de Windows) et sur Chocolatey. Les deux téléchargent les installateurs depuis les serveurs officiels des éditeurs.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Cochez</h3><p>Choisissez vos logiciels dans le catalogue ou partez d'un pack.</p></div>
+    <div class="step"><b>2</b><h3>Téléchargez</h3><p>Choisissez la méthode : notre .exe (winget puis Chocolatey), Chocolatey seul, ou les liens des sites officiels.</p></div>
+    <div class="step"><b>3</b><h3>Lancez</h3><p>Il demande les droits une fois, installe ou met à jour chaque logiciel vers sa dernière version stable.</p></div>
+  </div>
+  <div class="faq">
+    <details><summary>Est-ce que ça marche sur mon PC ?</summary><p>Oui sur Windows 10 (version 1809 ou plus) et Windows 11. Si winget manque, l'installateur vous indique comment ajouter « App Installer » depuis le Microsoft Store.</p></details>
+    <details><summary>Et si un logiciel est déjà installé ?</summary><p>Il est mis à jour vers la dernière version stable, ou signalé « déjà à jour ».</p></details>
+    <details><summary>Est-ce vraiment la dernière version ?</summary><p>Oui. winget et Chocolatey installent toujours la version la plus récente publiée, en ignorant les bêtas et préversions. Le numéro affiché sur le site sert de repère et peut avoir quelques jours de retard.</p></details>
+    <details><summary>Quelle méthode choisir ?</summary><p>« Automatique » convient à presque tout le monde : winget d'abord, Chocolatey si besoin. « Chocolatey » installe Chocolatey s'il manque. « Sites officiels » vous donne simplement les liens de téléchargement des éditeurs.</p></details>
+    <details><summary>D'où viennent les fichiers ?</summary><p>Des serveurs officiels des éditeurs, via les dépôts winget (Microsoft) et Chocolatey, ou directement depuis leur site. Instalyo n'héberge aucun installateur et n'ajoute rien.</p></details>
+    <details><summary>Pourquoi Windows affiche un avertissement ?</summary><p>Un nouveau programme non encore reconnu par SmartScreen peut afficher « Windows a protégé votre ordinateur ». Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p></details>
+  </div>
+</div></section>
+
+<style>
+#demande .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){#demande .two{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px;border:var(--bw) solid var(--line);border-radius:var(--r);padding:22px;background:var(--card)}
+label.f{display:grid;gap:6px;font-weight:500;font-size:15px}
+label.f small{color:var(--soft);font-weight:400}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f input,.f select,.f textarea{font-size:16px;padding:12px 14px;border:var(--bw) solid var(--line);border-radius:calc(var(--r)*.7);background:var(--bg);min-height:46px}
+.f textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:calc(var(--r)*.85);padding:14px 20px;font-weight:600;cursor:pointer;min-height:48px;background:var(--ink);color:var(--bg);font-size:16px}
+.btn.mint{background:var(--accent);color:var(--onMint)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:14px;padding:12px 14px;border-radius:10px;display:none}
+.note.show{display:block}
+.note.ok{background:var(--accent);color:var(--onMint)}
+.note.err{background:light-dark(#ffe1dc,#3a1612)}
+.why{display:grid;gap:14px}
+.why div{display:flex;gap:12px}
+.why b{flex:none;width:10px;height:10px;border-radius:3px;background:var(--hl);margin-top:8px}
+.reqs{margin-top:28px}
+.reqs h3{font-size:20px;margin-bottom:10px}
+.req{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.req span{color:var(--soft);font-size:13px}
+.req button{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;min-height:36px}
+</style>
+<section class="sec" id="demande"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>Il vous manque un logiciel ?</h2>
+      <p class="sub">Proposez-le ici. Chaque demande est vérifiée puis ajoutée au catalogue si le logiciel est disponible dans winget ou Chocolatey.</p>
+      <div class="why">
+        <div><b></b><p style="margin:0">Indiquez le site officiel : il sert à vérifier qu'il s'agit du bon éditeur.</p></div>
+        <div><b></b><p style="margin:0">Pas de logiciels piratés, cracks ou versions modifiées.</p></div>
+        <div><b></b><p style="margin:0">Votre e-mail est obligatoire : il sert à confirmer la demande et à vous prévenir de l'ajout. Il n'est jamais affiché ni partagé.</p></div>
+      </div>
+      <div class="reqs" id="reqs" hidden><h3>Demandes reçues</h3><div id="reqList"></div></div>
+    </div>
+    <form id="reqForm" novalidate>
+      <label class="f">Nom du logiciel<input id="rName" required maxlength="80" placeholder="Ex. : Affinity Photo"></label>
+      <div class="note err" id="dupNote"></div>
+      <label class="f">Site officiel<input id="rUrl" type="url" required maxlength="200" placeholder="https://…"></label>
+      <label class="f">Catégorie<select id="rCat"></select></label>
+      <label class="f">Pourquoi l'ajouter ? <small>facultatif</small><textarea id="rWhy" maxlength="500" placeholder="À quoi il sert, qui l'utilise…"></textarea></label>
+      <label class="f">Votre e-mail<input id="rMail" type="email" required maxlength="120" placeholder="vous@exemple.fr" autocomplete="email"></label>
+      <label class="hp" aria-hidden="true">Ne pas remplir<input id="rSite" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" id="rSend" type="submit">Envoyer la demande</button>
+      <div class="note" id="rNote" role="status"></div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.dock .in{pointer-events:auto;border:var(--bw) solid #3a3a3a;max-width:900px;margin:0 auto;background:var(--dark);color:#fff;border-radius:var(--r);padding:12px 12px 12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .25s}
+.dock.show .in{transform:none}
+.dock .cnt{font:700 22px var(--hf),Inter,sans-serif;color:var(--accent)}
+.dock .lbl{font-size:14px;line-height:1.3;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .lbl small{display:block;color:#a3a3a3;overflow:hidden;text-overflow:ellipsis}
+.dock .clr{background:transparent;border:1px solid #333;color:#ddd;border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.dock .btn{white-space:nowrap}
+@media(max-width:520px){.dock .clr{display:none}.dock .btn{padding:12px 14px;font-size:15px}}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;place-items:center;padding:20px}
+.dlg.show{display:grid}
+.dlg .box2{background:var(--bg);border-radius:var(--r);max-width:460px;width:100%;padding:24px;display:grid;gap:12px}
+.dlg h3{font-size:24px}
+.dlg p{margin:0;color:var(--soft);font-size:15px}
+.dlg ol{margin:0;padding-left:20px;font-size:15px;display:grid;gap:4px}
+.get .box2{max-width:680px;max-height:calc(100vh - 40px);overflow:auto;gap:18px}
+.get h4{margin:0 0 8px;font:700 18px var(--hf),Inter,sans-serif}
+.get .x{justify-self:end;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--soft);min-width:44px;min-height:44px;margin:-12px -10px -16px 0}
+.modes{display:grid;gap:8px}
+.mode{display:flex;gap:12px;align-items:flex-start;border:var(--bw) solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer}
+.mode input{margin-top:4px;width:18px;height:18px;accent-color:var(--dark)}
+.mode:has(input:checked){border-color:var(--ink);background:var(--card)}
+.mode b{display:block;font-size:15px}.mode span{font-size:13px;color:var(--soft)}
+.cmd{max-height:200px;position:relative;background:var(--dark);color:#e8e8e8;border-radius:12px;padding:12px 90px 12px 14px;font:13px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin:0 0 8px}
+.cmd button{position:absolute;top:8px;right:8px;background:var(--accent);color:#0b0b0b;border:0;border-radius:8px;padding:6px 10px;font:600 13px Inter;cursor:pointer;min-height:32px}
+.cmdlbl{font-size:13px;color:var(--soft);margin:0 0 4px}
+.links{display:grid;gap:0;border-top:1px solid var(--line)}
+.links a{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;min-height:48px}
+.links a:hover{background:var(--card)}
+.links a small{color:var(--soft);font-variant-numeric:tabular-nums}
+.links a em{margin-left:auto;font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
+.warn{font-size:13px;color:var(--soft);margin:6px 0 0}
+</style>
+<footer><div class="wrap">
+  <span><b class="brand" style="font-size:16px" id="footName">instalyo</b> · installez vos logiciels Windows en une fois</span>
+  <span>Les marques citées appartiennent à leurs propriétaires respectifs.</span>
+</div></footer>
+
+<div class="dock" id="dock"><div class="in">
+  <span class="cnt" id="dCount">0</span>
+  <span class="lbl" id="dLbl">logiciel sélectionné<small id="dNames"></small></span>
+  <button class="clr" id="dClear" type="button">Tout décocher</button>
+  <button class="btn mint" id="dGo" type="button">Créer mon installateur</button>
+</div></div>
+
+<div class="dlg get" id="get" role="dialog" aria-modal="true" aria-labelledby="getT"><div class="box2">
+  <button class="x" id="getClose" type="button" aria-label="Fermer">×</button>
+  <h3 id="getT">Installer <span id="getN"></span></h3>
+  <section>
+    <h4>Avec l'installateur Instalyo</h4>
+    <div class="modes" role="radiogroup" aria-label="Méthode d'installation">
+      <label class="mode"><input type="radio" name="mode" id="mAuto" value="auto" checked><span><b>Automatique (recommandé)</b><span>winget d'abord, Chocolatey si un logiciel manque ou échoue.</span></span></label>
+      <label class="mode"><input type="radio" name="mode" id="mChoco" value="choco"><span><b>Chocolatey</b><span>Tout passe par Chocolatey, installé automatiquement s'il manque.</span></span></label>
+      <label class="mode"><input type="radio" name="mode" id="mWinget" value="winget"><span><b>winget uniquement</b><span>Le gestionnaire intégré à Windows 10 et 11.</span></span></label>
+    </div>
+    <p class="warn" id="modeWarn"></p>
+    <button class="btn mint" id="getExe" type="button" style="margin-top:10px;width:100%">Télécharger l'installateur .exe</button>
+  </section>
+  <section>
+    <h4>Ou en ligne de commande</h4>
+    <p class="cmdlbl">Chocolatey (PowerShell en administrateur)</p>
+    <pre class="cmd"><code id="cmdChoco"></code><button type="button" data-copy="cmdChoco">Copier</button></pre>
+    <p class="cmdlbl">winget</p>
+    <pre class="cmd"><code id="cmdWinget"></code><button type="button" data-copy="cmdWinget">Copier</button></pre>
+  </section>
+  <section>
+    <h4>Ou depuis les sites officiels</h4>
+    <div class="links" id="links"></div>
+  </section>
+</div></div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box2">
+  <h3 id="dlgT">Votre installateur est prêt</h3>
+  <p id="dlgP"></p>
+  <ol id="dlgSteps"></ol>
+  <button class="btn" id="dlgClose" type="button">Fermer</button>
+</div></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

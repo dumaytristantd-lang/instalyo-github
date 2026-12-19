@@ -1,0 +1,7 @@
+# fichiers locaux créés par l'administration sur votre PC (jamais publiés)
+data/config.json
+data/requests.json
+data/stats.json
+data/*.tmp
+_site/
+instalyo-server
