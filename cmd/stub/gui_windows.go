@@ -513,7 +513,7 @@ func (u *winUI) create(title, subtitle string, apps []App) {
 	u.title = u.child("STATIC", "Instalyo", ssLeft, 0, 24, 18, 500, 36, 0)
 	u.send(u.title, wmSetFont, u.fontTitle, 1)
 	u.subtitle = u.child("STATIC", title+" · "+subtitle, ssLeft, 0, 24, 58, 512, 22, 0)
-	u.step = u.child("STATIC", "Préparation…", ssLeft, 0, 24, 104, 512, 22, 0)
+	u.step = u.child("STATIC", tr("Préparation…", "Preparing…"), ssLeft, 0, 24, 104, 512, 22, 0)
 	u.send(u.step, wmSetFont, u.fontBold, 1)
 	u.prog = u.child("msctls_progress32", "", 0, 0, 24, 132, 512, 14, 0)
 	u.send(u.prog, pbmSetRange32, 0, uintptr(len(apps)))
@@ -523,7 +523,7 @@ func (u *winUI) create(title, subtitle string, apps []App) {
 	for i, c := range []struct {
 		t string
 		w int32
-	}{{"Logiciel", 250}, {"État", 236}} {
+	}{{tr("Logiciel", "App"), 250}, {tr("État", "Status"), 236}} {
 		col := lvColumn{mask: lvcfText | lvcfWidth, cx: u.s(c.w), pszText: w16(c.t)}
 		u.send(u.list, lvmInsertColW, uintptr(i), uintptr(unsafe.Pointer(&col)))
 	}
@@ -539,11 +539,11 @@ func (u *winUI) create(title, subtitle string, apps []App) {
 	for i, a := range apps {
 		it := lvItem{mask: lvifText | lvifImage, iItem: int32(i), pszText: w16(a.Name), iImage: int32(i)}
 		u.send(u.list, lvmInsertItemW, 0, uintptr(unsafe.Pointer(&it)))
-		u.setStatus(i, "En attente")
+		u.setStatus(i, tr("En attente", "Waiting"))
 	}
 
-	u.summary = u.child("STATIC", "Vous pouvez continuer à utiliser votre PC pendant l'installation.", ssLeft, 0, 24, 442, 380, 60, 0)
-	u.button = u.child("BUTTON", "Annuler", bsPush|wsTabStop, 0, 416, 446, 120, 34, idButton)
+	u.summary = u.child("STATIC", tr("Vous pouvez continuer à utiliser votre PC pendant l'installation.", "You can keep using your PC during the installation."), ssLeft, 0, 24, 442, 380, 60, 0)
+	u.button = u.child("BUTTON", tr("Annuler", "Cancel"), bsPush|wsTabStop, 0, 416, 446, 120, 34, idButton)
 
 	pShowWindow.Call(u.hwnd, 1)
 	pUpdateWindow.Call(u.hwnd)
@@ -577,13 +577,13 @@ func (u *winUI) Progress(done, total int) {
 func (u *winUI) Finish(summary string, ok bool) {
 	u.post(func() {
 		u.finished = true
-		step := "Installation terminée"
+		step := tr("Installation terminée", "Installation complete")
 		if !ok {
-			step = "Installation terminée, avec des points à vérifier"
+			step = tr("Installation terminée, avec des points à vérifier", "Installation complete, with items to check")
 		}
 		pSetWindowTextW.Call(u.step, uintptr(unsafe.Pointer(w16(step))))
 		pSetWindowTextW.Call(u.summary, uintptr(unsafe.Pointer(w16(summary))))
-		pSetWindowTextW.Call(u.button, uintptr(unsafe.Pointer(w16("Fermer"))))
+		pSetWindowTextW.Call(u.button, uintptr(unsafe.Pointer(w16(tr("Fermer", "Close")))))
 		pEnableWindow.Call(u.button, 1)
 		pFlashWindow.Call(u.hwnd, 1)
 		pMessageBeep.Call(0x40)
@@ -603,13 +603,13 @@ func (u *winUI) onCloseRequest() {
 	if cancelFlag.Load() {
 		return
 	}
-	r, _, _ := pMessageBoxW.Call(u.hwnd, uintptr(unsafe.Pointer(w16("Arrêter l'installation après le logiciel en cours ?"))),
+	r, _, _ := pMessageBoxW.Call(u.hwnd, uintptr(unsafe.Pointer(w16(tr("Arrêter l'installation après le logiciel en cours ?", "Stop the installation after the current app?")))),
 		uintptr(unsafe.Pointer(w16("Instalyo"))), mbYesNo|mbIconQ)
 	if r == idYes {
 		cancelFlag.Store(true)
-		pSetWindowTextW.Call(u.button, uintptr(unsafe.Pointer(w16("Arrêt…"))))
+		pSetWindowTextW.Call(u.button, uintptr(unsafe.Pointer(w16(tr("Arrêt…", "Stopping…")))))
 		pEnableWindow.Call(u.button, 0)
-		pSetWindowTextW.Call(u.step, uintptr(unsafe.Pointer(w16("Arrêt après le logiciel en cours…"))))
+		pSetWindowTextW.Call(u.step, uintptr(unsafe.Pointer(w16(tr("Arrêt après le logiciel en cours…", "Stopping after the current app…")))))
 	}
 }
 

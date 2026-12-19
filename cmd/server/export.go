@@ -88,8 +88,8 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	page := strings.Replace(string(idx), `<meta name="viewport"`, extra+`<meta name="viewport"`, 1)
 	// liens fixes vers les pages du catalogue (pour Google et pour les visiteurs)
-	page = strings.Replace(page, `<span>Les marques citées`, `<span><a href="logiciels/">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener">Code source</a>`, false: ""}[repo != ""]+`</span>
-  <span>Les marques citées`, 1)
+	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+`</span>
+  <span data-i18n="marks">`, 1)
 	if err := write("index.html", []byte(page)); err != nil {
 		return err
 	}

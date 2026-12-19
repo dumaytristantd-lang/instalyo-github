@@ -40,15 +40,18 @@ nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
 nav a:hover{background:var(--card)}
 nav a.cta{background:var(--ink);color:var(--bg)}
-@media(max-width:700px){nav a:not(.cta){display:none}}
+nav a.lang{border:1px solid var(--line);font-weight:600}
+@media(max-width:700px){nav a.lang{display:inline-block}}
+@media(max-width:700px){nav a:not(.cta):not(.lang){display:none}}
 </style>
 <header><div class="wrap">
   <a class="brand" href="#top"><span class="logo"><i></i></span><span id="brandName">instalyo</span></a>
   <nav>
-    <a href="#logiciels">Logiciels</a>
+    <a data-i18n="nav1" href="#logiciels">Logiciels</a>
     <a href="#packs">Packs</a>
-    <a href="#fonctionnement">Comment ça marche</a>
-    <a class="cta" href="#demande">Proposer un logiciel</a>
+    <a data-i18n="nav3" href="#fonctionnement">Comment ça marche</a>
+    <a class="lang" id="langBtn" href="?lang=en" hreflang="en" lang="en">EN</a>
+    <a data-i18n="nav4" class="cta" href="#demande">Proposer un logiciel</a>
   </nav>
 </div></header>
 
@@ -78,11 +81,11 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 </style>
 <section class="hero" id="top">
   <div class="l">
-    <h1 id="heroTitle">Tous vos logiciels.<br>Un seul installateur.</h1>
-    <p id="heroText">Cochez ce dont vous avez besoin, puis installez tout d'un coup avec notre .exe, avec Chocolatey ou depuis les sites officiels. Toujours la dernière version stable.</p>
-    <label class="search" for="q"><input id="q" type="search" placeholder="Chercher : VLC, Discord, Python…" autocomplete="off"><span id="qcount"></span></label>
-    <p class="trustline">Gratuit · sans publicité · aucun logiciel ajouté · <a href="#confiance">code source public</a></p>
-    <div class="stats"><div><b id="stApps">0</b><small>logiciels</small></div><div><b id="stCats">0</b><small>catégories</small></div><div><b>3</b><small>façons d'installer</small></div></div>
+    <h1 data-i18n="heroT" id="heroTitle">Tous vos logiciels.<br>Un seul installateur.</h1>
+    <p data-i18n="heroP" id="heroText">Cochez ce dont vous avez besoin, puis installez tout d'un coup avec notre .exe, avec Chocolatey ou depuis les sites officiels. Toujours la dernière version stable.</p>
+    <label class="search" for="q"><input id="q" type="search" placeholder="Chercher : VLC, Discord, Python…" data-i18n-ph="qph" autocomplete="off"><span id="qcount"></span></label>
+    <p data-i18n="trust" class="trustline">Gratuit · sans publicité · aucun logiciel ajouté · <a href="#confiance">code source public</a></p>
+    <div class="stats"><div><b id="stApps">0</b><small data-i18n="st1">logiciels</small></div><div><b id="stCats">0</b><small data-i18n="st2">catégories</small></div><div><b>3</b><small data-i18n="st3">façons d'installer</small></div></div>
   </div>
   <div class="r" aria-hidden="true">
     <div class="win">
@@ -108,8 +111,8 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 .pack.on p{color:#2c2c2c}
 </style>
 <section class="sec" id="packs"><div class="wrap">
-  <h2>Packs prêts à l'emploi</h2>
-  <p class="sub">Un clic pour cocher un ensemble de logiciels. Vous pouvez ensuite en ajouter ou en retirer.</p>
+  <h2 data-i18n="packsT">Packs prêts à l'emploi</h2>
+  <p data-i18n="packsP" class="sub">Un clic pour cocher un ensemble de logiciels. Vous pouvez ensuite en ajouter ou en retirer.</p>
   <div class="packs" id="packList"></div>
 </div></section>
 
@@ -140,10 +143,10 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 .empty a{color:var(--ink);font-weight:600}
 </style>
 <section class="sec" id="logiciels"><div class="wrap">
-  <h2>Le catalogue</h2>
-  <p class="sub">Chaque logiciel est disponible via winget (Microsoft), Chocolatey ou son site officiel. Le numéro affiché est la dernière version stable connue du catalogue ; l'installation va toujours chercher la plus récente.</p>
+  <h2 data-i18n="catT">Le catalogue</h2>
+  <p data-i18n="catP" class="sub">Chaque logiciel est disponible via winget (Microsoft), Chocolatey ou son site officiel. Le numéro affiché est la dernière version stable connue du catalogue ; l'installation va toujours chercher la plus récente.</p>
   <div class="chips" id="chips" role="toolbar" aria-label="Catégories"></div>
-  <div id="catalog"><div class="empty">Chargement du catalogue…</div></div>
+  <div id="catalog"><div data-i18n="loading" class="empty">Chargement du catalogue…</div></div>
 </div></section>
 
 <style>
@@ -176,31 +179,31 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 .ss span{display:inline-block;margin-top:12px;border:1px solid #fff;padding:6px 14px}
 </style>
 <section class="sec" id="confiance"><div class="wrap">
-  <h2>Pourquoi vous pouvez nous faire confiance</h2>
-  <p class="sub">Un installateur qui installe d'autres programmes, ça se vérifie. Voici exactement ce qu'Instalyo fait, et ne fait pas.</p>
+  <h2 data-i18n="trT">Pourquoi vous pouvez nous faire confiance</h2>
+  <p data-i18n="trP" class="sub">Un installateur qui installe d'autres programmes, ça se vérifie. Voici exactement ce qu'Instalyo fait, et ne fait pas.</p>
   <div class="trust">
-    <div><h3>Rien n'est hébergé ici</h3><p>Chaque logiciel est téléchargé depuis les serveurs officiels de son éditeur, via winget (Microsoft) ou Chocolatey. Instalyo ne modifie aucun fichier.</p></div>
-    <div><h3>Aucun logiciel ajouté</h3><p>Pas de barre d'outils, pas de « offre partenaire », pas de case cachée : seuls les logiciels que vous cochez sont installés.</p></div>
-    <div><h3>Code source public</h3><p>Tout le code du site et de l'installateur est consultable. <a id="repoLink" href="https://github.com/" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a></p></div>
-    <div><h3>Vérifiable par vous</h3><p>Avant de lancer le fichier, faites-le analyser par plus de 60 antivirus : <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">VirusTotal ↗</a></p></div>
+    <div><h3 data-i18n="tr1">Rien n'est hébergé ici</h3><p data-i18n="tr1p">Chaque logiciel est téléchargé depuis les serveurs officiels de son éditeur, via winget (Microsoft) ou Chocolatey. Instalyo ne modifie aucun fichier.</p></div>
+    <div><h3 data-i18n="tr2">Aucun logiciel ajouté</h3><p data-i18n="tr2p">Pas de barre d'outils, pas de « offre partenaire », pas de case cachée : seuls les logiciels que vous cochez sont installés.</p></div>
+    <div><h3 data-i18n="tr3">Code source public</h3><p data-i18n="tr3p">Tout le code du site et de l'installateur est consultable. <a id="repoLink" href="https://github.com/" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a></p></div>
+    <div><h3 data-i18n="tr4">Vérifiable par vous</h3><p data-i18n="tr4p">Avant de lancer le fichier, faites-le analyser par plus de 60 antivirus : <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">VirusTotal ↗</a></p></div>
   </div>
   <div class="smart">
-    <div><h3 style="font-size:20px">« Windows a protégé votre ordinateur » ?</h3>
-      <p class="sub" style="margin:8px 0 0">C'est normal : Windows affiche ce message pour tout programme récent qu'il ne connaît pas encore, même sans danger. Pour continuer :</p>
-      <ol><li>Cliquez sur <b>Informations complémentaires</b>.</li><li>Puis sur <b>Exécuter quand même</b>.</li></ol></div>
-    <div class="ss" aria-hidden="true"><strong>Windows a protégé votre ordinateur</strong>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.<br><u>Informations complémentaires</u><br><span>Exécuter quand même</span></div>
+    <div><h3 data-i18n="ssT" style="font-size:20px">« Windows a protégé votre ordinateur » ?</h3>
+      <p data-i18n="ssP" class="sub" style="margin:8px 0 0">C'est normal : Windows affiche ce message pour tout programme récent qu'il ne connaît pas encore, même sans danger. Pour continuer :</p>
+      <ol data-i18n="ssL"><li>Cliquez sur <b>Informations complémentaires</b>.</li><li>Puis sur <b>Exécuter quand même</b>.</li></ol></div>
+    <div data-i18n="ssImg" class="ss" aria-hidden="true"><strong>Windows a protégé votre ordinateur</strong>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.<br><u>Informations complémentaires</u><br><span>Exécuter quand même</span></div>
   </div>
 </div></section>
 
 <section class="sec" id="fonctionnement"><div class="wrap">
-  <h2>Comment ça marche</h2>
-  <p class="sub">Instalyo s'appuie sur winget (le gestionnaire de paquets de Windows) et sur Chocolatey. Les deux téléchargent les installateurs depuis les serveurs officiels des éditeurs.</p>
+  <h2 data-i18n="howT">Comment ça marche</h2>
+  <p data-i18n="howP" class="sub">Instalyo s'appuie sur winget (le gestionnaire de paquets de Windows) et sur Chocolatey. Les deux téléchargent les installateurs depuis les serveurs officiels des éditeurs.</p>
   <div class="steps">
-    <div class="step"><b>1</b><h3>Cochez</h3><p>Choisissez vos logiciels dans le catalogue ou partez d'un pack.</p></div>
-    <div class="step"><b>2</b><h3>Téléchargez</h3><p>Choisissez la méthode : notre .exe (winget puis Chocolatey), Chocolatey seul, ou les liens des sites officiels.</p></div>
-    <div class="step"><b>3</b><h3>Lancez</h3><p>Il demande les droits une fois, installe ou met à jour chaque logiciel vers sa dernière version stable.</p></div>
+    <div class="step"><b>1</b><h3 data-i18n="h1">Cochez</h3><p data-i18n="h1p">Choisissez vos logiciels dans le catalogue ou partez d'un pack.</p></div>
+    <div class="step"><b>2</b><h3 data-i18n="h2">Téléchargez</h3><p data-i18n="h2p">Choisissez la méthode : notre .exe (winget puis Chocolatey), Chocolatey seul, ou les liens des sites officiels.</p></div>
+    <div class="step"><b>3</b><h3 data-i18n="h3">Lancez</h3><p data-i18n="h3p">Il demande les droits une fois, installe ou met à jour chaque logiciel vers sa dernière version stable.</p></div>
   </div>
-  <div class="faq">
+  <div data-i18n="faq" class="faq">
     <details><summary>Est-ce que ça marche sur mon PC ?</summary><p>Oui sur Windows 10 (version 1809 ou plus) et Windows 11. Si winget manque, l'installateur vous indique comment ajouter « App Installer » depuis le Microsoft Store.</p></details>
     <details><summary>Et si un logiciel est déjà installé ?</summary><p>Il est mis à jour vers la dernière version stable, ou signalé « déjà à jour ».</p></details>
     <details><summary>Est-ce vraiment la dernière version ?</summary><p>Oui. winget et Chocolatey installent toujours la version la plus récente publiée, en ignorant les bêtas et préversions. Le numéro affiché sur le site sert de repère et peut avoir quelques jours de retard.</p></details>
@@ -238,24 +241,24 @@ label.f small{color:var(--soft);font-weight:400}
 <section class="sec" id="demande"><div class="wrap">
   <div class="two">
     <div>
-      <h2>Il vous manque un logiciel ?</h2>
-      <p class="sub">Proposez-le ici. Chaque demande est vérifiée puis ajoutée au catalogue si le logiciel est disponible dans winget ou Chocolatey.</p>
+      <h2 data-i18n="reqT">Il vous manque un logiciel ?</h2>
+      <p data-i18n="reqP" class="sub">Proposez-le ici. Chaque demande est vérifiée puis ajoutée au catalogue si le logiciel est disponible dans winget ou Chocolatey.</p>
       <div class="why">
-        <div><b></b><p style="margin:0">Indiquez le site officiel : il sert à vérifier qu'il s'agit du bon éditeur.</p></div>
-        <div><b></b><p style="margin:0">Pas de logiciels piratés, cracks ou versions modifiées.</p></div>
-        <div><b></b><p style="margin:0">Votre e-mail est obligatoire : il sert à confirmer la demande et à vous prévenir de l'ajout. Il n'est jamais affiché ni partagé.</p></div>
+        <div><b></b><p data-i18n="w1" style="margin:0">Indiquez le site officiel : il sert à vérifier qu'il s'agit du bon éditeur.</p></div>
+        <div><b></b><p data-i18n="w2" style="margin:0">Pas de logiciels piratés, cracks ou versions modifiées.</p></div>
+        <div><b></b><p data-i18n="w3" style="margin:0">Votre e-mail est obligatoire : il sert à confirmer la demande et à vous prévenir de l'ajout. Il n'est jamais affiché ni partagé.</p></div>
       </div>
-      <div class="reqs" id="reqs" hidden><h3>Demandes reçues</h3><div id="reqList"></div></div>
+      <div class="reqs" id="reqs" hidden><h3 data-i18n="reqs">Demandes reçues</h3><div id="reqList"></div></div>
     </div>
     <form id="reqForm" novalidate>
-      <label class="f">Nom du logiciel<input id="rName" required maxlength="80" placeholder="Ex. : Affinity Photo"></label>
+      <label class="f"><span data-i18n="lName">Nom du logiciel</span><input id="rName" required maxlength="80" placeholder="Ex. : Affinity Photo" data-i18n-ph="nph"></label>
       <div class="note err" id="dupNote"></div>
-      <label class="f">Site officiel<input id="rUrl" type="url" required maxlength="200" placeholder="https://…"></label>
-      <label class="f">Catégorie<select id="rCat"></select></label>
-      <label class="f">Pourquoi l'ajouter ? <small>facultatif</small><textarea id="rWhy" maxlength="500" placeholder="À quoi il sert, qui l'utilise…"></textarea></label>
-      <label class="f">Votre e-mail<input id="rMail" type="email" required maxlength="120" placeholder="vous@exemple.fr" autocomplete="email"></label>
+      <label class="f"><span data-i18n="lUrl">Site officiel</span><input id="rUrl" type="url" required maxlength="200" placeholder="https://…"></label>
+      <label class="f"><span data-i18n="lCat">Catégorie</span><select id="rCat"></select></label>
+      <label class="f"><span data-i18n="lWhy">Pourquoi l'ajouter ? <small>facultatif</small></span><textarea id="rWhy" maxlength="500" placeholder="À quoi il sert, qui l'utilise…" data-i18n-ph="wph"></textarea></label>
+      <label class="f"><span data-i18n="lMail">Votre e-mail</span><input id="rMail" type="email" required maxlength="120" placeholder="vous@exemple.fr" data-i18n-ph="mph" autocomplete="email"></label>
       <label class="hp" aria-hidden="true">Ne pas remplir<input id="rSite" tabindex="-1" autocomplete="off"></label>
-      <button class="btn" id="rSend" type="submit">Envoyer la demande</button>
+      <button data-i18n="send" class="btn" id="rSend" type="submit">Envoyer la demande</button>
       <div class="note" id="rNote" role="status"></div>
     </form>
   </div>
@@ -300,16 +303,16 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .warn{font-size:13px;color:var(--soft);margin:6px 0 0}
 </style>
 <footer><div class="wrap">
-  <span><b class="brand" style="font-size:16px" id="footName">instalyo</b> · installez vos logiciels Windows en une fois</span>
-  <span>Les marques citées appartiennent à leurs propriétaires respectifs.</span>
+  <span><b class="brand" style="font-size:16px" id="footName">instalyo</b> · <span data-i18n="tag">installez vos logiciels Windows en une fois</span></span>
+  <span data-i18n="marks">Les marques citées appartiennent à leurs propriétaires respectifs.</span>
 </div></footer>
 
 <div class="dock" id="dock"><div class="in">
   <span class="cnt" id="dCount">0</span>
   <span class="lbl" id="dLbl">logiciel sélectionné<small id="dNames"></small></span>
-  <button class="clr" id="dShare" type="button" title="Copier un lien qui coche ces logiciels">Partager</button>
-  <button class="clr" id="dClear" type="button">Tout décocher</button>
-  <button class="btn mint" id="dGo" type="button">Créer mon installateur</button>
+  <button data-i18n="share" class="clr" id="dShare" type="button" title="Copier un lien qui coche ces logiciels" data-i18n-title="shareT">Partager</button>
+  <button data-i18n="clear" class="clr" id="dClear" type="button">Tout décocher</button>
+  <button data-i18n="go" class="btn mint" id="dGo" type="button">Créer mon installateur</button>
 </div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -318,24 +321,24 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <button class="x" id="getClose" type="button" aria-label="Fermer">×</button>
   <h3 id="getT">Installer <span id="getN"></span></h3>
   <section>
-    <h4>Avec l'installateur Instalyo</h4>
+    <h4 data-i18n="g1">Avec l'installateur Instalyo</h4>
     <div class="modes" role="radiogroup" aria-label="Méthode d'installation">
-      <label class="mode"><input type="radio" name="mode" id="mAuto" value="auto" checked><span><b>Automatique (recommandé)</b><span>winget d'abord, Chocolatey si un logiciel manque ou échoue.</span></span></label>
-      <label class="mode"><input type="radio" name="mode" id="mChoco" value="choco"><span><b>Chocolatey</b><span>Tout passe par Chocolatey, installé automatiquement s'il manque.</span></span></label>
-      <label class="mode"><input type="radio" name="mode" id="mWinget" value="winget"><span><b>winget uniquement</b><span>Le gestionnaire intégré à Windows 10 et 11.</span></span></label>
+      <label class="mode"><input type="radio" name="mode" id="mAuto" value="auto" checked><span data-i18n="m1"><b>Automatique (recommandé)</b><span>winget d'abord, Chocolatey si un logiciel manque ou échoue.</span></span></label>
+      <label class="mode"><input type="radio" name="mode" id="mChoco" value="choco"><span data-i18n="m2"><b>Chocolatey</b><span>Tout passe par Chocolatey, installé automatiquement s'il manque.</span></span></label>
+      <label class="mode"><input type="radio" name="mode" id="mWinget" value="winget"><span data-i18n="m3"><b>winget uniquement</b><span>Le gestionnaire intégré à Windows 10 et 11.</span></span></label>
     </div>
     <p class="warn" id="modeWarn"></p>
-    <button class="btn mint" id="getExe" type="button" style="margin-top:10px;width:100%">Télécharger l'installateur .exe</button>
+    <button data-i18n="exe" class="btn mint" id="getExe" type="button" style="margin-top:10px;width:100%">Télécharger l'installateur .exe</button>
   </section>
   <section>
-    <h4>Ou en ligne de commande</h4>
-    <p class="cmdlbl">Chocolatey (PowerShell en administrateur)</p>
-    <pre class="cmd"><code id="cmdChoco"></code><button type="button" data-copy="cmdChoco">Copier</button></pre>
+    <h4 data-i18n="g2">Ou en ligne de commande</h4>
+    <p data-i18n="g2c" class="cmdlbl">Chocolatey (PowerShell en administrateur)</p>
+    <pre class="cmd"><code id="cmdChoco"></code><button data-i18n="cp1" type="button" data-copy="cmdChoco">Copier</button></pre>
     <p class="cmdlbl">winget</p>
-    <pre class="cmd"><code id="cmdWinget"></code><button type="button" data-copy="cmdWinget">Copier</button></pre>
+    <pre class="cmd"><code id="cmdWinget"></code><button data-i18n="cp2" type="button" data-copy="cmdWinget">Copier</button></pre>
   </section>
   <section>
-    <h4>Ou depuis les sites officiels</h4>
+    <h4 data-i18n="g3">Ou depuis les sites officiels</h4>
     <div class="links" id="links"></div>
   </section>
 </div></div>
@@ -344,7 +347,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <h3 id="dlgT">Votre installateur est prêt</h3>
   <p id="dlgP"></p>
   <ol id="dlgSteps"></ol>
-  <button class="btn" id="dlgClose" type="button">Fermer</button>
+  <button data-i18n="close" class="btn" id="dlgClose" type="button">Fermer</button>
 </div></div>
 
 <script src="data.js"></script>

@@ -2,6 +2,29 @@
 {
 // ---------- Données : fournies par data.js (window.INSTALYO_DATA) ----------
 const DATA = window.INSTALYO_DATA || {categories:[],packs:[],apps:[],theme:{}};
+// ---------- langue : ?lang=en|fr, sinon le choix gardé, sinon la langue du navigateur ----------
+const LANG = (()=>{ let l = new URLSearchParams(location.search).get("lang");
+  if (l!=="en" && l!=="fr") { try { l = localStorage.getItem("instalyo.lang"); } catch(e){} }
+  if (l!=="en" && l!=="fr") l = /^fr\b/i.test(navigator.language||"fr") ? "fr" : "en";
+  try { localStorage.setItem("instalyo.lang", l); } catch(e){}
+  return l; })();
+const EN_ = LANG==="en", L = (fr,en) => EN_ ? en : fr;
+const UI_EN = {"allsw": "All apps", "src": "Source code", "nav1": "Software", "nav3": "How it works", "nav4": "Suggest an app", "heroT": "All your apps.<br>One installer.", "heroP": "Check what you need, then install everything at once with our .exe, with Chocolatey or from the official websites. Always the latest stable version.", "trust": "Free · no ads · no bundled software · <a href=\"#confiance\">open source</a>", "st1": "apps", "st2": "categories", "st3": "ways to install", "packsT": "Ready-made packs", "packsP": "One click checks a whole set of apps. You can then add or remove some.", "catT": "The catalog", "catP": "Every app is available through winget (Microsoft), Chocolatey or its official website. The version shown is the latest stable one known to the catalog; installation always fetches the newest.", "loading": "Loading the catalog…", "trT": "Why you can trust us", "trP": "An installer that installs other programs should be checked. Here is exactly what Instalyo does, and doesn't do.", "tr1": "Nothing is hosted here", "tr1p": "Each app is downloaded from its publisher's official servers, through winget (Microsoft) or Chocolatey. Instalyo modifies no files.", "tr2": "No bundled software", "tr2p": "No toolbars, no “partner offers”, no hidden checkboxes: only the apps you check get installed.", "tr3": "Open source", "tr3p": "All the code of the website and the installer is public. <a id=\"repoLink\" href=\"https://github.com/\" target=\"_blank\" rel=\"noopener\">View the code on GitHub ↗</a>", "tr4": "Check it yourself", "tr4p": "Before running the file, have it scanned by more than 60 antivirus engines: <a href=\"https://www.virustotal.com/gui/home/upload\" target=\"_blank\" rel=\"noopener\">VirusTotal ↗</a>", "ssT": "“Windows protected your PC”?", "ssP": "That's normal: Windows shows this message for any recent program it doesn't know yet, even a safe one. To continue:", "ssL": "<li>Click <b>More info</b>.</li><li>Then <b>Run anyway</b>.</li>", "ssImg": "<strong>Windows protected your PC</strong>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u>More info</u><br><span>Run anyway</span>", "howT": "How it works", "howP": "Instalyo relies on winget (the Windows package manager) and Chocolatey. Both download installers from the publishers' official servers.", "h1": "Check", "h1p": "Pick your apps from the catalog or start from a pack.", "h2": "Download", "h2p": "Choose the method: our .exe (winget then Chocolatey), Chocolatey only, or links to the official websites.", "h3": "Run", "h3p": "It asks for admin rights once, then installs or updates each app to its latest stable version.", "faq": "<details><summary>Will it work on my PC?</summary><p>Yes on Windows 10 (version 1809 or later) and Windows 11. If winget is missing, the installer tells you how to add “App Installer” from the Microsoft Store.</p></details>\n    <details><summary>What if an app is already installed?</summary><p>It's updated to the latest stable version, or reported as “up to date”.</p></details>\n    <details><summary>Is it really the latest version?</summary><p>Yes. winget and Chocolatey always install the most recent published version, ignoring betas and previews. The number shown on the site is a reference and may be a few days behind.</p></details>\n    <details><summary>Which method should I choose?</summary><p>“Automatic” suits almost everyone: winget first, Chocolatey if needed. “Chocolatey” installs Chocolatey if it's missing. “Official websites” simply gives you the publishers' download links.</p></details>\n    <details><summary>Where do the files come from?</summary><p>From the publishers' official servers, through the winget (Microsoft) and Chocolatey repositories, or directly from their website. Instalyo hosts no installer and adds nothing.</p></details>\n    <details><summary>Why does Windows show a warning?</summary><p>A new program not yet recognized by SmartScreen may show “Windows protected your PC”. Click “More info”, then “Run anyway”.</p></details>", "reqT": "Missing an app?", "reqP": "Suggest it here. Each request is checked, then added to the catalog if the app is available on winget or Chocolatey.", "w1": "Give the official website: it's used to check it's the right publisher.", "w2": "No pirated software, cracks or modified versions.", "w3": "Your e-mail is required: it is used to confirm the request and let you know when the app is added. It is never shown or shared.", "reqs": "Requests received", "lName": "App name", "lUrl": "Official website", "lCat": "Category", "lWhy": "Why add it? <small>optional</small>", "lMail": "Your e-mail", "send": "Send the request", "marks": "Trademarks belong to their respective owners.", "share": "Share", "clear": "Uncheck all", "go": "Create my installer", "g1": "With the Instalyo installer", "m1": "<b>Automatic (recommended)</b><span>winget first, Chocolatey if an app is missing or fails.</span>", "m2": "<b>Chocolatey</b><span>Everything goes through Chocolatey, installed automatically if missing.</span>", "m3": "<b>winget only</b><span>The package manager built into Windows 10 and 11.</span>", "exe": "Download the .exe installer", "g2": "Or from the command line", "g2c": "Chocolatey (PowerShell as administrator)", "cp1": "Copy", "cp2": "Copy", "g3": "Or from the official websites", "close": "Close", "tag": "install your Windows apps in one go", "qph": "Search: VLC, Discord, Python…", "nph": "E.g. Affinity Photo", "wph": "What it does, who uses it…", "mph": "you@example.com", "shareT": "Copy a link that checks these apps"};
+if (EN_) {
+  document.documentElement.lang = "en";
+  const X = window.INSTALYO_EN || {};
+  (DATA.apps||[]).forEach(a=>{ const k=a.key||a.w||a.ch; if (X.apps && X.apps[k]) a.d = X.apps[k]; });
+  (DATA.categories||[]).forEach(c=>{ if (X.categories && X.categories[c.id]) c.name = X.categories[c.id]; });
+  (DATA.packs||[]).forEach(p=>{ const t = X.packs && X.packs[p.id]; if (t) { if (t.name) p.name = t.name; if (t.desc) p.desc = t.desc; } });
+  if (DATA.theme) { delete DATA.theme.heroTitle; delete DATA.theme.heroText; }
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=UI_EN[el.dataset.i18n]; if (v!=null) el.innerHTML = v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ const v=UI_EN[el.dataset.i18nPh]; if (v!=null) el.placeholder = v; });
+  document.querySelectorAll("[data-i18n-title]").forEach(el=>{ const v=UI_EN[el.dataset.i18nTitle]; if (v!=null) el.title = v; });
+  document.title = "Instalyo – install all your Windows apps at once";
+  { const h = document.getElementById("getT"); if (h && h.firstChild) h.firstChild.textContent = "Install "; }
+  const md = document.querySelector('meta[name=description]'); if (md) md.content = "Install all your Windows apps at once: check them, download one installer, and Instalyo installs the latest stable version of each via winget, Chocolatey or the official website.";
+}
+{ const b = document.getElementById("langBtn"); if (b) { const o = EN_ ? "fr" : "en"; b.textContent = o.toUpperCase(); b.href = "?lang="+o; b.hreflang = o; b.lang = o; } }
 const CATS = (DATA.categories||[]).map(c=>[c.id,c.name]);
 const PACKS = (DATA.packs||[]).map(p=>({n:p.name,d:p.desc,ids:p.apps||[]}));
 const catName = Object.fromEntries(CATS);
@@ -46,14 +69,14 @@ try { saved = JSON.parse(localStorage.getItem("instalyo.sel")||"[]"); } catch(e)
 const save = () => { try { localStorage.setItem("instalyo.sel", JSON.stringify([...sel])); } catch(e){} };
 
 // ---------- rendu ----------
-$("rCat").innerHTML = CATS.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("") + `<option value="autre">Autre</option>`;
+$("rCat").innerHTML = CATS.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("") + `<option value="autre">${L("Autre","Other")}</option>`;
 
 function renderDemo(){
   const want = ["Firefox","VLC","Discord","7-Zip","Spotify"].filter(n=>APPS.some(x=>x.n===n));
   const names = want.length>=3 ? want : APPS.slice(0,5).map(a=>a.n);
   $("demo").innerHTML = names.map((n,i)=>{
     const a = APPS.find(x=>x.n===n); if(!a) return "";
-    const st = i<2 ? ["ok","installé (winget)"] : i===2 ? ["ok","déjà à jour"] : i===3 ? ["","en cours…"] : ["","en attente"];
+    const st = i<2 ? ["ok",L("installé (winget)","installed (winget)")] : i===2 ? ["ok",L("déjà à jour","up to date")] : i===3 ? ["",L("en cours…","installing…")] : ["",L("en attente","waiting")];
     return `<li>${av(a)}<span>${esc(n)}</span><em class="${st[0]}">${st[1]}</em></li>`;
   }).join("");
 }
@@ -62,12 +85,12 @@ function renderPacks(){
     const ids = p.ids.filter(id=>byId.has(id));
     if (!ids.length) return "";
     const on = ids.length && ids.every(id=>sel.has(id));
-    return `<button type="button" class="pack${on?" on":""}" data-p="${i}" aria-pressed="${!!on}"><h3>${esc(p.n)}</h3><p>${esc(p.d)} ${ids.length} logiciels.</p><span class="ic">${ids.slice(0,7).map(id=>av(byId.get(id))).join("")}</span></button>`;
+    return `<button type="button" class="pack${on?" on":""}" data-p="${i}" aria-pressed="${!!on}"><h3>${esc(p.n)}</h3><p>${esc(p.d)} ${ids.length} ${L("logiciels","apps")}.</p><span class="ic">${ids.slice(0,7).map(id=>av(byId.get(id))).join("")}</span></button>`;
   }).join("");
 }
 function renderChips(){
   const counts = {}; APPS.forEach(a=>counts[a.cat]=(counts[a.cat]||0)+1);
-  $("chips").innerHTML = [["all","Tout",APPS.length],...CATS.map(([k,v])=>[k,v,counts[k]||0])]
+  $("chips").innerHTML = [["all",L("Tout","All"),APPS.length],...CATS.map(([k,v])=>[k,v,counts[k]||0])]
     .map(([k,v,n])=>`<button type="button" class="chip" data-c="${k}" aria-pressed="${cat===k}">${esc(v)}<small>${n}</small></button>`).join("");
 }
 function appHtml(a){
@@ -79,23 +102,23 @@ function renderCatalog(){
   if (!loaded) return;
   const nq = norm(q.trim());
   const list = APPS.filter(a=>(cat==="all"||a.cat===cat) && (!nq || norm(a.n+" "+a.d+" "+(a.w||"")+" "+(a.ch||"")).includes(nq)));
-  $("qcount").textContent = nq ? `${list.length} résultat${list.length>1?"s":""}` : "";
+  $("qcount").textContent = nq ? `${list.length} ${L("résultat","result")}${list.length>1?"s":""}` : "";
   if (!list.length){
-    $("catalog").innerHTML = `<div class="empty">Aucun logiciel trouvé pour « ${esc(q)} ». <a href="#demande" id="askAdd">Proposez-le au catalogue</a></div>`;
+    $("catalog").innerHTML = L(`<div class="empty">Aucun logiciel trouvé pour « ${esc(q)} ». <a href="#demande" id="askAdd">Proposez-le au catalogue</a></div>`, `<div class="empty">No app found for “${esc(q)}”. <a href="#demande" id="askAdd">Suggest it for the catalog</a></div>`);
     return;
   }
   $("catalog").innerHTML = CATS.filter(([k])=>list.some(a=>a.cat===k)).map(([k,v])=>{
     const items = list.filter(a=>a.cat===k);
     return `<div class="cat"><h3>${esc(v)} <small>${items.length}</small></h3><div class="grid">${items.map(appHtml).join("")}</div></div>`;
-  }).join("") + (UPDATED ? `<p class="sub" style="margin-top:20px;font-size:14px">Versions vérifiées le ${esc(UPDATED)}.</p>` : "");
+  }).join("") + (UPDATED ? `<p class="sub" style="margin-top:20px;font-size:14px">${L("Versions vérifiées le","Versions checked on")} ${esc(UPDATED)}.</p>` : "");
 }
 function renderDock(){
   const n = sel.size;
   $("dock").classList.toggle("show", n>0);
   $("dCount").textContent = n;
-  $("dLbl").firstChild.textContent = n>1 ? "logiciels sélectionnés" : "logiciel sélectionné";
+  $("dLbl").firstChild.textContent = n>1 ? L("logiciels sélectionnés","apps selected") : L("logiciel sélectionné","app selected");
   $("dNames").textContent = [...sel].map(id=>byId.get(id).n).join(", ");
-  $("dGo").textContent = "Installer";
+  $("dGo").textContent = L("Installer","Install");
 }
 function refreshMarks(){
   document.querySelectorAll(".app").forEach(el=>{
@@ -108,14 +131,14 @@ function refreshMarks(){
 // ---------- chargement du catalogue ----------
 (function boot(){
   APPS = (DATA.apps||[]).filter(a=>a && a.n && (a.w||a.ch));
-  UPDATED = DATA.updated ? new Date(DATA.updated+"T12:00:00").toLocaleDateString("fr-FR") : "";
+  UPDATED = DATA.updated ? new Date(DATA.updated+"T12:00:00").toLocaleDateString(L("fr-FR","en-US")) : "";
   byId = new Map(APPS.map(a=>[keyOf(a),a]));
   // lien partagé : ?l=id1,id2 coche ces logiciels (prioritaire sur la sélection gardée)
   const shared = (new URLSearchParams(location.search).get("l")||"").split(",").filter(id=>byId.has(id));
-  if (shared.length) { shared.forEach(id=>sel.add(id)); history.replaceState(null,"",location.pathname+location.hash); setTimeout(()=>{ toast(`${shared.length} logiciel${shared.length>1?"s":""} coché${shared.length>1?"s":""} grâce au lien partagé`); }, 300); }
+  if (shared.length) { shared.forEach(id=>sel.add(id)); history.replaceState(null,"",location.pathname+location.hash); setTimeout(()=>{ toast(L(`${shared.length} logiciel${shared.length>1?"s":""} coché${shared.length>1?"s":""} grâce au lien partagé`, `${shared.length} app${shared.length>1?"s":""} checked from the shared link`));; }, 300); }
   else saved.forEach(id=>byId.has(id)&&sel.add(id));
   loaded = true;
-  if (!APPS.length) { $("catalog").innerHTML = `<div class="empty">Le catalogue est vide pour le moment.</div>`; }
+  if (!APPS.length) { $("catalog").innerHTML = `<div class="empty">${L("Le catalogue est vide pour le moment.","The catalog is empty for now.")}</div>`; }
   $("stApps").textContent = APPS.length;
   $("stCats").textContent = CATS.length;
   renderDemo(); renderPacks(); renderChips(); renderCatalog(); renderDock();
@@ -152,10 +175,10 @@ $("dShare").addEventListener("click", async ()=>{
   const url = location.origin + location.pathname + "?l=" + [...sel].map(encodeURIComponent).join(",");
   const n = sel.size;
   if (navigator.share && matchMedia("(pointer:coarse)").matches) {
-    try { await navigator.share({title:"Ma sélection Instalyo", text:`${n} logiciel${n>1?"s":""} à installer d'un coup`, url}); return; } catch(e){ if (e?.name==="AbortError") return; }
+    try { await navigator.share({title:L("Ma sélection Instalyo","My Instalyo selection"), text:L(`${n} logiciel${n>1?"s":""} à installer d'un coup`, `${n} app${n>1?"s":""} to install at once`), url}); return; } catch(e){ if (e?.name==="AbortError") return; }
   }
-  try { await navigator.clipboard.writeText(url); toast("Lien copié : envoyez-le, il cochera les mêmes logiciels"); }
-  catch(e){ prompt("Copiez ce lien :", url); }
+  try { await navigator.clipboard.writeText(url); toast(L("Lien copié : envoyez-le, il cochera les mêmes logiciels","Link copied: send it, it will check the same apps")); }
+  catch(e){ prompt(L("Copiez ce lien :","Copy this link:"), url); }
 });
 if (window.INSTALYO_STATIC?.repo && /^https:\/\/github\.com\//.test(window.INSTALYO_STATIC.repo)) $("repoLink").href = window.INSTALYO_STATIC.repo;
 else $("repoLink").hidden = true;
@@ -165,20 +188,20 @@ const chosen = () => [...sel].map(id=>byId.get(id));
 const mode = () => document.querySelector('input[name=mode]:checked').value;
 function renderGet(){
   const apps = chosen(), n = apps.length;
-  $("getN").textContent = `${n} logiciel${n>1?"s":""}`;
+  $("getN").textContent = `${n} ${L("logiciel","app")}${n>1?"s":""}`;
   const noCh = apps.filter(a=>!a.ch).map(a=>a.n), noW = apps.filter(a=>!a.w).map(a=>a.n);
   const m = mode();
   const miss = m==="choco" ? noCh : m==="winget" ? noW : apps.filter(a=>!a.ch&&!a.w).map(a=>a.n);
-  $("modeWarn").textContent = miss.length ? `Pas disponible avec cette méthode : ${miss.join(", ")}. Leur page officielle s'ouvrira à la place.` : "";
+  $("modeWarn").textContent = miss.length ? L(`Pas disponible avec cette méthode : ${miss.join(", ")}. Leur page officielle s'ouvrira à la place.`, `Not available with this method: ${miss.join(", ")}. Their official page will open instead.`) : "";
   const ch = apps.filter(a=>a.ch).map(a=>a.ch);
-  $("cmdChoco").textContent = ch.length ? `choco upgrade ${ch.join(" ")} -y` : "Aucun de ces logiciels n'est sur Chocolatey.";
+  $("cmdChoco").textContent = ch.length ? `choco upgrade ${ch.join(" ")} -y` : L("Aucun de ces logiciels n'est sur Chocolatey.","None of these apps are on Chocolatey.");
   const wg = apps.filter(a=>a.w);
   $("cmdWinget").textContent = wg.length
     ? wg.map(a=>`winget install --id ${a.w} -e${a.ms?" --source msstore":""} --accept-package-agreements --accept-source-agreements`).join("\n")
-    : "Aucun de ces logiciels n'est sur winget.";
+    : L("Aucun de ces logiciels n'est sur winget.","None of these apps are on winget.");
   $("links").innerHTML = apps.map(a=>{
     const u = safeUrl(a.u);
-    return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${av(a)}<span>${esc(a.n)} ${a.v?`<small>v${esc(a.v)}</small>`:""}</span><em>Site officiel ↗</em></a>` : "";
+    return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${av(a)}<span>${esc(a.n)} ${a.v?`<small>v${esc(a.v)}</small>`:""}</span><em>${L("Site officiel","Official site")} ↗</em></a>` : "";
   }).join("");
 }
 function openGet(){ if(!sel.size) return; renderGet(); $("get").classList.add("show"); $("getClose").focus(); }
@@ -189,9 +212,9 @@ $("get").addEventListener("click", e=>{ if(e.target.id==="get") closeGet(); });
 document.querySelectorAll("input[name=mode]").forEach(r=>r.addEventListener("change", renderGet));
 $("get").addEventListener("click", async e=>{
   const b = e.target.closest("button[data-copy]"); if(!b) return;
-  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Copié"; }
-  catch(err){ const r=document.createRange(); r.selectNodeContents($(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Sélectionné"; }
-  setTimeout(()=>b.textContent="Copier", 1600);
+  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = L("Copié","Copied"); }
+  catch(err){ const r=document.createRange(); r.selectNodeContents($(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = L("Sélectionné","Selected"); }
+  setTimeout(()=>b.textContent=L("Copier","Copy"), 1600);
 });
 
 // ---------- génération de l'installateur ----------
@@ -259,32 +282,32 @@ if (window.claude?.use) window.claude.use("downloads").then(d=>downloads=d).catc
 
 $("getExe").addEventListener("click", async ()=>{
   if (!sel.size) return;
-  const btn = $("getExe"); btn.disabled = true; const label = btn.textContent; btn.textContent = "Création…";
+  const btn = $("getExe"); btn.disabled = true; const label = btn.textContent; btn.textContent = L("Création…","Creating…");
   try {
     const s = await getStub();
     const list = chosen();
     const icons = await Promise.all(list.map(iconPNG));
     const apps = list.map((a,i)=>{ const o={n:a.n}; if(a.w)o.w=a.w; if(a.ms)o.ms=1; if(a.ch)o.ch=a.ch; if(safeUrl(a.u))o.u=a.u; if(icons[i])o.i=icons[i]; return o; });
-    const payload = new TextEncoder().encode(MARK + JSON.stringify({v:3, mode: mode(), apps}));
+    const payload = new TextEncoder().encode(MARK + JSON.stringify(EN_ ? {v:3, mode: mode(), lang:"en", apps} : {v:3, mode: mode(), apps}));
     const exe = new Uint8Array(s.length + payload.length); exe.set(s,0); exe.set(payload,s.length);
     const base = fileBase(), n = apps.length;
-    const steps = ["Lancez le fichier et acceptez la demande de droits administrateur.","Laissez la fenêtre tourner jusqu'à « Terminé ».","Chaque logiciel est installé ou mis à jour vers sa dernière version stable."];
+    const steps = EN_ ? ["Run the file and accept the administrator rights prompt.","Let the window run until it says it is done.","Each app is installed or updated to its latest stable version."] : ["Lancez le fichier et acceptez la demande de droits administrateur.","Laissez la fenêtre tourner jusqu'à « Terminé ».","Chaque logiciel est installé ou mis à jour vers sa dernière version stable."];
     if (inClaude) {
       // Dans Claude, un .exe ne peut pas être téléchargé directement : il est livré dans un .zip.
-      if (!downloads) throw new Error("Le téléchargement n'est pas disponible dans cette vue.");
+      if (!downloads) throw new Error(L("Le téléchargement n'est pas disponible dans cette vue.","Downloading isn't available in this view."));
       await downloads.save({filename: base + ".zip", data: zipOne(base + ".exe", exe)});
       closeGet();
-      showDlg("Votre installateur est prêt", `${n} logiciel${n>1?"s":""} dans ${base}.zip.`, ["Ouvrez le .zip et extrayez le .exe.", ...steps]);
+      showDlg(L("Votre installateur est prêt","Your installer is ready"), L(`${n} logiciel${n>1?"s":""} dans ${base}.zip.`,`${n} app${n>1?"s":""} in ${base}.zip.`), [L("Ouvrez le .zip et extrayez le .exe.","Open the .zip and extract the .exe."), ...steps]);
     } else {
       const url = URL.createObjectURL(new Blob([exe],{type:"application/octet-stream"}));
       const a = document.createElement("a"); a.href = url; a.download = base + ".exe"; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url), 30000);
       if (!window.INSTALYO_STATIC) fetch("api/stats/installer",{method:"POST"}).catch(()=>{});
       closeGet();
-      showDlg("Votre installateur est prêt", `${n} logiciel${n>1?"s":""} dans ${base}.exe.`, steps);
+      showDlg(L("Votre installateur est prêt","Your installer is ready"), L(`${n} logiciel${n>1?"s":""} dans ${base}.exe.`,`${n} app${n>1?"s":""} in ${base}.exe.`), steps);
     }
   } catch (err) {
-    if (err?.code !== "declined") showDlg("Impossible de créer l'installateur", (err?.message || String(err)), ["Réessayez dans un instant."]);
+    if (err?.code !== "declined") showDlg(L("Impossible de créer l'installateur","Couldn't create the installer"), (err?.message || String(err)), [L("Réessayez dans un instant.","Try again in a moment.")]);
   } finally { btn.disabled = false; btn.textContent = label; }
 });
 
@@ -293,7 +316,7 @@ function checkDup(){
   const v = norm($("rName").value.trim());
   const hit = v.length>1 && APPS.find(a=>norm(a.n)===v || norm(a.n).replace(/\s/g,"")===v.replace(/\s/g,""));
   $("dupNote").className = "note err" + (hit ? " show" : "");
-  $("dupNote").textContent = hit ? `${hit.n} est déjà dans le catalogue (${catName[hit.cat]||""}).` : "";
+  $("dupNote").textContent = hit ? L(`${hit.n} est déjà dans le catalogue (${catName[hit.cat]||""}).`, `${hit.n} is already in the catalog (${catName[hit.cat]||""}).`) : "";
   return !!hit;
 }
 $("rName").addEventListener("input", checkDup);
@@ -305,36 +328,36 @@ async function sendRequest(r){
   if (window.INSTALYO_STATIC) {
     // Site statique (GitHub Pages) : la demande part vers le service de formulaire, qui l'envoie par e-mail.
     const form = window.INSTALYO_STATIC.form || "";
-    if (!/^https:\/\//.test(form)) throw new Error("Les demandes d'ajout ne sont pas encore ouvertes. Revenez bientôt !");
+    if (!/^https:\/\//.test(form)) throw new Error(L("Les demandes d'ajout ne sont pas encore ouvertes. Revenez bientôt !","Suggestions aren't open yet. Come back soon!"));
     if ($("rSite").value || Date.now()-formStart < 2500) return; // robot : on fait semblant
     const res = await fetch(form, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
       body: JSON.stringify({_subject:"Instalyo : demande d'ajout de "+r.name, logiciel:r.name, site:r.url, categorie:catName[r.cat]||r.cat, message:r.why, email:r.email, _replyto:r.email})});
-    if (!res.ok) throw new Error(res.status===429 ? "Trop de demandes en ce moment, réessayez dans une minute." : "L'envoi a échoué ("+res.status+"), réessayez plus tard.");
+    if (!res.ok) throw new Error(res.status===429 ? L("Trop de demandes en ce moment, réessayez dans une minute.","Too many requests right now, try again in a minute.") : L("L'envoi a échoué (","Sending failed (")+res.status+L("), réessayez plus tard.","), try again later."));
     return;
   }
   if (!inClaude) {
     const body = {name:r.name, url:r.url, cat:r.cat, why:r.why, email:r.email, website:$("rSite").value, t:Date.now()-formStart};
     const res = await fetch("api/requests", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
-    if (!res.ok) { let m = ""; try { m = (await res.json()).error; } catch(e){} throw new Error(m ? m.charAt(0).toUpperCase()+m.slice(1)+"." : "Le serveur a refusé la demande ("+res.status+")."); }
+    if (!res.ok) { let m = ""; try { m = (await res.json()).error; } catch(e){} throw new Error(m ? m.charAt(0).toUpperCase()+m.slice(1)+"." : L("Le serveur a refusé la demande (","The server refused the request (")+res.status+")."); }
     return;
   }
-  throw new Error("L'envoi n'est pas disponible dans cette vue.");
+  throw new Error(L("L'envoi n'est pas disponible dans cette vue.","Sending isn't available in this view."));
 }
 $("reqForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const name = $("rName").value.trim(), url = $("rUrl").value.trim();
-  if (!name) return note("err","Indiquez le nom du logiciel.");
-  if (checkDup()) return note("err","Ce logiciel est déjà disponible : cherchez-le dans le catalogue.");
-  if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(url)) return note("err","Indiquez l'adresse du site officiel, commençant par https://");
+  if (!name) return note("err",L("Indiquez le nom du logiciel.","Enter the app name."));
+  if (checkDup()) return note("err",L("Ce logiciel est déjà disponible : cherchez-le dans le catalogue.","This app is already available: look for it in the catalog."));
+  if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(url)) return note("err",L("Indiquez l'adresse du site officiel, commençant par https://","Enter the official website address, starting with https://"));
   const mail = $("rMail").value.trim();
-  if (!mail) return note("err","Indiquez votre adresse e-mail : elle est obligatoire.");
-  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail) || mail.length>120) return note("err","Cette adresse e-mail ne semble pas valide.");
+  if (!mail) return note("err",L("Indiquez votre adresse e-mail : elle est obligatoire.","Enter your e-mail address: it is required."));
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail) || mail.length>120) return note("err",L("Cette adresse e-mail ne semble pas valide.","This e-mail address doesn't look valid."));
   $("rSend").disabled = true;
   try {
     await sendRequest({name, url, cat: $("rCat").value, why: $("rWhy").value.trim(), email: mail, status: "nouvelle", at: Date.now()});
     $("reqForm").reset(); checkDup();
-    note("ok", `Merci ! La demande pour « ${name} » a bien été envoyée.`);
-  } catch(err){ note("err", err?.message || "Envoi impossible, réessayez."); }
+    note("ok", L(`Merci ! La demande pour « ${name} » a bien été envoyée.`, `Thanks! Your suggestion for “${name}” has been sent.`));
+  } catch(err){ note("err", err?.message || L("Envoi impossible, réessayez.","Couldn't send, please try again.")); }
   finally { $("rSend").disabled = false; }
 });
 

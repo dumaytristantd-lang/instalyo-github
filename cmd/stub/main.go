@@ -44,6 +44,7 @@ type Payload struct {
 	V    int    `json:"v"`
 	Mode string `json:"mode"`
 	Demo bool   `json:"demo,omitempty"` // démonstration : montre la fenêtre sans rien installer
+	Lang string `json:"lang,omitempty"` // "en" : fenêtre en anglais (sinon français)
 	Apps []App  `json:"apps"`
 }
 
@@ -154,25 +155,25 @@ func wingetArgs(verb string, a App) []string {
 func viaWinget(a App) (string, bool) {
 	out, err := run("winget", wingetArgs("install", a)...)
 	if err == nil {
-		return "Installé (winget)", true
+		return tr("Installé (winget)", "Installed (winget)"), true
 	}
 	code, _ := exitCode(err)
 	low := bytes.ToLower(out)
 	if code == wgNoUpgrade || bytes.Contains(low, []byte("no available upgrade")) || bytes.Contains(low, []byte("no newer package")) {
-		return "Déjà à jour", true
+		return tr("Déjà à jour", "Already up to date"), true
 	}
 	if code == wgAlreadyInstalled || bytes.Contains(low, []byte("already installed")) {
 		out2, err2 := run("winget", wingetArgs("upgrade", a)...)
 		if err2 == nil {
-			return "Mis à jour (winget)", true
+			return tr("Mis à jour (winget)", "Updated (winget)"), true
 		}
 		c2, _ := exitCode(err2)
 		if c2 == wgNoUpgrade || bytes.Contains(bytes.ToLower(out2), []byte("no available upgrade")) {
-			return "Déjà à jour", true
+			return tr("Déjà à jour", "Already up to date"), true
 		}
-		return fmt.Sprintf("Échec winget (0x%X)", c2), false
+		return fmt.Sprintf(tr("Échec winget (0x%X)", "winget failed (0x%X)"), c2), false
 	}
-	return fmt.Sprintf("Échec winget (0x%X)", code), false
+	return fmt.Sprintf(tr("Échec winget (0x%X)", "winget failed (0x%X)"), code), false
 }
 
 // ---------- Chocolatey ----------
@@ -200,7 +201,7 @@ func ensureChoco(ui UI) bool {
 		chocoReady = true
 		return true
 	}
-	ui.Step("Installation de Chocolatey (script officiel)…")
+	ui.Step(tr("Installation de Chocolatey (script officiel)…", "Installing Chocolatey (official script)…"))
 	ps := `Set-ExecutionPolicy Bypass -Scope Process -Force; ` +
 		`[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; ` +
 		`iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))`
@@ -213,26 +214,26 @@ func ensureChoco(ui UI) bool {
 
 func viaChoco(ui UI, a App) (string, bool) {
 	if !ensureChoco(ui) {
-		return "Chocolatey indisponible", false
+		return tr("Chocolatey indisponible", "Chocolatey unavailable"), false
 	}
 	// « upgrade » installe le logiciel s'il manque, ou le met à jour vers la dernière version stable.
 	_, err := run(chocoPath(), "upgrade", a.Choco, "-y", "--no-progress", "--limit-output")
 	if err == nil {
-		return "Installé (Chocolatey)", true
+		return tr("Installé (Chocolatey)", "Installed (Chocolatey)"), true
 	}
 	code, _ := exitCode(err)
 	if code == 1641 || code == 3010 {
-		return "Installé, redémarrage conseillé", true
+		return tr("Installé, redémarrage conseillé", "Installed, restart recommended"), true
 	}
-	return fmt.Sprintf("Échec Chocolatey (%d)", code), false
+	return fmt.Sprintf(tr("Échec Chocolatey (%d)", "Chocolatey failed (%d)"), code), false
 }
 
 func openOfficial(a App) string {
 	if a.URL == "" {
-		return "Aucune méthode disponible"
+		return tr("Aucune méthode disponible", "No method available")
 	}
 	openURL(a.URL)
-	return "Page officielle ouverte"
+	return tr("Page officielle ouverte", "Official page opened")
 }
 
 func install(ui UI, a App, mode string) (string, bool) {
@@ -253,7 +254,7 @@ func install(ui UI, a App, mode string) (string, bool) {
 		}
 		last = m
 	}
-	if m := openOfficial(a); m != "Aucune méthode disponible" || last == "" {
+	if m := openOfficial(a); m != tr("Aucune méthode disponible", "No method available") || last == "" {
 		return m, false
 	}
 	return last, false
@@ -283,14 +284,14 @@ type UI interface {
 func worker(ui UI, p *Payload, elevated bool) {
 	n := len(p.Apps)
 	if !elevated && !p.Demo {
-		ui.Step("Sans droits administrateur : certains logiciels demanderont une confirmation.")
+		ui.Step(tr("Sans droits administrateur : certains logiciels demanderont une confirmation.", "No administrator rights: some apps will ask for confirmation."))
 		time.Sleep(1500 * time.Millisecond)
 	}
 	if p.Mode == "winget" && !hasWinget && !p.Demo {
 		for i := range p.Apps {
 			ui.Item(i, Failed, "winget absent")
 		}
-		ui.Finish("winget est absent de ce PC. Installez « App Installer » depuis le Microsoft Store, ou relancez Instalyo avec la méthode Automatique ou Chocolatey.", false)
+		ui.Finish(tr("winget est absent de ce PC. Installez « App Installer » depuis le Microsoft Store, ou relancez Instalyo avec la méthode Automatique ou Chocolatey.", "winget is missing on this PC. Install “App Installer” from the Microsoft Store, or run Instalyo again with the Automatic or Chocolatey method."), false)
 		return
 	}
 	start := time.Now()
@@ -298,19 +299,19 @@ func worker(ui UI, p *Payload, elevated bool) {
 	for i, a := range p.Apps {
 		if ui.Cancelled() {
 			for j := i; j < n; j++ {
-				ui.Item(j, Waiting, "Annulé")
+				ui.Item(j, Waiting, tr("Annulé", "Cancelled"))
 			}
 			break
 		}
-		ui.Step(fmt.Sprintf("Installation de %s (%d sur %d)…", a.Name, i+1, n))
-		ui.Item(i, Running, "En cours…")
+		ui.Step(fmt.Sprintf(tr("Installation de %s (%d sur %d)…", "Installing %s (%d of %d)…"), a.Name, i+1, n))
+		ui.Item(i, Running, tr("En cours…", "Installing…"))
 		var msg string
 		var success bool
 		if p.Demo {
 			time.Sleep(1500 * time.Millisecond)
-			msg, success = "Installé (démonstration)", true
+			msg, success = tr("Installé (démonstration)", "Installed (demo)"), true
 			if i == n-1 && n > 2 {
-				msg, success = "Échec (exemple de démonstration)", false
+				msg, success = tr("Échec (exemple de démonstration)", "Failed (demo example)"), false
 			}
 		} else {
 			msg, success = install(ui, a, p.Mode)
@@ -327,15 +328,25 @@ func worker(ui UI, p *Payload, elevated bool) {
 	d := time.Since(start).Round(time.Second)
 	switch {
 	case ui.Cancelled():
-		ui.Finish(fmt.Sprintf("Installation arrêtée : %d logiciel(s) installé(s).", ok), false)
+		ui.Finish(fmt.Sprintf(tr("Installation arrêtée : %d logiciel(s) installé(s).", "Installation stopped: %d app(s) installed."), ok), false)
 	case len(ko) == 0:
-		ui.Finish(fmt.Sprintf("Terminé en %s : les %d logiciels sont installés et à jour.", d, n), true)
+		ui.Finish(fmt.Sprintf(tr("Terminé en %s : les %d logiciels sont installés et à jour.", "Done in %s: all %d apps are installed and up to date."), d, n), true)
 	default:
-		ui.Finish(fmt.Sprintf("Terminé en %s : %d sur %d installés. À finir à la main : %s.", d, ok, n, strings.Join(ko, ", ")), false)
+		ui.Finish(fmt.Sprintf(tr("Terminé en %s : %d sur %d installés. À finir à la main : %s.", "Done in %s: %d of %d installed. To finish by hand: %s."), d, ok, n, strings.Join(ko, ", ")), false)
 	}
 }
 
 var cancelFlag atomic.Bool
+
+// Langue de la fenêtre : choisie sur le site et transmise dans la liste.
+var english bool
+
+func tr(fr, en string) string {
+	if english {
+		return en
+	}
+	return fr
+}
 
 func main() {
 	p, err := readPayload()
@@ -343,6 +354,7 @@ func main() {
 		fatal("Instalyo", "Erreur : "+err.Error()+"\n\nRetéléchargez votre installateur sur le site.")
 		return
 	}
+	english = p.Lang == "en"
 	elevated := isAdmin() || p.Demo
 	if !elevated && !(len(os.Args) > 1 && os.Args[1] == "--elevated") {
 		if relaunchElevated() {
@@ -350,11 +362,11 @@ func main() {
 		}
 	}
 	ui := newUI()
-	sub := fmt.Sprintf("%d logiciel(s) · dernière version stable", len(p.Apps))
+	sub := fmt.Sprintf(tr("%d logiciel(s) · dernière version stable", "%d app(s) · latest stable version"), len(p.Apps))
 	if p.Demo {
-		sub = fmt.Sprintf("%d logiciel(s) · DÉMONSTRATION, rien n'est installé", len(p.Apps))
+		sub = fmt.Sprintf(tr("%d logiciel(s) · DÉMONSTRATION, rien n'est installé", "%d app(s) · DEMO, nothing is installed"), len(p.Apps))
 	}
-	ui.Start("Installation de vos logiciels", sub, p.Apps)
+	ui.Start(tr("Installation de vos logiciels", "Installing your apps"), sub, p.Apps)
 	go worker(ui, p, elevated)
 	ui.Wait()
 }

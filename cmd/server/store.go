@@ -214,7 +214,39 @@ func (s *Store) rebuildDataJS() {
 	b, _ := json.Marshal(pub)
 	// Neutralise toute séquence qui pourrait sortir du contexte JavaScript.
 	r := strings.NewReplacer("<", `\u003c`, ">", `\u003e`, "&", `\u0026`, "\u2028", `\u2028`, "\u2029", `\u2029`)
-	s.dataJS = []byte("window.INSTALYO_DATA=" + r.Replace(string(b)) + ";")
+	js := "window.INSTALYO_DATA=" + r.Replace(string(b)) + ";"
+	// traductions anglaises facultatives (i18n-en.json) : uniquement des textes, longueur bornée
+	if raw, err := os.ReadFile(s.path("i18n-en.json")); err == nil && len(raw) < 512<<10 {
+		var en struct {
+			Apps       map[string]string `json:"apps"`
+			Categories map[string]string `json:"categories"`
+			Packs      map[string]struct {
+				Name string `json:"name"`
+				Desc string `json:"desc"`
+			} `json:"packs"`
+		}
+		if json.Unmarshal(raw, &en) == nil {
+			clip := func(v string, n int) string {
+				if r := []rune(v); len(r) > n {
+					return string(r[:n])
+				}
+				return v
+			}
+			for k, v := range en.Apps {
+				en.Apps[k] = clip(v, 200)
+			}
+			for k, v := range en.Categories {
+				en.Categories[k] = clip(v, 60)
+			}
+			for k, v := range en.Packs {
+				v.Name, v.Desc = clip(v.Name, 60), clip(v.Desc, 200)
+				en.Packs[k] = v
+			}
+			eb, _ := json.Marshal(en)
+			js += "\nwindow.INSTALYO_EN=" + r.Replace(string(eb)) + ";"
+		}
+	}
+	s.dataJS = []byte(js)
 }
 
 // ---------- validation ----------
