@@ -1,0 +1,65 @@
+# Publie le site sur GitHub Pages à chaque modification, et chaque nuit
+# met à jour les numéros de version et récupère les logos manquants.
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"   # chaque nuit (heure UTC)
+  workflow_dispatch:        # bouton « Run workflow » dans l'onglet Actions
+
+permissions:
+  contents: write   # enregistrer les versions et logos mis à jour
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Construire Instalyo
+        run: go build -trimpath -o instalyo-server ./cmd/server
+
+      - name: Mettre à jour les versions et les logos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./instalyo-server -data data -refresh
+
+      - name: Enregistrer les mises à jour dans le dépôt
+        run: |
+          git config user.name "instalyo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/site.json data/icons
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise à jour automatique : versions et logos"
+            git pull --rebase origin main && git push
+          fi
+
+      - name: Générer le site
+        run: |
+          FORM=$(jq -r '.formulaire // ""' reglages.json)
+          DOMAINE=$(jq -r '.domaine // ""' reglages.json)
+          ./instalyo-server -data data -export _site -form "$FORM" -cname "$DOMAINE"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploiement
+        uses: actions/deploy-pages@v4
