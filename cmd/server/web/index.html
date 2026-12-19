@@ -81,6 +81,7 @@ nav a.cta{background:var(--ink);color:var(--bg)}
     <h1 id="heroTitle">Tous vos logiciels.<br>Un seul installateur.</h1>
     <p id="heroText">Cochez ce dont vous avez besoin, puis installez tout d'un coup avec notre .exe, avec Chocolatey ou depuis les sites officiels. Toujours la dernière version stable.</p>
     <label class="search" for="q"><input id="q" type="search" placeholder="Chercher : VLC, Discord, Python…" autocomplete="off"><span id="qcount"></span></label>
+    <p class="trustline">Gratuit · sans publicité · aucun logiciel ajouté · <a href="#confiance">code source public</a></p>
     <div class="stats"><div><b id="stApps">0</b><small>logiciels</small></div><div><b id="stCats">0</b><small>catégories</small></div><div><b>3</b><small>façons d'installer</small></div></div>
   </div>
   <div class="r" aria-hidden="true">
@@ -158,6 +159,39 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 .faq summary{cursor:pointer;font-weight:600}
 .faq p{color:#bdbdbd;margin:10px 0 0;font-size:15px}
 </style>
+<style>
+.trustline{font-size:14px;color:var(--soft);margin:14px 0 0}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.trust>div{border:var(--bw) solid var(--line);background:var(--card);border-radius:var(--r);padding:20px}
+.trust h3{font-size:19px;margin-bottom:8px}
+.trust p{margin:0;color:var(--soft);font-size:15px}
+.trust a{font-weight:600}
+.smart{margin-top:16px;border:var(--bw) solid var(--line);border-radius:var(--r);padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}
+@media(max-width:760px){.smart{grid-template-columns:minmax(0,1fr)}}
+.smart ol{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.smart ol b{color:var(--ink)}
+.ss{background:#1f5fae;color:#fff;border-radius:10px;padding:18px 20px;font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.ss strong{display:block;font-size:20px;font-weight:400;margin-bottom:8px}
+.ss u{opacity:.9}
+.ss span{display:inline-block;margin-top:12px;border:1px solid #fff;padding:6px 14px}
+</style>
+<section class="sec" id="confiance"><div class="wrap">
+  <h2>Pourquoi vous pouvez nous faire confiance</h2>
+  <p class="sub">Un installateur qui installe d'autres programmes, ça se vérifie. Voici exactement ce qu'Instalyo fait, et ne fait pas.</p>
+  <div class="trust">
+    <div><h3>Rien n'est hébergé ici</h3><p>Chaque logiciel est téléchargé depuis les serveurs officiels de son éditeur, via winget (Microsoft) ou Chocolatey. Instalyo ne modifie aucun fichier.</p></div>
+    <div><h3>Aucun logiciel ajouté</h3><p>Pas de barre d'outils, pas de « offre partenaire », pas de case cachée : seuls les logiciels que vous cochez sont installés.</p></div>
+    <div><h3>Code source public</h3><p>Tout le code du site et de l'installateur est consultable. <a id="repoLink" href="https://github.com/" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a></p></div>
+    <div><h3>Vérifiable par vous</h3><p>Avant de lancer le fichier, faites-le analyser par plus de 60 antivirus : <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">VirusTotal ↗</a></p></div>
+  </div>
+  <div class="smart">
+    <div><h3 style="font-size:20px">« Windows a protégé votre ordinateur » ?</h3>
+      <p class="sub" style="margin:8px 0 0">C'est normal : Windows affiche ce message pour tout programme récent qu'il ne connaît pas encore, même sans danger. Pour continuer :</p>
+      <ol><li>Cliquez sur <b>Informations complémentaires</b>.</li><li>Puis sur <b>Exécuter quand même</b>.</li></ol></div>
+    <div class="ss" aria-hidden="true"><strong>Windows a protégé votre ordinateur</strong>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.<br><u>Informations complémentaires</u><br><span>Exécuter quand même</span></div>
+  </div>
+</div></section>
+
 <section class="sec" id="fonctionnement"><div class="wrap">
   <h2>Comment ça marche</h2>
   <p class="sub">Instalyo s'appuie sur winget (le gestionnaire de paquets de Windows) et sur Chocolatey. Les deux téléchargent les installateurs depuis les serveurs officiels des éditeurs.</p>
@@ -238,7 +272,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .dock .lbl small{display:block;color:#a3a3a3;overflow:hidden;text-overflow:ellipsis}
 .dock .clr{background:transparent;border:1px solid #333;color:#ddd;border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
 .dock .btn{white-space:nowrap}
-@media(max-width:520px){.dock .clr{display:none}.dock .btn{padding:12px 14px;font-size:15px}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--accent);color:var(--onMint);padding:12px 18px;border-radius:12px;font-weight:600;z-index:40;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:520px){.dock #dClear{display:none}.dock #dShare{padding:10px}.dock .btn{padding:12px 14px;font-size:15px}}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;place-items:center;padding:20px}
 .dlg.show{display:grid}
 .dlg .box2{background:var(--bg);border-radius:var(--r);max-width:460px;width:100%;padding:24px;display:grid;gap:12px}
@@ -271,9 +307,12 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <div class="dock" id="dock"><div class="in">
   <span class="cnt" id="dCount">0</span>
   <span class="lbl" id="dLbl">logiciel sélectionné<small id="dNames"></small></span>
+  <button class="clr" id="dShare" type="button" title="Copier un lien qui coche ces logiciels">Partager</button>
   <button class="clr" id="dClear" type="button">Tout décocher</button>
   <button class="btn mint" id="dGo" type="button">Créer mon installateur</button>
 </div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="dlg get" id="get" role="dialog" aria-modal="true" aria-labelledby="getT"><div class="box2">
   <button class="x" id="getClose" type="button" aria-label="Fermer">×</button>

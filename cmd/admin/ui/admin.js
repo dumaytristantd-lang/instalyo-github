@@ -77,9 +77,13 @@ function showApp() { $("login").hidden = true; $("app").hidden = false; renderNa
 
 // ---------- navigation ----------
 const VIEWS = [["dash","Tableau de bord"],["apps","Logiciels"],["cats","Catégories"],["packs","Packs"],["look","Apparence"],["reqs","Demandes"],["mail","E-mail"],["settings","Réglages"]];
+// Site publié sur GitHub Pages : pas de serveur en ligne, donc ni demandes reçues ici, ni e-mails, ni statistiques.
+const GH = () => S && S.github;
+const views = () => GH() ? VIEWS.filter(([k]) => k !== "reqs" && k !== "mail") : VIEWS;
 function renderNav() {
   const n = (S.requests || []).filter(r => r.status === "nouvelle").length;
-  $("nav").innerHTML = VIEWS.map(([k, v]) => `<button type="button" data-v="${k}" aria-current="${view === k}">${esc(v)}${k === "reqs" && n ? `<span class="badge">${n}</span>` : ""}</button>`).join("");
+  if (!views().some(([k]) => k === view)) view = "dash";
+  $("nav").innerHTML = views().map(([k, v]) => `<button type="button" data-v="${k}" aria-current="${view === k}">${esc(v)}${k === "reqs" && n ? `<span class="badge">${n}</span>` : ""}</button>`).join("");
 }
 $("nav").addEventListener("click", e => {
   const b = e.target.closest("button[data-v]"); if (!b) return;
@@ -121,7 +125,15 @@ function dash() {
   const sum = r => r.reduce((a, b) => a + b[1], 0);
   const newReq = S.requests.filter(r => r.status === "nouvelle").length;
   const up = Math.round((Date.now() - new Date(S.started)) / 3600000);
-  $("main").innerHTML = head("Tableau de bord", `<button class="btn ghost" id="reload" type="button">Actualiser</button>`) + `
+  const noLogo = S.site.apps.filter(a => !a.icon).length;
+  $("main").innerHTML = head("Tableau de bord", `<button class="btn ghost" id="reload" type="button">Actualiser</button>`) + (GH() ? `
+  <div class="grid g4">
+    <div class="card kpi"><b>${S.site.apps.length}</b><span>logiciels au catalogue</span></div>
+    <div class="card kpi"><b>${S.site.categories.length}</b><span>catégories</span></div>
+    <div class="card kpi"><b>${S.site.packs.length}</b><span>packs</span></div>
+    <div class="card kpi"><b>${noLogo}</b><span>logiciel${noLogo > 1 ? "s" : ""} sans logo</span></div>
+  </div>
+  <div class="card"><h2>État du catalogue</h2><p class="muted" style="margin-top:-6px">Vos modifications sont publiées en ligne après « Commit to main » puis « Push origin » dans GitHub Desktop.</p><ul class="st" id="self"><li class="muted">Analyse…</li></ul></div>` : `
   <div class="grid g4">
     <div class="card kpi"><b>${S.site.apps.length}</b><span>logiciels au catalogue</span></div>
     <div class="card kpi"><b>${sum(v7)}</b><span>visites sur 7 jours</span></div>
@@ -132,7 +144,7 @@ function dash() {
     <div class="card"><h2>Visites</h2>${bars(v7)}</div>
     <div class="card"><h2>Installateurs créés</h2>${bars(i7)}</div>
   </div>
-  <div class="card"><h2>État du serveur et sécurité</h2><p class="muted" style="margin-top:-6px">Serveur v${esc(S.version)}, démarré il y a ${up} h.</p><ul class="st" id="self"><li class="muted">Analyse…</li></ul></div>
+  <div class="card"><h2>État du serveur et sécurité</h2><p class="muted" style="margin-top:-6px">Serveur v${esc(S.version)}, démarré il y a ${up} h.</p><ul class="st" id="self"><li class="muted">Analyse…</li></ul></div>`) + `
   <div class="card"><h2>Vérifier le catalogue</h2>
     <p class="muted" style="margin-top:-6px">Contrôle chaque logiciel dans winget et Chocolatey, teste le lien officiel et récupère la dernière version stable.</p>
     <div class="row"><label class="chk"><input type="checkbox" id="ckUp" checked> Mettre à jour les numéros de version</label><button class="btn mint" id="ckGo" type="button">Lancer la vérification</button></div>
@@ -140,7 +152,9 @@ function dash() {
   </div>`;
   $("reload").onclick = async () => { await guarded(refresh, "Actualisé"); render(); renderNav(); };
   $("ckGo").onclick = async () => { await guarded(() => api("POST", "check", { update: $("ckUp").checked })); pollCheck(); };
+  const GH_ITEMS = ["Dossier de données", "Installateur .exe", "Catalogue", "Logos", "Vérification du catalogue"];
   api("GET", "selftest").then(list => {
+    if (GH()) list = list.filter(i => GH_ITEMS.includes(i.name));
     $("self").innerHTML = list.map(i => `<li><b>${esc(i.name)}</b><span class="pill ${i.level}">${{ ok: "OK", warn: "À voir", bad: "Problème" }[i.level] || ""}</span><span class="muted">${esc(i.detail)}</span></li>`).join("");
   }).catch(e => $("self").innerHTML = `<li>${esc(e.message)}</li>`);
   renderCheck(S.check); if (S.check.running) pollCheck();
@@ -439,6 +453,7 @@ function mail() {
 // ---------- réglages ----------
 async function settings() {
   const st = S.settings, cfg = await call("GET", "/local/config");
+  if (GH()) return settingsGithub(st);
   $("main").innerHTML = head("Réglages") + `<div class="grid g2">
   <div class="card grid"><h2>Site</h2>
     <label class="f">Adresse publique du site <small>utilisée dans les e-mails</small><input id="sUrl" value="${esc(st.publicUrl)}" placeholder="https://instalyo.com"></label>
@@ -461,6 +476,31 @@ async function settings() {
   if (cfg.direct) return;
   $("sChange").onclick = () => showLogin(cfg.server);
   $("sForget").onclick = async () => { if (!confirm("Oublier ce serveur et son jeton sur cet ordinateur ?")) return; await call("PUT", "/local/config", { forget: true }); showLogin(""); };
+}
+
+function settingsGithub(st) {
+  const g = S.github, fid = (g.formulaire.match(/formspree\.io\/f\/([A-Za-z0-9]+)/) || [])[1];
+  $("main").innerHTML = head("Réglages") + `<div class="grid g2">
+  <div class="card grid"><h2>Site en ligne (GitHub)</h2>
+    <label class="f">Formulaire « Proposer un logiciel » <small>adresse Formspree, ex. https://formspree.io/f/xxxxxxx</small><input id="gForm" value="${esc(g.formulaire)}" placeholder="https://formspree.io/f/…"></label>
+    <label class="f">Nom de domaine <small>facultatif, ex. instalyo.com — laissez vide pour l'adresse github.io</small><input id="gDom" value="${esc(g.domaine)}" placeholder="instalyo.com"></label>
+    <button class="btn mint" id="gSave" type="button">Enregistrer</button>
+  </div>
+  <div class="card grid"><h2>Demandes des visiteurs</h2>
+    <p style="margin:0">Les propositions de logiciels arrivent par e-mail et dans Formspree.</p>
+    ${fid ? `<p style="margin:0"><a href="https://formspree.io/forms/${esc(fid)}/submissions" target="_blank" rel="noopener">Ouvrir les demandes reçues ↗</a></p>` : `<p class="muted" style="margin:0">Aucun formulaire configuré : les visiteurs ne peuvent rien envoyer.</p>`}
+    <h2 style="margin-top:10px">Vérification du catalogue</h2>
+    <label class="f">Jeton GitHub <small>${st.hasGithubToken ? "enregistré" : "facultatif"} — accélère la vérification depuis ce PC</small><input id="sGh" type="password" autocomplete="off" placeholder="${st.hasGithubToken ? "laisser vide pour garder" : "ghp_…"}"></label>
+    <button class="btn ghost" id="sSave" type="button">Enregistrer le jeton</button>
+    <p class="muted" style="margin:0;font-size:13px">En ligne, GitHub met à jour les versions et les logos chaque nuit tout seul.</p>
+  </div></div>`;
+  $("gSave").onclick = async () => {
+    try { await guarded(() => api("PUT", "github", { formulaire: $("gForm").value.trim(), domaine: $("gDom").value.trim() }), "Réglages enregistrés — publiez avec GitHub Desktop"); await refresh(); settings(); } catch (e) {}
+  };
+  $("sSave").onclick = async () => {
+    if (!$("sGh").value) return;
+    try { await guarded(() => api("PUT", "settings", { publicUrl: st.publicUrl, autoUpdate: st.autoUpdate, githubToken: $("sGh").value.trim() }), "Jeton enregistré"); await refresh(); settings(); } catch (e) {}
+  };
 }
 
 boot().catch(e => showLogin("", e.message));

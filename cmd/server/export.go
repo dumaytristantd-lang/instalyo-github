@@ -69,7 +69,27 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		connect += " " + u.Scheme + "://" + u.Host
 	}
 	meta := `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src ` + connect + `; base-uri 'none'; form-action 'self'; object-src 'none'">` + "\n" + `<meta name="referrer" content="strict-origin-when-cross-origin">` + "\n"
-	page := strings.Replace(string(idx), `<meta name="viewport"`, meta+`<meta name="viewport"`, 1)
+	// adresse publique : le domaine, sinon l'adresse GitHub Pages déduite du dépôt (dans GitHub Actions)
+	base, repo := "", ""
+	if gr := os.Getenv("GITHUB_REPOSITORY"); regexp.MustCompile(`^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$`).MatchString(gr) {
+		repo = "https://github.com/" + gr
+		owner, name, _ := strings.Cut(gr, "/")
+		base = "https://" + strings.ToLower(owner) + ".github.io/" + name + "/"
+		if strings.EqualFold(name, owner+".github.io") {
+			base = "https://" + strings.ToLower(owner) + ".github.io/"
+		}
+	}
+	if cname != "" {
+		base = "https://" + cname + "/"
+	}
+	extra := meta
+	if base != "" {
+		extra += `<link rel="canonical" href="` + base + `">` + "\n" + `<meta property="og:url" content="` + base + `">` + "\n"
+	}
+	page := strings.Replace(string(idx), `<meta name="viewport"`, extra+`<meta name="viewport"`, 1)
+	// liens fixes vers les pages du catalogue (pour Google et pour les visiteurs)
+	page = strings.Replace(page, `<span>Les marques citées`, `<span><a href="logiciels/">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener">Code source</a>`, false: ""}[repo != ""]+`</span>
+  <span>Les marques citées`, 1)
 	if err := write("index.html", []byte(page)); err != nil {
 		return err
 	}
@@ -80,7 +100,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		}
 	}
 	// données publiques + réglages du mode statique
-	st, _ := json.Marshal(map[string]string{"form": form})
+	st, _ := json.Marshal(map[string]string{"form": form, "repo": repo})
 	data := strings.TrimSuffix(string(s.store.PublicData()), ";") + ";\nwindow.INSTALYO_STATIC=" + string(st) + ";\n"
 	if err := write("data.js", []byte(data)); err != nil {
 		return err
@@ -103,11 +123,19 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		}
 		n++
 	}
-	write("robots.txt", []byte("User-agent: *\nAllow: /\n"))
+	pages, err := writeSEO(s, dir, base)
+	if err != nil {
+		return err
+	}
+	robots := "User-agent: *\nAllow: /\n"
+	if base != "" {
+		robots += "Sitemap: " + base + "sitemap.xml\n"
+	}
+	write("robots.txt", []byte(robots))
 	write(".nojekyll", nil) // GitHub Pages : servir les fichiers tels quels
 	if cname != "" {
 		write("CNAME", []byte(cname+"\n"))
 	}
-	log.Printf("site statique écrit dans %s (%d logos, formulaire : %s)", dir, n, map[bool]string{true: form, false: "non configuré"}[form != ""])
+	log.Printf("site statique écrit dans %s (%d logos, %d pages logiciels/packs, adresse %q, formulaire : %s)", dir, n, pages, base, map[bool]string{true: form, false: "non configuré"}[form != ""])
 	return nil
 }

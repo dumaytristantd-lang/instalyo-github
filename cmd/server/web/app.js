@@ -110,7 +110,10 @@ function refreshMarks(){
   APPS = (DATA.apps||[]).filter(a=>a && a.n && (a.w||a.ch));
   UPDATED = DATA.updated ? new Date(DATA.updated+"T12:00:00").toLocaleDateString("fr-FR") : "";
   byId = new Map(APPS.map(a=>[keyOf(a),a]));
-  saved.forEach(id=>byId.has(id)&&sel.add(id));
+  // lien partagé : ?l=id1,id2 coche ces logiciels (prioritaire sur la sélection gardée)
+  const shared = (new URLSearchParams(location.search).get("l")||"").split(",").filter(id=>byId.has(id));
+  if (shared.length) { shared.forEach(id=>sel.add(id)); history.replaceState(null,"",location.pathname+location.hash); setTimeout(()=>{ toast(`${shared.length} logiciel${shared.length>1?"s":""} coché${shared.length>1?"s":""} grâce au lien partagé`); }, 300); }
+  else saved.forEach(id=>byId.has(id)&&sel.add(id));
   loaded = true;
   if (!APPS.length) { $("catalog").innerHTML = `<div class="empty">Le catalogue est vide pour le moment.</div>`; }
   $("stApps").textContent = APPS.length;
@@ -142,6 +145,20 @@ $("packList").addEventListener("click", e=>{
   refreshMarks();
 });
 $("dClear").addEventListener("click", ()=>{ sel.clear(); refreshMarks(); });
+let toastT;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"), 2600); }
+$("dShare").addEventListener("click", async ()=>{
+  if (!sel.size) return;
+  const url = location.origin + location.pathname + "?l=" + [...sel].map(encodeURIComponent).join(",");
+  const n = sel.size;
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+    try { await navigator.share({title:"Ma sélection Instalyo", text:`${n} logiciel${n>1?"s":""} à installer d'un coup`, url}); return; } catch(e){ if (e?.name==="AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast("Lien copié : envoyez-le, il cochera les mêmes logiciels"); }
+  catch(e){ prompt("Copiez ce lien :", url); }
+});
+if (window.INSTALYO_STATIC?.repo && /^https:\/\/github\.com\//.test(window.INSTALYO_STATIC.repo)) $("repoLink").href = window.INSTALYO_STATIC.repo;
+else $("repoLink").hidden = true;
 
 // ---------- panneau « Installer » ----------
 const chosen = () => [...sel].map(id=>byId.get(id));

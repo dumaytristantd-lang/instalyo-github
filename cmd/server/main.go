@@ -57,6 +57,8 @@ type Server struct {
 	// localAdmin : test sur un PC uniquement. L'administration s'ouvre sans jeton,
 	// mais seulement pour une requête venant de ce PC, vers localhost, depuis la page d'admin elle-même.
 	localAdmin bool
+	// githubCfg : site publié sur GitHub Pages ; chemin de reglages.json (formulaire, domaine).
+	githubCfg string
 }
 
 func localHost(h string) bool {
@@ -426,7 +428,59 @@ func (s *Server) adminState(w http.ResponseWriter, r *http.Request) {
 		"version": version, "started": s.started, "logosBusy": s.logos.Busy(), "site": s.store.Site(), "requests": s.store.Requests(),
 		"smtp": sm, "mailLast": last, "stats": s.store.StatsCopy(), "check": s.checker.Report(),
 		"settings": map[string]any{"publicUrl": cfg.PublicURL, "autoUpdate": cfg.AutoUpdate, "hasGithubToken": cfg.GitHubToken != "", "trustProxy": cfg.TrustProxy},
+		"github":   s.readGithubCfg(),
 	})
+}
+
+// Réglages du site publié sur GitHub Pages (fichier reglages.json du dépôt).
+type githubSettings struct {
+	Formulaire string `json:"formulaire"`
+	Domaine    string `json:"domaine"`
+}
+
+func (s *Server) readGithubCfg() *githubSettings {
+	if s.githubCfg == "" {
+		return nil
+	}
+	g := &githubSettings{}
+	if b, err := os.ReadFile(s.githubCfg); err == nil {
+		json.Unmarshal(b, g)
+	}
+	return g
+}
+
+func (s *Server) adminPutGithub(w http.ResponseWriter, r *http.Request) {
+	if s.githubCfg == "" {
+		fail(w, 404, "réglage réservé au site publié sur GitHub")
+		return
+	}
+	var in githubSettings
+	if err := decodeBody(w, r, 2<<10, &in); err != nil {
+		fail(w, 400, err.Error())
+		return
+	}
+	in.Formulaire = strings.TrimSpace(in.Formulaire)
+	in.Domaine = strings.ToLower(strings.TrimSpace(in.Domaine))
+	in.Domaine = strings.TrimSuffix(strings.TrimPrefix(strings.TrimPrefix(in.Domaine, "https://"), "http://"), "/")
+	if in.Formulaire != "" && (!httpsURL(in.Formulaire) || len(in.Formulaire) > 200) {
+		fail(w, 400, "l'adresse du formulaire doit commencer par https:// (ex. https://formspree.io/f/xxxxxxx)")
+		return
+	}
+	if in.Domaine != "" && !reDomain.MatchString(in.Domaine) {
+		fail(w, 400, "nom de domaine invalide (ex. instalyo.com)")
+		return
+	}
+	b, _ := json.MarshalIndent(in, "", "  ")
+	tmp := s.githubCfg + ".tmp"
+	if err := os.WriteFile(tmp, append(b, '\n'), 0o644); err != nil {
+		fail(w, 500, err.Error())
+		return
+	}
+	if err := os.Rename(tmp, s.githubCfg); err != nil {
+		fail(w, 500, err.Error())
+		return
+	}
+	writeJSONResp(w, 200, in)
 }
 
 func (s *Server) adminPutSite(w http.ResponseWriter, r *http.Request) {
@@ -746,6 +800,7 @@ func main() {
 	exportDir := flag.String("export", "", "écrit le site en fichiers statiques dans ce dossier (GitHub Pages), puis quitte")
 	formURL := flag.String("form", "", "avec -export : adresse https du service de formulaire (ex. Formspree)")
 	cname := flag.String("cname", "", "avec -export : domaine personnalisé (ex. instalyo.com)")
+	githubCfg := flag.String("github", "", "avec -local-admin : site publié sur GitHub Pages, chemin de reglages.json")
 	localAdmin := flag.Bool("local-admin", false, "TEST SUR UN PC : administration sur http://localhost:PORT/admin/ sans jeton (refusé si le serveur écoute sur le réseau)")
 	flag.Parse()
 
@@ -779,6 +834,9 @@ func main() {
 	}
 
 	s := &Server{store: store, started: time.Now(), limits: &Limiter{hits: map[string][]time.Time{}}, localAdmin: *localAdmin}
+	if *githubCfg != "" && *localAdmin {
+		s.githubCfg = *githubCfg
+	}
 	s.mailer = &Mailer{store: store}
 	s.checker = NewChecker(store)
 	s.logos = NewLogoFetcher(store)
@@ -820,6 +878,7 @@ func main() {
 	mux.HandleFunc("PUT /api/admin/smtp", s.admin(s.adminPutSMTP))
 	mux.HandleFunc("POST /api/admin/smtp/test", s.admin(s.adminTestSMTP))
 	mux.HandleFunc("PUT /api/admin/settings", s.admin(s.adminPutSettings))
+	mux.HandleFunc("PUT /api/admin/github", s.admin(s.adminPutGithub))
 	mux.HandleFunc("PUT /api/admin/requests/{id}", s.admin(s.adminRequestStatus))
 	mux.HandleFunc("DELETE /api/admin/requests/{id}", s.admin(s.adminDeleteRequest))
 	mux.HandleFunc("POST /api/admin/icons", s.admin(s.adminUploadIcon))
