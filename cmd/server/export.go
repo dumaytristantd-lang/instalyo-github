@@ -123,6 +123,18 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		}
 		n++
 	}
+	// fichiers de vérification (Google Search Console, Bing…) déposés dans data/public : copiés tels quels à la racine
+	if ents, err := os.ReadDir(filepath.Join(s.store.dir, "public")); err == nil {
+		rePub := regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(html|txt|xml)$`)
+		for _, e := range ents {
+			if !e.Type().IsRegular() || !rePub.MatchString(e.Name()) || e.Name() == "index.html" || e.Name() == "sitemap.xml" || e.Name() == "robots.txt" {
+				continue
+			}
+			if b, err := os.ReadFile(filepath.Join(s.store.dir, "public", e.Name())); err == nil && len(b) < 64<<10 {
+				write(e.Name(), b)
+			}
+		}
+	}
 	pages, err := writeSEO(s, dir, base)
 	if err != nil {
 		return err
