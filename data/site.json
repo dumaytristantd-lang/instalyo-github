@@ -18,19 +18,19 @@
   },
   {
    "id": "com",
-   "name": "Messagerie & visio"
+   "name": "Messagerie \u0026 visio"
   },
   {
    "id": "media",
-   "name": "Musique & vidéo"
+   "name": "Musique \u0026 vidéo"
   },
   {
    "id": "img",
-   "name": "Images & design"
+   "name": "Images \u0026 design"
   },
   {
    "id": "office",
-   "name": "Bureautique & PDF"
+   "name": "Bureautique \u0026 PDF"
   },
   {
    "id": "dev",
@@ -42,15 +42,15 @@
   },
   {
    "id": "sec",
-   "name": "Sécurité & mots de passe"
+   "name": "Sécurité \u0026 mots de passe"
   },
   {
    "id": "cloud",
-   "name": "Cloud & stockage"
+   "name": "Cloud \u0026 stockage"
   },
   {
    "id": "net",
-   "name": "Réseau & accès à distance"
+   "name": "Réseau \u0026 accès à distance"
   },
   {
    "id": "game",
@@ -145,818 +145,26 @@
  ],
  "apps": [
   {
-   "key": "Google.Chrome",
-   "cat": "nav",
-   "n": "Chrome",
-   "d": "Le navigateur de Google",
-   "w": "Google.Chrome",
-   "ch": "googlechrome",
-   "u": "https://www.google.com/chrome/",
-   "v": "159.0.8154.113"
-  },
-  {
-   "key": "Mozilla.Firefox",
-   "cat": "nav",
-   "n": "Firefox",
-   "d": "Navigateur libre de Mozilla",
-   "w": "Mozilla.Firefox",
-   "ch": "firefox",
-   "u": "https://www.mozilla.org/firefox/new/",
-   "v": "162.0.1"
-  },
-  {
-   "key": "Brave.Brave",
-   "cat": "nav",
-   "n": "Brave",
-   "d": "Bloque les pubs par défaut",
-   "w": "Brave.Brave",
-   "ch": "brave",
-   "u": "https://brave.com/download/",
-   "v": "159.1.101.67"
-  },
-  {
-   "key": "Opera.Opera",
-   "cat": "nav",
-   "n": "Opera",
-   "d": "VPN gratuit intégré",
-   "w": "Opera.Opera",
-   "ch": "opera",
-   "u": "https://www.opera.com/download",
-   "v": "142.0.6098.45"
-  },
-  {
-   "key": "Opera.OperaGX",
-   "cat": "nav",
-   "n": "Opera GX",
-   "d": "Le navigateur pensé pour les joueurs",
-   "w": "Opera.OperaGX",
-   "ch": "opera-gx",
-   "u": "https://www.opera.com/gx",
-   "v": "142.0.6098.35"
-  },
-  {
-   "key": "Vivaldi.Vivaldi",
-   "cat": "nav",
-   "n": "Vivaldi",
-   "d": "Très personnalisable",
-   "w": "Vivaldi.Vivaldi",
-   "ch": "vivaldi",
-   "u": "https://vivaldi.com/download/",
-   "v": "8.3.4191.59"
-  },
-  {
-   "key": "LibreWolf.LibreWolf",
-   "cat": "nav",
-   "n": "LibreWolf",
-   "d": "Firefox orienté vie privée",
-   "w": "LibreWolf.LibreWolf",
-   "ch": "librewolf",
-   "u": "https://librewolf.net/installation/windows/",
-   "v": "162.0.1.1"
-  },
-  {
-   "key": "TorProject.TorBrowser",
-   "cat": "nav",
-   "n": "Tor Browser",
-   "d": "Navigation anonyme",
-   "w": "TorProject.TorBrowser",
-   "ch": "tor-browser",
-   "u": "https://www.torproject.org/download/",
-   "v": "16.0.3"
-  },
-  {
-   "key": "Waterfox.Waterfox",
-   "cat": "nav",
-   "n": "Waterfox",
-   "d": "Firefox rapide et sans télémétrie",
-   "w": "Waterfox.Waterfox",
-   "ch": "waterfox",
-   "u": "https://www.waterfox.net/download/"
-  },
-  {
-   "key": "Discord.Discord",
-   "cat": "com",
-   "n": "Discord",
-   "d": "Salons vocaux et texte",
-   "w": "Discord.Discord",
-   "ch": "discord",
-   "u": "https://discord.com/download",
-   "v": "1.0.9275"
-  },
-  {
-   "key": "Telegram.TelegramDesktop",
-   "cat": "com",
-   "n": "Telegram",
-   "d": "Messagerie rapide",
-   "w": "Telegram.TelegramDesktop",
-   "ch": "telegram",
-   "u": "https://desktop.telegram.org/",
-   "v": "7.5.3"
-  },
-  {
-   "key": "OpenWhisperSystems.Signal",
-   "cat": "com",
-   "n": "Signal",
-   "d": "Messagerie chiffrée",
-   "w": "OpenWhisperSystems.Signal",
-   "ch": "signal",
-   "u": "https://signal.org/download/",
-   "v": "8.39.3"
-  },
-  {
-   "key": "9NKSQGP7F2NH",
-   "cat": "com",
-   "n": "WhatsApp",
-   "d": "Messagerie de Meta",
-   "w": "9NKSQGP7F2NH",
-   "ms": 1,
-   "u": "https://www.whatsapp.com/download"
-  },
-  {
-   "key": "Zoom.Zoom",
-   "cat": "com",
-   "n": "Zoom",
-   "d": "Réunions vidéo",
-   "w": "Zoom.Zoom",
-   "ch": "zoom",
-   "u": "https://zoom.us/download",
-   "v": "7.2.51704"
-  },
-  {
-   "key": "Microsoft.Teams",
-   "cat": "com",
-   "n": "Microsoft Teams",
-   "d": "Travail en équipe",
-   "w": "Microsoft.Teams",
-   "ch": "microsoft-teams-new-bootstrapper",
-   "u": "https://www.microsoft.com/microsoft-teams/download-app"
-  },
-  {
-   "key": "SlackTechnologies.Slack",
-   "cat": "com",
-   "n": "Slack",
-   "d": "Messagerie d'équipe",
-   "w": "SlackTechnologies.Slack",
-   "ch": "slack",
-   "u": "https://slack.com/downloads/windows",
-   "v": "4.53.304"
-  },
-  {
-   "key": "Mozilla.Thunderbird",
-   "cat": "com",
-   "n": "Thunderbird",
-   "d": "Client e-mail libre",
-   "w": "Mozilla.Thunderbird",
-   "ch": "thunderbird",
-   "u": "https://www.thunderbird.net/download/",
-   "v": "162.0"
-  },
-  {
-   "key": "Element.Element",
-   "cat": "com",
-   "n": "Element",
-   "d": "Messagerie Matrix",
-   "w": "Element.Element",
-   "ch": "element-desktop",
-   "u": "https://element.io/download",
-   "v": "1.12.38"
-  },
-  {
-   "key": "VideoLAN.VLC",
-   "cat": "media",
-   "n": "VLC",
-   "d": "Lit toutes les vidéos",
-   "w": "VideoLAN.VLC",
-   "ch": "vlc",
-   "u": "https://www.videolan.org/vlc/download-windows.html",
-   "v": "3.0.24"
-  },
-  {
-   "key": "Spotify.Spotify",
-   "cat": "media",
-   "n": "Spotify",
-   "d": "Musique en streaming",
-   "w": "Spotify.Spotify",
-   "ch": "spotify",
-   "u": "https://www.spotify.com/download/windows/",
-   "v": "1.3.14.3042"
-  },
-  {
-   "key": "clsid2.mpc-hc",
-   "cat": "media",
-   "n": "MPC-HC",
-   "d": "Lecteur vidéo léger",
-   "w": "clsid2.mpc-hc",
-   "ch": "mpc-hc-clsid2",
-   "u": "https://github.com/clsid2/mpc-hc/releases/latest",
-   "v": "2.8.7"
-  },
-  {
-   "key": "Daum.PotPlayer",
-   "cat": "media",
-   "n": "PotPlayer",
-   "d": "Lecteur vidéo complet",
-   "w": "Daum.PotPlayer",
-   "ch": "potplayer",
-   "u": "https://potplayer.tv/",
-   "v": "26.10.21.0"
-  },
-  {
-   "key": "CodecGuide.K-LiteCodecPack.Standard",
-   "cat": "media",
-   "n": "K-Lite Codec Pack",
-   "d": "Codecs audio et vidéo",
-   "w": "CodecGuide.K-LiteCodecPack.Standard",
-   "ch": "k-litecodecpack-standard",
-   "u": "https://codecguide.com/download_k-lite_codec_pack_standard.htm",
-   "v": "20.3.0"
-  },
-  {
-   "key": "OBSProject.OBSStudio",
-   "cat": "media",
-   "n": "OBS Studio",
-   "d": "Streaming et enregistrement",
-   "w": "OBSProject.OBSStudio",
-   "ch": "obs-studio",
-   "u": "https://obsproject.com/download",
-   "v": "33.0.3"
-  },
-  {
-   "key": "Audacity.Audacity",
-   "cat": "media",
-   "n": "Audacity",
-   "d": "Montage audio",
-   "w": "Audacity.Audacity",
-   "ch": "audacity",
-   "u": "https://www.audacityteam.org/download/",
-   "v": "4.0.2.263060742"
-  },
-  {
-   "key": "HandBrake.HandBrake",
-   "cat": "media",
-   "n": "HandBrake",
-   "d": "Conversion vidéo",
-   "w": "HandBrake.HandBrake",
-   "ch": "handbrake",
-   "u": "https://handbrake.fr/downloads.php",
-   "v": "1.11.2"
-  },
-  {
-   "key": "KDE.Kdenlive",
-   "cat": "media",
-   "n": "Kdenlive",
-   "d": "Montage vidéo libre",
-   "w": "KDE.Kdenlive",
-   "ch": "kdenlive",
-   "u": "https://kdenlive.org/download/",
-   "v": "26.12.0"
-  },
-  {
-   "key": "Meltytech.Shotcut",
-   "cat": "media",
-   "n": "Shotcut",
-   "d": "Montage vidéo simple",
-   "w": "Meltytech.Shotcut",
-   "ch": "shotcut",
-   "u": "https://shotcut.org/download/",
-   "v": "26.11.15"
-  },
-  {
-   "key": "Apple.iTunes",
-   "cat": "media",
-   "n": "iTunes",
-   "d": "Musique et appareils Apple",
-   "w": "Apple.iTunes",
-   "ch": "itunes",
-   "u": "https://www.apple.com/itunes/",
-   "v": "12.13.12.3"
-  },
-  {
-   "key": "AIMP.AIMP",
-   "cat": "media",
-   "n": "AIMP",
-   "d": "Lecteur audio",
-   "w": "AIMP.AIMP",
-   "ch": "aimp",
-   "u": "https://www.aimp.ru/?do=download",
-   "v": "5.10.2418"
-  },
-  {
-   "key": "PeterPawlowski.foobar2000",
-   "cat": "media",
-   "n": "foobar2000",
-   "d": "Lecteur audio pour puristes",
-   "w": "PeterPawlowski.foobar2000",
-   "ch": "foobar2000",
-   "u": "https://www.foobar2000.org/download",
-   "v": "2.26.4"
-  },
-  {
-   "key": "Plex.Plex",
-   "cat": "media",
-   "n": "Plex",
-   "d": "Votre médiathèque partout",
-   "w": "Plex.Plex",
-   "ch": "plex",
-   "u": "https://www.plex.tv/media-server-downloads/?cat=plex+desktop",
-   "v": "1.115.0.426"
-  },
-  {
-   "key": "Gyan.FFmpeg",
-   "cat": "media",
-   "n": "FFmpeg",
-   "d": "Outil vidéo en ligne de commande",
-   "w": "Gyan.FFmpeg",
-   "ch": "ffmpeg",
-   "u": "https://www.gyan.dev/ffmpeg/builds/",
-   "v": "9.1"
-  },
-  {
-   "key": "9WZDNCRFJ3TJ",
-   "cat": "media",
-   "n": "Netflix",
-   "d": "Films et séries",
-   "w": "9WZDNCRFJ3TJ",
-   "ms": 1,
-   "u": "https://apps.microsoft.com/detail/9WZDNCRFJ3TJ"
-  },
-  {
-   "key": "GIMP.GIMP",
-   "cat": "img",
-   "n": "GIMP",
-   "d": "Retouche photo libre",
-   "w": "GIMP.GIMP",
-   "ch": "gimp",
-   "u": "https://www.gimp.org/downloads/",
-   "v": "3.2.6"
-  },
-  {
-   "key": "Inkscape.Inkscape",
-   "cat": "img",
-   "n": "Inkscape",
-   "d": "Dessin vectoriel",
-   "w": "Inkscape.Inkscape",
-   "ch": "inkscape",
-   "u": "https://inkscape.org/release/",
-   "v": "1.4.4"
-  },
-  {
-   "key": "KDE.Krita",
-   "cat": "img",
-   "n": "Krita",
-   "d": "Peinture numérique",
-   "w": "KDE.Krita",
-   "ch": "krita",
-   "u": "https://krita.org/en/download/",
-   "v": "5.3.5.0"
-  },
-  {
-   "key": "dotPDN.PaintDotNet",
-   "cat": "img",
-   "n": "Paint.NET",
-   "d": "Retouche simple et rapide",
-   "w": "dotPDN.PaintDotNet",
-   "ch": "paint.net",
-   "u": "https://getpaint.net/download.html",
-   "v": "5.2.1"
-  },
-  {
-   "key": "BlenderFoundation.Blender",
-   "cat": "img",
-   "n": "Blender",
-   "d": "Modélisation et animation 3D",
-   "w": "BlenderFoundation.Blender",
-   "ch": "blender",
-   "u": "https://www.blender.org/download/",
-   "v": "5.3.1"
-  },
-  {
-   "key": "IrfanSkiljan.IrfanView",
-   "cat": "img",
-   "n": "IrfanView",
-   "d": "Visionneuse d'images",
-   "w": "IrfanSkiljan.IrfanView",
-   "ch": "irfanview",
-   "u": "https://www.irfanview.com/",
-   "v": "4.76"
-  },
-  {
-   "key": "XnSoft.XnViewMP",
-   "cat": "img",
-   "n": "XnView MP",
-   "d": "Visionneuse et convertisseur",
-   "w": "XnSoft.XnViewMP",
-   "ch": "xnviewmp",
-   "u": "https://www.xnview.com/en/xnviewmp/#downloads",
-   "v": "1.12.3"
-  },
-  {
-   "key": "Figma.Figma",
-   "cat": "img",
-   "n": "Figma",
-   "d": "Design d'interfaces",
-   "w": "Figma.Figma",
-   "ch": "figma",
-   "u": "https://www.figma.com/downloads/",
-   "v": "116.12.2"
-  },
-  {
-   "key": "darktable.darktable",
-   "cat": "img",
-   "n": "darktable",
-   "d": "Développement photo RAW",
-   "w": "darktable.darktable",
-   "ch": "darktable",
-   "u": "https://www.darktable.org/install/",
-   "v": "5.6.2"
-  },
-  {
-   "key": "ShareX.ShareX",
-   "cat": "img",
-   "n": "ShareX",
-   "d": "Captures d'écran avancées",
-   "w": "ShareX.ShareX",
-   "ch": "sharex",
-   "u": "https://getsharex.com/downloads",
-   "v": "22.5.0"
-  },
-  {
-   "key": "Greenshot.Greenshot",
-   "cat": "img",
-   "n": "Greenshot",
-   "d": "Captures d'écran simples",
-   "w": "Greenshot.Greenshot",
-   "ch": "greenshot",
-   "u": "https://getgreenshot.org/downloads/",
-   "v": "1.3.328"
-  },
-  {
-   "key": "Flameshot.Flameshot",
-   "cat": "img",
-   "n": "Flameshot",
-   "d": "Capture et annotation",
-   "w": "Flameshot.Flameshot",
-   "ch": "flameshot",
-   "u": "https://flameshot.org/#download",
-   "v": "12.1.0"
-  },
-  {
-   "key": "TheDocumentFoundation.LibreOffice",
-   "cat": "office",
-   "n": "LibreOffice",
-   "d": "Suite bureautique libre",
-   "w": "TheDocumentFoundation.LibreOffice",
-   "ch": "libreoffice-fresh",
-   "u": "https://www.libreoffice.org/download/download-libreoffice/",
-   "v": "26.8.3.1"
-  },
-  {
-   "key": "ONLYOFFICE.DesktopEditors",
-   "cat": "office",
-   "n": "ONLYOFFICE",
-   "d": "Compatible Word et Excel",
-   "w": "ONLYOFFICE.DesktopEditors",
-   "ch": "onlyoffice",
-   "u": "https://www.onlyoffice.com/download-desktop.aspx",
-   "v": "10.0.0"
-  },
-  {
-   "key": "Kingsoft.WPSOffice",
-   "cat": "office",
-   "n": "WPS Office",
-   "d": "Suite bureautique gratuite",
-   "w": "Kingsoft.WPSOffice",
-   "ch": "wps-office-free",
-   "u": "https://www.wps.com/download/",
-   "v": "11.2.0.10223"
-  },
-  {
-   "key": "Notion.Notion",
-   "cat": "office",
-   "n": "Notion",
-   "d": "Notes et organisation",
-   "w": "Notion.Notion",
-   "ch": "notion",
-   "u": "https://www.notion.com/desktop",
-   "v": "7.48.0"
-  },
-  {
-   "key": "Obsidian.Obsidian",
-   "cat": "office",
-   "n": "Obsidian",
-   "d": "Notes en Markdown",
-   "w": "Obsidian.Obsidian",
-   "ch": "obsidian",
-   "u": "https://obsidian.md/download",
-   "v": "1.15.1"
-  },
-  {
-   "key": "Joplin.Joplin",
-   "cat": "office",
-   "n": "Joplin",
-   "d": "Notes libres et synchronisées",
-   "w": "Joplin.Joplin",
-   "ch": "joplin",
-   "u": "https://joplinapp.org/download/",
-   "v": "3.7.24"
-  },
-  {
-   "key": "Evernote.Evernote",
-   "cat": "office",
-   "n": "Evernote",
-   "d": "Prise de notes",
-   "w": "Evernote.Evernote",
-   "ch": "evernote",
-   "u": "https://evernote.com/download",
-   "v": "11.46.6"
-  },
-  {
-   "key": "Adobe.Acrobat.Reader.64-bit",
-   "cat": "office",
-   "n": "Adobe Acrobat Reader",
-   "d": "Lecteur PDF de référence",
-   "w": "Adobe.Acrobat.Reader.64-bit",
-   "ch": "adobereader",
-   "u": "https://get.adobe.com/reader/",
-   "v": "26.003.22210"
-  },
-  {
-   "key": "SumatraPDF.SumatraPDF",
-   "cat": "office",
-   "n": "SumatraPDF",
-   "d": "Lecteur PDF ultra léger",
-   "w": "SumatraPDF.SumatraPDF",
-   "ch": "sumatrapdf",
-   "u": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
-   "v": "3.6.1"
-  },
-  {
-   "key": "Foxit.FoxitReader",
-   "cat": "office",
-   "n": "Foxit PDF Reader",
-   "d": "Lecteur PDF rapide",
-   "w": "Foxit.FoxitReader",
-   "ch": "foxitreader",
-   "u": "https://www.foxit.com/pdf-reader/",
-   "v": "2026.2.2.39862"
-  },
-  {
-   "key": "PDFsam.PDFsam",
-   "cat": "office",
-   "n": "PDFsam Basic",
-   "d": "Fusionner et découper des PDF",
-   "w": "PDFsam.PDFsam",
-   "ch": "pdfsam",
-   "u": "https://pdfsam.org/download-pdfsam-basic/",
-   "v": "6.0.11"
-  },
-  {
-   "key": "calibre.calibre",
-   "cat": "office",
-   "n": "calibre",
-   "d": "Gestion de livres numériques",
-   "w": "calibre.calibre",
-   "ch": "calibre",
-   "u": "https://calibre-ebook.com/download_windows",
-   "v": "9.21.0"
-  },
-  {
-   "key": "Microsoft.VisualStudioCode",
-   "cat": "dev",
-   "n": "Visual Studio Code",
-   "d": "Éditeur de code",
-   "w": "Microsoft.VisualStudioCode",
-   "ch": "vscode",
-   "u": "https://code.visualstudio.com/download",
-   "v": "1.151.1"
-  },
-  {
-   "key": "Git.Git",
-   "cat": "dev",
-   "n": "Git",
-   "d": "Gestion de versions",
-   "w": "Git.Git",
-   "ch": "git",
-   "u": "https://git-scm.com/downloads/win",
-   "v": "2.56.1.2"
-  },
-  {
-   "key": "GitHub.GitHubDesktop",
-   "cat": "dev",
-   "n": "GitHub Desktop",
-   "d": "Git en interface graphique",
-   "w": "GitHub.GitHubDesktop",
-   "ch": "github-desktop",
-   "u": "https://desktop.github.com/download/",
-   "v": "4.0.1"
-  },
-  {
-   "key": "Python.Python.3.13",
-   "cat": "dev",
-   "n": "Python 3.13",
-   "d": "Langage Python",
-   "w": "Python.Python.3.13",
-   "ch": "python313",
-   "u": "https://www.python.org/downloads/windows/",
-   "v": "3.13.17"
-  },
-  {
-   "key": "OpenJS.NodeJS.LTS",
-   "cat": "dev",
-   "n": "Node.js LTS",
-   "d": "JavaScript côté serveur",
-   "w": "OpenJS.NodeJS.LTS",
-   "ch": "nodejs-lts",
-   "u": "https://nodejs.org/en/download",
-   "v": "26.15.1"
-  },
-  {
-   "key": "Notepad++.Notepad++",
-   "cat": "dev",
-   "n": "Notepad++",
-   "d": "Éditeur de texte",
-   "w": "Notepad++.Notepad++",
-   "ch": "notepadplusplus",
-   "u": "https://notepad-plus-plus.org/downloads/",
-   "v": "8.9.9.1"
-  },
-  {
-   "key": "SublimeHQ.SublimeText.4",
-   "cat": "dev",
-   "n": "Sublime Text",
-   "d": "Éditeur rapide",
-   "w": "SublimeHQ.SublimeText.4",
-   "ch": "sublimetext4",
-   "u": "https://www.sublimetext.com/download",
-   "v": "4.0.0.421500"
-  },
-  {
-   "key": "Anysphere.Cursor",
-   "cat": "dev",
-   "n": "Cursor",
-   "d": "Éditeur de code avec IA",
-   "w": "Anysphere.Cursor",
-   "ch": "cursoride",
-   "u": "https://cursor.com/download",
-   "v": "3.35.11"
-  },
-  {
-   "key": "JetBrains.IntelliJIDEA.Community",
-   "cat": "dev",
-   "n": "IntelliJ IDEA Community",
-   "d": "IDE Java et Kotlin",
-   "w": "JetBrains.IntelliJIDEA.Community",
-   "ch": "intellijidea-community",
-   "u": "https://www.jetbrains.com/idea/download/",
-   "v": "2025.3"
-  },
-  {
-   "key": "JetBrains.PyCharm.Community",
-   "cat": "dev",
-   "n": "PyCharm Community",
-   "d": "IDE Python",
-   "w": "JetBrains.PyCharm.Community",
-   "ch": "pycharm-community",
-   "u": "https://www.jetbrains.com/pycharm/download/",
-   "v": "2025.2.6.1"
-  },
-  {
-   "key": "Microsoft.VisualStudio.2022.Community",
-   "cat": "dev",
-   "n": "Visual Studio 2022",
-   "d": "IDE C# et C++",
-   "w": "Microsoft.VisualStudio.2022.Community",
-   "ch": "visualstudio2022community",
-   "u": "https://visualstudio.microsoft.com/downloads/",
-   "v": "17.14.47"
-  },
-  {
-   "key": "Docker.DockerDesktop",
-   "cat": "dev",
-   "n": "Docker Desktop",
-   "d": "Conteneurs",
-   "w": "Docker.DockerDesktop",
-   "ch": "docker-desktop",
-   "u": "https://www.docker.com/products/docker-desktop/",
-   "v": "4.102.0"
-  },
-  {
-   "key": "Postman.Postman",
-   "cat": "dev",
-   "n": "Postman",
-   "d": "Tester des API",
-   "w": "Postman.Postman",
-   "ch": "postman",
-   "u": "https://www.postman.com/downloads/",
-   "v": "12.41.7"
-  },
-  {
-   "key": "Insomnia.Insomnia",
-   "cat": "dev",
-   "n": "Insomnia",
-   "d": "Client API",
-   "w": "Insomnia.Insomnia",
-   "ch": "insomnia-rest-api-client",
-   "u": "https://insomnia.rest/download",
-   "v": "13.5.0"
-  },
-  {
-   "key": "Microsoft.WindowsTerminal",
-   "cat": "dev",
-   "n": "Windows Terminal",
-   "d": "Terminal moderne",
-   "w": "Microsoft.WindowsTerminal",
-   "ch": "microsoft-windows-terminal",
-   "u": "https://apps.microsoft.com/detail/9N0DX20HK701",
-   "v": "1.25.3521.0"
-  },
-  {
-   "key": "Microsoft.PowerShell",
-   "cat": "dev",
-   "n": "PowerShell 7",
-   "d": "Shell de Microsoft",
-   "w": "Microsoft.PowerShell",
-   "ch": "powershell-core",
-   "u": "https://github.com/PowerShell/PowerShell/releases/latest",
-   "v": "7.7.1.0"
-  },
-  {
-   "key": "GoLang.Go",
-   "cat": "dev",
-   "n": "Go",
-   "d": "Langage Go",
-   "w": "GoLang.Go",
-   "ch": "golang",
-   "u": "https://go.dev/dl/",
-   "v": "1.27.5"
-  },
-  {
-   "key": "Rustlang.Rustup",
-   "cat": "dev",
-   "n": "Rust (rustup)",
-   "d": "Langage Rust",
-   "w": "Rustlang.Rustup",
-   "ch": "rustup.install",
-   "u": "https://rustup.rs/",
-   "v": "1.29.3"
-  },
-  {
-   "key": "EclipseAdoptium.Temurin.21.JDK",
-   "cat": "dev",
-   "n": "Java JDK 21",
-   "d": "Kit de développement Java",
-   "w": "EclipseAdoptium.Temurin.21.JDK",
-   "ch": "temurin21",
-   "u": "https://adoptium.net/temurin/releases/?version=21",
-   "v": "21.0.13.1"
-  },
-  {
-   "key": "Neovim.Neovim",
-   "cat": "dev",
-   "n": "Neovim",
-   "d": "Éditeur Vim moderne",
-   "w": "Neovim.Neovim",
-   "ch": "neovim",
-   "u": "https://github.com/neovim/neovim/releases/latest",
-   "v": "0.13.0"
-  },
-  {
-   "key": "HeidiSQL.HeidiSQL",
-   "cat": "dev",
-   "n": "HeidiSQL",
-   "d": "Client MySQL et PostgreSQL",
-   "w": "HeidiSQL.HeidiSQL",
-   "ch": "heidisql",
-   "u": "https://www.heidisql.com/download.php",
-   "v": "12.23.0.7453"
-  },
-  {
-   "key": "filezilla",
-   "cat": "dev",
-   "n": "FileZilla",
-   "d": "Client FTP",
-   "ch": "filezilla",
-   "u": "https://filezilla-project.org/download.php?type=client"
-  },
-  {
-   "key": "WinSCP.WinSCP",
-   "cat": "dev",
-   "n": "WinSCP",
-   "d": "Transfert SFTP",
-   "w": "WinSCP.WinSCP",
-   "ch": "winscp",
-   "u": "https://winscp.net/eng/download.php",
-   "v": "6.7.2"
-  },
-  {
-   "key": "PuTTY.PuTTY",
-   "cat": "dev",
-   "n": "PuTTY",
-   "d": "Client SSH",
-   "w": "PuTTY.PuTTY",
-   "ch": "putty",
-   "u": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
-   "v": "0.85.0.0"
+   "key": "Microsoft.DotNet.DesktopRuntime.8",
+   "cat": "rt",
+   "n": ".NET Desktop Runtime 8",
+   "d": "Requis par de nombreux logiciels",
+   "w": "Microsoft.DotNet.DesktopRuntime.8",
+   "ch": "dotnet-8.0-desktopruntime",
+   "u": "https://dotnet.microsoft.com/download/dotnet/8.0",
+   "v": "8.0.34",
+   "icon": "/icons/1d0caafce5ac795ea7b638cb2886a24f.png"
+  },
+  {
+   "key": "AgileBits.1Password",
+   "cat": "sec",
+   "n": "1Password",
+   "d": "Gestionnaire de mots de passe",
+   "w": "AgileBits.1Password",
+   "ch": "1password",
+   "u": "https://1password.com/downloads/windows",
+   "v": "8.12.50",
+   "icon": "/icons/118dd48472b03e9aa4bc8d66a7e495fb.png"
   },
   {
    "key": "7zip.7zip",
@@ -969,64 +177,243 @@
    "v": "26.06"
   },
   {
-   "key": "RARLab.WinRAR",
-   "cat": "util",
-   "n": "WinRAR",
-   "d": "Archives RAR et ZIP",
-   "w": "RARLab.WinRAR",
-   "ch": "winrar",
-   "u": "https://www.win-rar.com/download.html",
-   "v": "7.30.0"
+   "key": "Adobe.Acrobat.Reader.64-bit",
+   "cat": "office",
+   "n": "Adobe Acrobat Reader",
+   "d": "Lecteur PDF de référence",
+   "w": "Adobe.Acrobat.Reader.64-bit",
+   "ch": "adobereader",
+   "u": "https://get.adobe.com/reader/",
+   "v": "26.003.22210"
   },
   {
-   "key": "Giorgiotani.Peazip",
-   "cat": "util",
-   "n": "PeaZip",
-   "d": "Archiveur libre",
-   "w": "Giorgiotani.Peazip",
-   "ch": "peazip",
-   "u": "https://peazip.github.io/",
-   "v": "11.5.0"
+   "key": "AIMP.AIMP",
+   "cat": "media",
+   "n": "AIMP",
+   "d": "Lecteur audio",
+   "w": "AIMP.AIMP",
+   "ch": "aimp",
+   "u": "https://www.aimp.ru/?do=download",
+   "v": "5.10.2418",
+   "icon": "/icons/f814d1644209aaa56b70105bba99d595.png"
   },
   {
-   "key": "M2Team.NanaZip",
-   "cat": "util",
-   "n": "NanaZip",
-   "d": "7-Zip modernisé",
-   "w": "M2Team.NanaZip",
-   "ch": "nanazip",
-   "u": "https://github.com/M2Team/NanaZip/releases/latest",
-   "v": "7.0.1882"
+   "key": "angryziber.AngryIPScanner",
+   "cat": "net",
+   "n": "Angry IP Scanner",
+   "d": "Scanner du réseau local",
+   "w": "angryziber.AngryIPScanner",
+   "ch": "angryip",
+   "u": "https://angryip.org/download/",
+   "v": "3.12.2",
+   "icon": "/icons/25faeaabf684af216c60e9a55ef4e010.png"
   },
   {
-   "key": "voidtools.Everything",
-   "cat": "util",
-   "n": "Everything",
-   "d": "Recherche de fichiers instantanée",
-   "w": "voidtools.Everything",
-   "ch": "everything",
-   "u": "https://www.voidtools.com/downloads/",
-   "v": "1.4.1.1032"
+   "key": "AnyDesk.AnyDesk",
+   "cat": "net",
+   "n": "AnyDesk",
+   "d": "Bureau à distance",
+   "w": "AnyDesk.AnyDesk",
+   "ch": "anydesk",
+   "u": "https://anydesk.com/download",
+   "v": "9.8.6",
+   "icon": "/icons/834cb2b98ceedff454c74a0f98e6a541.png"
   },
   {
-   "key": "Microsoft.PowerToys",
-   "cat": "util",
-   "n": "PowerToys",
-   "d": "Outils Windows de Microsoft",
-   "w": "Microsoft.PowerToys",
-   "ch": "powertoys",
-   "u": "https://github.com/microsoft/PowerToys/releases/latest",
-   "v": "0.102.3290"
+   "key": "Audacity.Audacity",
+   "cat": "media",
+   "n": "Audacity",
+   "d": "Montage audio",
+   "w": "Audacity.Audacity",
+   "ch": "audacity",
+   "u": "https://www.audacityteam.org/download/",
+   "v": "4.0.2.263060742",
+   "icon": "/icons/583b06904f7f640ebadaf8ec91188f5f.png"
   },
   {
-   "key": "QL-Win.QuickLook",
+   "key": "AutoHotkey.AutoHotkey",
    "cat": "util",
-   "n": "QuickLook",
-   "d": "Aperçu avec la barre espace",
-   "w": "QL-Win.QuickLook",
-   "ch": "quicklook",
-   "u": "https://github.com/QL-Win/QuickLook/releases/latest",
-   "v": "3.7.3"
+   "n": "AutoHotkey",
+   "d": "Raccourcis et automatisation",
+   "w": "AutoHotkey.AutoHotkey",
+   "ch": "autohotkey",
+   "u": "https://www.autohotkey.com/",
+   "v": "2.0.35",
+   "icon": "/icons/b5551f7859ccef2096c113de3e4f0c06.png"
+  },
+  {
+   "key": "Balena.Etcher",
+   "cat": "util",
+   "n": "balenaEtcher",
+   "d": "Graver des images disque",
+   "w": "Balena.Etcher",
+   "ch": "etcher",
+   "u": "https://etcher.balena.io/#download-etcher",
+   "v": "2.1.12",
+   "icon": "/icons/2e85a4dcc62031c8ff715741765578aa.png"
+  },
+  {
+   "key": "Blizzard.BattleNet",
+   "cat": "game",
+   "n": "Battle.net",
+   "d": "Jeux Blizzard",
+   "w": "Blizzard.BattleNet",
+   "u": "https://download.battle.net/desktop",
+   "v": "2.0.0.4232",
+   "icon": "/icons/cb262df13234bea5241df2b26015c02d.png"
+  },
+  {
+   "key": "Bitwarden.Bitwarden",
+   "cat": "sec",
+   "n": "Bitwarden",
+   "d": "Gestionnaire de mots de passe",
+   "w": "Bitwarden.Bitwarden",
+   "ch": "bitwarden",
+   "u": "https://bitwarden.com/download/",
+   "v": "2026.11.2",
+   "icon": "/icons/a1ac4d592ea4cc2942a8387fc075f907.png"
+  },
+  {
+   "key": "BleachBit.BleachBit",
+   "cat": "util",
+   "n": "BleachBit",
+   "d": "Nettoyage de fichiers inutiles",
+   "w": "BleachBit.BleachBit",
+   "ch": "bleachbit",
+   "u": "https://www.bleachbit.org/download/windows",
+   "v": "6.0.6.633",
+   "icon": "/icons/792a8bf6179f64daed13030584afb87a.png"
+  },
+  {
+   "key": "BlenderFoundation.Blender",
+   "cat": "img",
+   "n": "Blender",
+   "d": "Modélisation et animation 3D",
+   "w": "BlenderFoundation.Blender",
+   "ch": "blender",
+   "u": "https://www.blender.org/download/",
+   "v": "5.3.1",
+   "icon": "/icons/672015d5a8a7be784f876c3cccf5e61a.png"
+  },
+  {
+   "key": "Brave.Brave",
+   "cat": "nav",
+   "n": "Brave",
+   "d": "Bloque les pubs par défaut",
+   "w": "Brave.Brave",
+   "ch": "brave",
+   "u": "https://brave.com/download/",
+   "v": "159.1.101.67",
+   "icon": "/icons/15bcdc5d25bb101adb5782162514f429.png"
+  },
+  {
+   "key": "Klocman.BulkCrapUninstaller",
+   "cat": "util",
+   "n": "Bulk Crap Uninstaller",
+   "d": "Désinstallation en masse",
+   "w": "Klocman.BulkCrapUninstaller",
+   "ch": "bulk-crap-uninstaller",
+   "u": "https://www.bcuninstaller.com/",
+   "v": "6.3.0",
+   "icon": "/icons/791677e728ee1c30f7e04685bbbdfe47.png"
+  },
+  {
+   "key": "calibre.calibre",
+   "cat": "office",
+   "n": "calibre",
+   "d": "Gestion de livres numériques",
+   "w": "calibre.calibre",
+   "ch": "calibre",
+   "u": "https://calibre-ebook.com/download_windows",
+   "v": "9.21.0",
+   "icon": "/icons/39f61d31055ac908d83fe87826779fe5.png"
+  },
+  {
+   "key": "Google.Chrome",
+   "cat": "nav",
+   "n": "Chrome",
+   "d": "Le navigateur de Google",
+   "w": "Google.Chrome",
+   "ch": "googlechrome",
+   "u": "https://www.google.com/chrome/",
+   "v": "159.0.8154.113",
+   "icon": "/icons/84b02ac4d7754b260f1801c7ba49c612.png"
+  },
+  {
+   "key": "CPUID.CPU-Z",
+   "cat": "util",
+   "n": "CPU-Z",
+   "d": "Infos sur le processeur",
+   "w": "CPUID.CPU-Z",
+   "ch": "cpu-z",
+   "u": "https://www.cpuid.com/softwares/cpu-z.html",
+   "v": "3.02.1",
+   "icon": "/icons/f8a76691b58c4a59ac6dbee61c4d117c.png"
+  },
+  {
+   "key": "CrystalDewWorld.CrystalDiskInfo",
+   "cat": "util",
+   "n": "CrystalDiskInfo",
+   "d": "Santé des disques",
+   "w": "CrystalDewWorld.CrystalDiskInfo",
+   "ch": "crystaldiskinfo",
+   "u": "https://crystalmark.info/en/software/crystaldiskinfo/",
+   "v": "9.9.5",
+   "icon": "/icons/7620e17abcba9b64ee244942a0bc4b05.png"
+  },
+  {
+   "key": "CrystalDewWorld.CrystalDiskMark",
+   "cat": "util",
+   "n": "CrystalDiskMark",
+   "d": "Vitesse des disques",
+   "w": "CrystalDewWorld.CrystalDiskMark",
+   "ch": "crystaldiskmark",
+   "u": "https://crystalmark.info/en/software/crystaldiskmark/",
+   "v": "9.0.3",
+   "icon": "/icons/7620e17abcba9b64ee244942a0bc4b05.png"
+  },
+  {
+   "key": "Anysphere.Cursor",
+   "cat": "dev",
+   "n": "Cursor",
+   "d": "Éditeur de code avec IA",
+   "w": "Anysphere.Cursor",
+   "ch": "cursoride",
+   "u": "https://cursor.com/download",
+   "v": "3.35.11",
+   "icon": "/icons/55a574477941caba4dc7dbea3b11978c.png"
+  },
+  {
+   "key": "darktable.darktable",
+   "cat": "img",
+   "n": "darktable",
+   "d": "Développement photo RAW",
+   "w": "darktable.darktable",
+   "ch": "darktable",
+   "u": "https://www.darktable.org/install/",
+   "v": "5.6.2"
+  },
+  {
+   "key": "Microsoft.DirectX",
+   "cat": "rt",
+   "n": "DirectX",
+   "d": "Anciens jeux",
+   "w": "Microsoft.DirectX",
+   "ch": "directx",
+   "u": "https://www.microsoft.com/download/details.aspx?id=35",
+   "v": "9.29.1974.0",
+   "icon": "/icons/314523dc712912322397cd4eb341b696.png"
+  },
+  {
+   "key": "Discord.Discord",
+   "cat": "com",
+   "n": "Discord",
+   "d": "Salons vocaux et texte",
+   "w": "Discord.Discord",
+   "ch": "discord",
+   "u": "https://discord.com/download",
+   "v": "1.0.9275",
+   "icon": "/icons/902b54ce69a4e6e63fdf710cc468168d.png"
   },
   {
    "key": "Ditto.Ditto",
@@ -1039,33 +426,232 @@
    "v": "3.25.113.0"
   },
   {
+   "key": "Docker.DockerDesktop",
+   "cat": "dev",
+   "n": "Docker Desktop",
+   "d": "Conteneurs",
+   "w": "Docker.DockerDesktop",
+   "ch": "docker-desktop",
+   "u": "https://www.docker.com/products/docker-desktop/",
+   "v": "4.102.0",
+   "icon": "/icons/95ed49749e1c2f7eb85530fae172fa04.png"
+  },
+  {
+   "key": "Dropbox.Dropbox",
+   "cat": "cloud",
+   "n": "Dropbox",
+   "d": "Synchronisation de fichiers",
+   "w": "Dropbox.Dropbox",
+   "ch": "dropbox",
+   "u": "https://www.dropbox.com/install",
+   "v": "281.4.5455",
+   "icon": "/icons/07498690e0f5fcb057909c0689fc90a6.png"
+  },
+  {
+   "key": "ElectronicArts.EADesktop",
+   "cat": "game",
+   "n": "EA app",
+   "d": "Jeux Electronic Arts",
+   "w": "ElectronicArts.EADesktop",
+   "ch": "ea-app",
+   "u": "https://www.ea.com/ea-app",
+   "v": "13.813.1.6327",
+   "icon": "/icons/1661be933b51594eb1d35803dcf43a76.png"
+  },
+  {
+   "key": "Element.Element",
+   "cat": "com",
+   "n": "Element",
+   "d": "Messagerie Matrix",
+   "w": "Element.Element",
+   "ch": "element-desktop",
+   "u": "https://element.io/download",
+   "v": "1.12.38",
+   "icon": "/icons/c1613b74d2eeb1778b7901ca070a833b.png"
+  },
+  {
+   "key": "EpicGames.EpicGamesLauncher",
+   "cat": "game",
+   "n": "Epic Games",
+   "d": "Jeux gratuits chaque semaine",
+   "w": "EpicGames.EpicGamesLauncher",
+   "ch": "epicgameslauncher",
+   "u": "https://store.epicgames.com/download",
+   "v": "1.3.210.0",
+   "icon": "/icons/d1f4c06f1d8cecfe875c1dbf4fd63a96.png"
+  },
+  {
+   "key": "Evernote.Evernote",
+   "cat": "office",
+   "n": "Evernote",
+   "d": "Prise de notes",
+   "w": "Evernote.Evernote",
+   "ch": "evernote",
+   "u": "https://evernote.com/download",
+   "v": "11.46.6",
+   "icon": "/icons/3921b1af409f411b820452b029ce5a8a.png"
+  },
+  {
+   "key": "voidtools.Everything",
+   "cat": "util",
+   "n": "Everything",
+   "d": "Recherche de fichiers instantanée",
+   "w": "voidtools.Everything",
+   "ch": "everything",
+   "u": "https://www.voidtools.com/downloads/",
+   "v": "1.4.1.1032",
+   "icon": "/icons/52b82139f94d769e8e9931079851332e.png"
+  },
+  {
+   "key": "Gyan.FFmpeg",
+   "cat": "media",
+   "n": "FFmpeg",
+   "d": "Outil vidéo en ligne de commande",
+   "w": "Gyan.FFmpeg",
+   "ch": "ffmpeg",
+   "u": "https://www.gyan.dev/ffmpeg/builds/",
+   "v": "9.1",
+   "icon": "/icons/7c2941933978d0808d9e6937f483305e.png"
+  },
+  {
+   "key": "Figma.Figma",
+   "cat": "img",
+   "n": "Figma",
+   "d": "Design d'interfaces",
+   "w": "Figma.Figma",
+   "ch": "figma",
+   "u": "https://www.figma.com/downloads/",
+   "v": "116.12.2",
+   "icon": "/icons/8f205843e49ea6e5cbbe728bd5fd800b.png"
+  },
+  {
    "key": "FilesCommunity.Files",
    "cat": "util",
    "n": "Files",
    "d": "Explorateur de fichiers moderne",
    "w": "FilesCommunity.Files",
    "u": "https://files.community/download",
-   "v": "4.4.0"
+   "v": "4.4.0",
+   "icon": "/icons/fa6daa95d3fd607ef32bc462417db111.png"
   },
   {
-   "key": "AutoHotkey.AutoHotkey",
-   "cat": "util",
-   "n": "AutoHotkey",
-   "d": "Raccourcis et automatisation",
-   "w": "AutoHotkey.AutoHotkey",
-   "ch": "autohotkey",
-   "u": "https://www.autohotkey.com/",
-   "v": "2.0.35"
+   "key": "filezilla",
+   "cat": "dev",
+   "n": "FileZilla",
+   "d": "Client FTP",
+   "ch": "filezilla",
+   "u": "https://filezilla-project.org/download.php?type=client",
+   "icon": "/icons/3dad2ed675a247961ccbdb6f00be3837.png"
   },
   {
-   "key": "CPUID.CPU-Z",
-   "cat": "util",
-   "n": "CPU-Z",
-   "d": "Infos sur le processeur",
-   "w": "CPUID.CPU-Z",
-   "ch": "cpu-z",
-   "u": "https://www.cpuid.com/softwares/cpu-z.html",
-   "v": "3.02.1"
+   "key": "Mozilla.Firefox",
+   "cat": "nav",
+   "n": "Firefox",
+   "d": "Navigateur libre de Mozilla",
+   "w": "Mozilla.Firefox",
+   "ch": "firefox",
+   "u": "https://www.mozilla.org/firefox/new/",
+   "v": "162.0.1",
+   "icon": "/icons/b578576a0b4a043f451ac6af95c4d43b.png"
+  },
+  {
+   "key": "Flameshot.Flameshot",
+   "cat": "img",
+   "n": "Flameshot",
+   "d": "Capture et annotation",
+   "w": "Flameshot.Flameshot",
+   "ch": "flameshot",
+   "u": "https://flameshot.org/#download",
+   "v": "12.1.0",
+   "icon": "/icons/39f782a406867c32d431eb0b8b9cdb1f.png"
+  },
+  {
+   "key": "PeterPawlowski.foobar2000",
+   "cat": "media",
+   "n": "foobar2000",
+   "d": "Lecteur audio pour puristes",
+   "w": "PeterPawlowski.foobar2000",
+   "ch": "foobar2000",
+   "u": "https://www.foobar2000.org/download",
+   "v": "2.26.4",
+   "icon": "/icons/86001f8f7b4bf2cae2811656a0f61824.png"
+  },
+  {
+   "key": "Foxit.FoxitReader",
+   "cat": "office",
+   "n": "Foxit PDF Reader",
+   "d": "Lecteur PDF rapide",
+   "w": "Foxit.FoxitReader",
+   "ch": "foxitreader",
+   "u": "https://www.foxit.com/pdf-reader/",
+   "v": "2026.2.2.39862",
+   "icon": "/icons/76a5c52ac1f67653e3d61cd5d9ed5ed2.png"
+  },
+  {
+   "key": "GIMP.GIMP",
+   "cat": "img",
+   "n": "GIMP",
+   "d": "Retouche photo libre",
+   "w": "GIMP.GIMP",
+   "ch": "gimp",
+   "u": "https://www.gimp.org/downloads/",
+   "v": "3.2.6",
+   "icon": "/icons/2d3b4a5f9c88beb09e79b1b5c01ac8d0.png"
+  },
+  {
+   "key": "Git.Git",
+   "cat": "dev",
+   "n": "Git",
+   "d": "Gestion de versions",
+   "w": "Git.Git",
+   "ch": "git",
+   "u": "https://git-scm.com/downloads/win",
+   "v": "2.56.1.2",
+   "icon": "/icons/0cad64f650806590d2d53f8e273d81b0.png"
+  },
+  {
+   "key": "GitHub.GitHubDesktop",
+   "cat": "dev",
+   "n": "GitHub Desktop",
+   "d": "Git en interface graphique",
+   "w": "GitHub.GitHubDesktop",
+   "ch": "github-desktop",
+   "u": "https://desktop.github.com/download/",
+   "v": "4.0.1",
+   "icon": "/icons/14c53f35c6dcd40c46c18616ad080661.png"
+  },
+  {
+   "key": "GoLang.Go",
+   "cat": "dev",
+   "n": "Go",
+   "d": "Langage Go",
+   "w": "GoLang.Go",
+   "ch": "golang",
+   "u": "https://go.dev/dl/",
+   "v": "1.27.5",
+   "icon": "/icons/b0dcb155e728cda678ae5bd611c6b43d.png"
+  },
+  {
+   "key": "GOG.Galaxy",
+   "cat": "game",
+   "n": "GOG Galaxy",
+   "d": "Jeux sans DRM",
+   "w": "GOG.Galaxy",
+   "ch": "goggalaxy",
+   "u": "https://www.gog.com/galaxy",
+   "v": "2.0.77.22",
+   "icon": "/icons/dd2642516bd24a3ce954377a3002bd39.png"
+  },
+  {
+   "key": "Google.GoogleDrive",
+   "cat": "cloud",
+   "n": "Google Drive",
+   "d": "Stockage de Google",
+   "w": "Google.GoogleDrive",
+   "ch": "googledrive",
+   "u": "https://www.google.com/drive/download/",
+   "v": "135.0.1.0",
+   "icon": "/icons/6569b9b64d8eac8552f60e40f6f94993.png"
   },
   {
    "key": "TechPowerUp.GPU-Z",
@@ -1075,7 +661,52 @@
    "w": "TechPowerUp.GPU-Z",
    "ch": "gpu-z",
    "u": "https://www.techpowerup.com/download/techpowerup-gpu-z/",
-   "v": "2.72.0"
+   "v": "2.72.0",
+   "icon": "/icons/6a9ff4de0691dc1075d41f7602046d50.png"
+  },
+  {
+   "key": "Greenshot.Greenshot",
+   "cat": "img",
+   "n": "Greenshot",
+   "d": "Captures d'écran simples",
+   "w": "Greenshot.Greenshot",
+   "ch": "greenshot",
+   "u": "https://getgreenshot.org/downloads/",
+   "v": "1.3.328",
+   "icon": "/icons/12b6dd4065aca0cbd311b9e49c099296.png"
+  },
+  {
+   "key": "HandBrake.HandBrake",
+   "cat": "media",
+   "n": "HandBrake",
+   "d": "Conversion vidéo",
+   "w": "HandBrake.HandBrake",
+   "ch": "handbrake",
+   "u": "https://handbrake.fr/downloads.php",
+   "v": "1.11.2",
+   "icon": "/icons/86b798c2c802aa85ae695220d2342ee6.png"
+  },
+  {
+   "key": "HeidiSQL.HeidiSQL",
+   "cat": "dev",
+   "n": "HeidiSQL",
+   "d": "Client MySQL et PostgreSQL",
+   "w": "HeidiSQL.HeidiSQL",
+   "ch": "heidisql",
+   "u": "https://www.heidisql.com/download.php",
+   "v": "12.23.0.7453",
+   "icon": "/icons/b51a389728265d937c6b414b0c08644e.png"
+  },
+  {
+   "key": "HeroicGamesLauncher.HeroicGamesLauncher",
+   "cat": "game",
+   "n": "Heroic",
+   "d": "Lanceur Epic et GOG libre",
+   "w": "HeroicGamesLauncher.HeroicGamesLauncher",
+   "ch": "heroic-games-launcher",
+   "u": "https://heroicgameslauncher.com/downloads",
+   "v": "2.22.4",
+   "icon": "/icons/88a2bf09829ddccf9f8ecf8346dbf178.png"
   },
   {
    "key": "REALiX.HWiNFO",
@@ -1085,67 +716,615 @@
    "w": "REALiX.HWiNFO",
    "ch": "hwinfo",
    "u": "https://www.hwinfo.com/download/",
-   "v": "8.60"
+   "v": "8.60",
+   "icon": "/icons/4ba0a6f42e134fb7edf0c276ddc63921.png"
   },
   {
-   "key": "CrystalDewWorld.CrystalDiskInfo",
-   "cat": "util",
-   "n": "CrystalDiskInfo",
-   "d": "Santé des disques",
-   "w": "CrystalDewWorld.CrystalDiskInfo",
-   "ch": "crystaldiskinfo",
-   "u": "https://crystalmark.info/en/software/crystaldiskinfo/",
-   "v": "9.9.5"
+   "key": "9PKTQ5699M62",
+   "cat": "cloud",
+   "n": "iCloud",
+   "d": "Photos et fichiers Apple",
+   "w": "9PKTQ5699M62",
+   "ms": 1,
+   "ch": "icloud",
+   "u": "https://apps.microsoft.com/detail/9PKTQ5699M62"
   },
   {
-   "key": "CrystalDewWorld.CrystalDiskMark",
-   "cat": "util",
-   "n": "CrystalDiskMark",
-   "d": "Vitesse des disques",
-   "w": "CrystalDewWorld.CrystalDiskMark",
-   "ch": "crystaldiskmark",
-   "u": "https://crystalmark.info/en/software/crystaldiskmark/",
-   "v": "9.0.3"
+   "key": "Inkscape.Inkscape",
+   "cat": "img",
+   "n": "Inkscape",
+   "d": "Dessin vectoriel",
+   "w": "Inkscape.Inkscape",
+   "ch": "inkscape",
+   "u": "https://inkscape.org/release/",
+   "v": "1.4.4",
+   "icon": "/icons/eb91a81be0c69029bcc68d7df0bc0435.png"
   },
   {
-   "key": "AntibodySoftware.WizTree",
-   "cat": "util",
-   "n": "WizTree",
-   "d": "Ce qui remplit votre disque",
-   "w": "AntibodySoftware.WizTree",
-   "ch": "wiztree",
-   "u": "https://diskanalyzer.com/download",
-   "v": "4.35"
+   "key": "Insomnia.Insomnia",
+   "cat": "dev",
+   "n": "Insomnia",
+   "d": "Client API",
+   "w": "Insomnia.Insomnia",
+   "ch": "insomnia-rest-api-client",
+   "u": "https://insomnia.rest/download",
+   "v": "13.5.0",
+   "icon": "/icons/13214f552af3c5aa3feeb54583e8b6ee.png"
   },
   {
-   "key": "WinDirStat.WinDirStat",
-   "cat": "util",
-   "n": "WinDirStat",
-   "d": "Analyse de l'espace disque",
-   "w": "WinDirStat.WinDirStat",
-   "ch": "windirstat",
-   "u": "https://windirstat.net/download.html",
-   "v": "2.9.3"
+   "key": "JetBrains.IntelliJIDEA.Community",
+   "cat": "dev",
+   "n": "IntelliJ IDEA Community",
+   "d": "IDE Java et Kotlin",
+   "w": "JetBrains.IntelliJIDEA.Community",
+   "ch": "intellijidea-community",
+   "u": "https://www.jetbrains.com/idea/download/",
+   "v": "2025.3",
+   "icon": "/icons/a66443162bbf1636611d881c157d3280.png"
   },
   {
-   "key": "BleachBit.BleachBit",
-   "cat": "util",
-   "n": "BleachBit",
-   "d": "Nettoyage de fichiers inutiles",
-   "w": "BleachBit.BleachBit",
-   "ch": "bleachbit",
-   "u": "https://www.bleachbit.org/download/windows",
-   "v": "6.0.6.633"
+   "key": "IrfanSkiljan.IrfanView",
+   "cat": "img",
+   "n": "IrfanView",
+   "d": "Visionneuse d'images",
+   "w": "IrfanSkiljan.IrfanView",
+   "ch": "irfanview",
+   "u": "https://www.irfanview.com/",
+   "v": "4.76",
+   "icon": "/icons/dc3ec8bc74b2b2075be22f52647d8c65.png"
   },
   {
-   "key": "Klocman.BulkCrapUninstaller",
+   "key": "Apple.iTunes",
+   "cat": "media",
+   "n": "iTunes",
+   "d": "Musique et appareils Apple",
+   "w": "Apple.iTunes",
+   "ch": "itunes",
+   "u": "https://www.apple.com/itunes/",
+   "v": "12.13.12.3",
+   "icon": "/icons/6218c5dead05e74284c6f70cfc29ff40.png"
+  },
+  {
+   "key": "Oracle.JavaRuntimeEnvironment",
+   "cat": "rt",
+   "n": "Java (JRE)",
+   "d": "Pour les programmes Java",
+   "w": "Oracle.JavaRuntimeEnvironment",
+   "ch": "javaruntime",
+   "u": "https://www.java.com/download/",
+   "v": "8.0.5130.4"
+  },
+  {
+   "key": "EclipseAdoptium.Temurin.21.JDK",
+   "cat": "dev",
+   "n": "Java JDK 21",
+   "d": "Kit de développement Java",
+   "w": "EclipseAdoptium.Temurin.21.JDK",
+   "ch": "temurin21",
+   "u": "https://adoptium.net/temurin/releases/?version=21",
+   "v": "21.0.13.1",
+   "icon": "/icons/3c21854edcdbee5ab98f4e4f884df6cd.png"
+  },
+  {
+   "key": "AppWork.JDownloader",
+   "cat": "net",
+   "n": "JDownloader",
+   "d": "Gestionnaire de téléchargements",
+   "w": "AppWork.JDownloader",
+   "ch": "jdownloader",
+   "u": "https://jdownloader.org/download/index",
+   "icon": "/icons/df498107dbf36d09d66de83f0f5d7da3.png"
+  },
+  {
+   "key": "sdtgf",
+   "cat": "com",
+   "n": "je test",
+   "d": "dfgsdrfg",
+   "w": "sdtgf"
+  },
+  {
+   "key": "Joplin.Joplin",
+   "cat": "office",
+   "n": "Joplin",
+   "d": "Notes libres et synchronisées",
+   "w": "Joplin.Joplin",
+   "ch": "joplin",
+   "u": "https://joplinapp.org/download/",
+   "v": "3.7.24"
+  },
+  {
+   "key": "CodecGuide.K-LiteCodecPack.Standard",
+   "cat": "media",
+   "n": "K-Lite Codec Pack",
+   "d": "Codecs audio et vidéo",
+   "w": "CodecGuide.K-LiteCodecPack.Standard",
+   "ch": "k-litecodecpack-standard",
+   "u": "https://codecguide.com/download_k-lite_codec_pack_standard.htm",
+   "v": "20.3.0",
+   "icon": "/icons/f9552ef1ec98899e57fb0ff653f380bc.png"
+  },
+  {
+   "key": "KDE.Kdenlive",
+   "cat": "media",
+   "n": "Kdenlive",
+   "d": "Montage vidéo libre",
+   "w": "KDE.Kdenlive",
+   "ch": "kdenlive",
+   "u": "https://kdenlive.org/download/",
+   "v": "26.12.0",
+   "icon": "/icons/84ba99f7ee5c761c137bc12ea47b3ef7.png"
+  },
+  {
+   "key": "DominikReichl.KeePass",
+   "cat": "sec",
+   "n": "KeePass",
+   "d": "Coffre de mots de passe",
+   "w": "DominikReichl.KeePass",
+   "ch": "keepass",
+   "u": "https://keepass.info/download.html",
+   "v": "2.62.0",
+   "icon": "/icons/437eddecc26156d1a2f6a324e3bf7548.png"
+  },
+  {
+   "key": "KeePassXCTeam.KeePassXC",
+   "cat": "sec",
+   "n": "KeePassXC",
+   "d": "Mots de passe hors ligne",
+   "w": "KeePassXCTeam.KeePassXC",
+   "ch": "keepassxc",
+   "u": "https://keepassxc.org/download/",
+   "v": "2.8.0",
+   "icon": "/icons/a3e18e2a61972641c188831f0175c810.png"
+  },
+  {
+   "key": "KDE.Krita",
+   "cat": "img",
+   "n": "Krita",
+   "d": "Peinture numérique",
+   "w": "KDE.Krita",
+   "ch": "krita",
+   "u": "https://krita.org/en/download/",
+   "v": "5.3.5.0",
+   "icon": "/icons/4a6db665738b0807111d5eee292a44c2.png"
+  },
+  {
+   "key": "TheDocumentFoundation.LibreOffice",
+   "cat": "office",
+   "n": "LibreOffice",
+   "d": "Suite bureautique libre",
+   "w": "TheDocumentFoundation.LibreOffice",
+   "ch": "libreoffice-fresh",
+   "u": "https://www.libreoffice.org/download/download-libreoffice/",
+   "v": "26.8.3.1",
+   "icon": "/icons/6876946344e2abe541335b7dc3e5b16e.png"
+  },
+  {
+   "key": "LibreWolf.LibreWolf",
+   "cat": "nav",
+   "n": "LibreWolf",
+   "d": "Firefox orienté vie privée",
+   "w": "LibreWolf.LibreWolf",
+   "ch": "librewolf",
+   "u": "https://librewolf.net/installation/windows/",
+   "v": "162.0.1.1",
+   "icon": "/icons/3268f2f364a1f1fa3acb6d64e574b585.png"
+  },
+  {
+   "key": "Malwarebytes.Malwarebytes",
+   "cat": "sec",
+   "n": "Malwarebytes",
+   "d": "Anti-malware",
+   "w": "Malwarebytes.Malwarebytes",
+   "ch": "malwarebytes",
+   "u": "https://www.malwarebytes.com/mwb-download",
+   "v": "5.8.2.430",
+   "icon": "/icons/86f1b484030e6e3ec15246d742f20723.png"
+  },
+  {
+   "key": "Microsoft.Teams",
+   "cat": "com",
+   "n": "Microsoft Teams",
+   "d": "Travail en équipe",
+   "w": "Microsoft.Teams",
+   "ch": "microsoft-teams-new-bootstrapper",
+   "u": "https://www.microsoft.com/microsoft-teams/download-app",
+   "icon": "/icons/314523dc712912322397cd4eb341b696.png"
+  },
+  {
+   "key": "Mojang.MinecraftLauncher",
+   "cat": "game",
+   "n": "Minecraft Launcher",
+   "d": "Lanceur Minecraft",
+   "w": "Mojang.MinecraftLauncher",
+   "ch": "minecraft-launcher",
+   "u": "https://www.minecraft.net/download",
+   "v": "1.0.0.20241010",
+   "icon": "/icons/dfcd9a9e8a0578eb1371e78b4afafc35.png"
+  },
+  {
+   "key": "MoonlightGameStreamingProject.Moonlight",
+   "cat": "game",
+   "n": "Moonlight",
+   "d": "Streaming de jeux",
+   "w": "MoonlightGameStreamingProject.Moonlight",
+   "ch": "moonlight-qt",
+   "u": "https://moonlight-stream.org/",
+   "v": "6.2.0.20261027",
+   "icon": "/icons/8f9f21d48d6296fb80c7b9ecb266c32f.png"
+  },
+  {
+   "key": "clsid2.mpc-hc",
+   "cat": "media",
+   "n": "MPC-HC",
+   "d": "Lecteur vidéo léger",
+   "w": "clsid2.mpc-hc",
+   "ch": "mpc-hc-clsid2",
+   "u": "https://github.com/clsid2/mpc-hc/releases/latest",
+   "v": "2.8.7"
+  },
+  {
+   "key": "Guru3D.Afterburner",
+   "cat": "game",
+   "n": "MSI Afterburner",
+   "d": "Overclocking et FPS",
+   "w": "Guru3D.Afterburner",
+   "ch": "msiafterburner",
+   "u": "https://www.msi.com/Landing/afterburner/graphics-cards",
+   "v": "4.6.6",
+   "icon": "/icons/815364502881bbb473837f918c2d9d69.png"
+  },
+  {
+   "key": "M2Team.NanaZip",
    "cat": "util",
-   "n": "Bulk Crap Uninstaller",
-   "d": "Désinstallation en masse",
-   "w": "Klocman.BulkCrapUninstaller",
-   "ch": "bulk-crap-uninstaller",
-   "u": "https://www.bcuninstaller.com/",
-   "v": "6.3.0"
+   "n": "NanaZip",
+   "d": "7-Zip modernisé",
+   "w": "M2Team.NanaZip",
+   "ch": "nanazip",
+   "u": "https://github.com/M2Team/NanaZip/releases/latest",
+   "v": "7.0.1882"
+  },
+  {
+   "key": "Neovim.Neovim",
+   "cat": "dev",
+   "n": "Neovim",
+   "d": "Éditeur Vim moderne",
+   "w": "Neovim.Neovim",
+   "ch": "neovim",
+   "u": "https://github.com/neovim/neovim/releases/latest",
+   "v": "0.13.0",
+   "icon": "/icons/ed8ead6a296bc0d09954977a0deb6848.png"
+  },
+  {
+   "key": "9WZDNCRFJ3TJ",
+   "cat": "media",
+   "n": "Netflix",
+   "d": "Films et séries",
+   "w": "9WZDNCRFJ3TJ",
+   "ms": 1,
+   "u": "https://apps.microsoft.com/detail/9WZDNCRFJ3TJ"
+  },
+  {
+   "key": "Nextcloud.NextcloudDesktop",
+   "cat": "cloud",
+   "n": "Nextcloud",
+   "d": "Votre propre cloud",
+   "w": "Nextcloud.NextcloudDesktop",
+   "ch": "nextcloud-client",
+   "u": "https://nextcloud.com/install/#install-clients",
+   "v": "35.0.6",
+   "icon": "/icons/036747f781945224bba4ac15033aca22.png"
+  },
+  {
+   "key": "Insecure.Nmap",
+   "cat": "net",
+   "n": "Nmap",
+   "d": "Scanner de ports",
+   "w": "Insecure.Nmap",
+   "ch": "nmap",
+   "u": "https://nmap.org/download"
+  },
+  {
+   "key": "OpenJS.NodeJS.LTS",
+   "cat": "dev",
+   "n": "Node.js LTS",
+   "d": "JavaScript côté serveur",
+   "w": "OpenJS.NodeJS.LTS",
+   "ch": "nodejs-lts",
+   "u": "https://nodejs.org/en/download",
+   "v": "26.15.1",
+   "icon": "/icons/fa177973149c590f72d5d874bd171827.png"
+  },
+  {
+   "key": "NordSecurity.NordVPN",
+   "cat": "sec",
+   "n": "NordVPN",
+   "d": "VPN",
+   "w": "NordSecurity.NordVPN",
+   "ch": "nordvpn",
+   "u": "https://nordvpn.com/download/windows/",
+   "v": "8.17.3.0",
+   "icon": "/icons/a89648fe75ece0a6bd6369c1dc432cf2.png"
+  },
+  {
+   "key": "Notepad++.Notepad++",
+   "cat": "dev",
+   "n": "Notepad++",
+   "d": "Éditeur de texte",
+   "w": "Notepad++.Notepad++",
+   "ch": "notepadplusplus",
+   "u": "https://notepad-plus-plus.org/downloads/",
+   "v": "8.9.9.1",
+   "icon": "/icons/96891d27a206e72ee8351e954605cb72.png"
+  },
+  {
+   "key": "Notion.Notion",
+   "cat": "office",
+   "n": "Notion",
+   "d": "Notes et organisation",
+   "w": "Notion.Notion",
+   "ch": "notion",
+   "u": "https://www.notion.com/desktop",
+   "v": "7.48.0",
+   "icon": "/icons/f7e8d01a675233a1b87c9c40a878cb4f.png"
+  },
+  {
+   "key": "OBSProject.OBSStudio",
+   "cat": "media",
+   "n": "OBS Studio",
+   "d": "Streaming et enregistrement",
+   "w": "OBSProject.OBSStudio",
+   "ch": "obs-studio",
+   "u": "https://obsproject.com/download",
+   "v": "33.0.3",
+   "icon": "/icons/9db413aa4787b385d84b0dc3061c53a5.png"
+  },
+  {
+   "key": "Obsidian.Obsidian",
+   "cat": "office",
+   "n": "Obsidian",
+   "d": "Notes en Markdown",
+   "w": "Obsidian.Obsidian",
+   "ch": "obsidian",
+   "u": "https://obsidian.md/download",
+   "v": "1.15.1",
+   "icon": "/icons/f979cfc09d0ab7e8934250976156d268.png"
+  },
+  {
+   "key": "Microsoft.OneDrive",
+   "cat": "cloud",
+   "n": "OneDrive",
+   "d": "Stockage de Microsoft",
+   "w": "Microsoft.OneDrive",
+   "ch": "onedrive",
+   "u": "https://www.microsoft.com/microsoft-365/onedrive/download",
+   "v": "26.218.1108.0006",
+   "icon": "/icons/314523dc712912322397cd4eb341b696.png"
+  },
+  {
+   "key": "ONLYOFFICE.DesktopEditors",
+   "cat": "office",
+   "n": "ONLYOFFICE",
+   "d": "Compatible Word et Excel",
+   "w": "ONLYOFFICE.DesktopEditors",
+   "ch": "onlyoffice",
+   "u": "https://www.onlyoffice.com/download-desktop.aspx",
+   "v": "10.0.0",
+   "icon": "/icons/38da9d1337d58d1ec5f062e5e73bed69.png"
+  },
+  {
+   "key": "Opera.Opera",
+   "cat": "nav",
+   "n": "Opera",
+   "d": "VPN gratuit intégré",
+   "w": "Opera.Opera",
+   "ch": "opera",
+   "u": "https://www.opera.com/download",
+   "v": "142.0.6098.45",
+   "icon": "/icons/c27f5e22be6533933b719815eab57514.png"
+  },
+  {
+   "key": "Opera.OperaGX",
+   "cat": "nav",
+   "n": "Opera GX",
+   "d": "Le navigateur pensé pour les joueurs",
+   "w": "Opera.OperaGX",
+   "ch": "opera-gx",
+   "u": "https://www.opera.com/gx",
+   "v": "142.0.6098.35",
+   "icon": "/icons/ad8b218367cd1d8bdbd42f85a0e76e08.png"
+  },
+  {
+   "key": "dotPDN.PaintDotNet",
+   "cat": "img",
+   "n": "Paint.NET",
+   "d": "Retouche simple et rapide",
+   "w": "dotPDN.PaintDotNet",
+   "ch": "paint.net",
+   "u": "https://getpaint.net/download.html",
+   "v": "5.2.1",
+   "icon": "/icons/8c8e63192e3c88b1c93aaee7e5e243da.png"
+  },
+  {
+   "key": "Parsec.Parsec",
+   "cat": "net",
+   "n": "Parsec",
+   "d": "Bureau à distance pour jouer",
+   "w": "Parsec.Parsec",
+   "ch": "parsec",
+   "u": "https://parsec.app/downloads",
+   "v": "20240209.00",
+   "icon": "/icons/2edbb45e8c85aad2155d51af631a2305.png"
+  },
+  {
+   "key": "pCloudAG.pCloudDrive",
+   "cat": "cloud",
+   "n": "pCloud",
+   "d": "Stockage européen",
+   "w": "pCloudAG.pCloudDrive",
+   "ch": "pcloud",
+   "u": "https://www.pcloud.com/download-free-online-cloud-file-storage.html",
+   "v": "5.2.4",
+   "icon": "/icons/6dc2a191c96f50605d53f784a77c05fb.png"
+  },
+  {
+   "key": "PDFsam.PDFsam",
+   "cat": "office",
+   "n": "PDFsam Basic",
+   "d": "Fusionner et découper des PDF",
+   "w": "PDFsam.PDFsam",
+   "ch": "pdfsam",
+   "u": "https://pdfsam.org/download-pdfsam-basic/",
+   "v": "6.0.11",
+   "icon": "/icons/57c8e57521491c30c05f25e850923171.png"
+  },
+  {
+   "key": "Giorgiotani.Peazip",
+   "cat": "util",
+   "n": "PeaZip",
+   "d": "Archiveur libre",
+   "w": "Giorgiotani.Peazip",
+   "ch": "peazip",
+   "u": "https://peazip.github.io/",
+   "v": "11.5.0"
+  },
+  {
+   "key": "Playnite.Playnite",
+   "cat": "game",
+   "n": "Playnite",
+   "d": "Toutes vos bibliothèques en une",
+   "w": "Playnite.Playnite",
+   "ch": "playnite",
+   "u": "https://playnite.link/download.html",
+   "v": "10.67.0",
+   "icon": "/icons/42900c85808d8124f0e80bba845c2ef4.png"
+  },
+  {
+   "key": "Plex.Plex",
+   "cat": "media",
+   "n": "Plex",
+   "d": "Votre médiathèque partout",
+   "w": "Plex.Plex",
+   "ch": "plex",
+   "u": "https://www.plex.tv/media-server-downloads/?cat=plex+desktop",
+   "v": "1.115.0.426",
+   "icon": "/icons/ab59fb1b2057f497148a31160d7228fe.png"
+  },
+  {
+   "key": "Postman.Postman",
+   "cat": "dev",
+   "n": "Postman",
+   "d": "Tester des API",
+   "w": "Postman.Postman",
+   "ch": "postman",
+   "u": "https://www.postman.com/downloads/",
+   "v": "12.41.7",
+   "icon": "/icons/2d263b48385abbeaab579b884e69982b.png"
+  },
+  {
+   "key": "Daum.PotPlayer",
+   "cat": "media",
+   "n": "PotPlayer",
+   "d": "Lecteur vidéo complet",
+   "w": "Daum.PotPlayer",
+   "ch": "potplayer",
+   "u": "https://potplayer.tv/",
+   "v": "26.10.21.0",
+   "icon": "/icons/f0211b445c5cb3a17966c3d271d6ca76.png"
+  },
+  {
+   "key": "Microsoft.PowerShell",
+   "cat": "dev",
+   "n": "PowerShell 7",
+   "d": "Shell de Microsoft",
+   "w": "Microsoft.PowerShell",
+   "ch": "powershell-core",
+   "u": "https://github.com/PowerShell/PowerShell/releases/latest",
+   "v": "7.7.1.0",
+   "icon": "/icons/062bf6f49684fffae5f201c27fa4f3a7.png"
+  },
+  {
+   "key": "Microsoft.PowerToys",
+   "cat": "util",
+   "n": "PowerToys",
+   "d": "Outils Windows de Microsoft",
+   "w": "Microsoft.PowerToys",
+   "ch": "powertoys",
+   "u": "https://github.com/microsoft/PowerToys/releases/latest",
+   "v": "0.102.3290"
+  },
+  {
+   "key": "Proton.ProtonDrive",
+   "cat": "cloud",
+   "n": "Proton Drive",
+   "d": "Stockage chiffré",
+   "w": "Proton.ProtonDrive",
+   "u": "https://proton.me/drive/download",
+   "v": "3.2.0",
+   "icon": "/icons/33acd95ab9d5504f18413173626233a3.png"
+  },
+  {
+   "key": "Proton.ProtonVPN",
+   "cat": "sec",
+   "n": "Proton VPN",
+   "d": "VPN suisse",
+   "w": "Proton.ProtonVPN",
+   "ch": "protonvpn",
+   "u": "https://protonvpn.com/download-windows",
+   "v": "5.1.10",
+   "icon": "/icons/7973e61c570f5a40dded909fd24da6a0.png"
+  },
+  {
+   "key": "PuTTY.PuTTY",
+   "cat": "dev",
+   "n": "PuTTY",
+   "d": "Client SSH",
+   "w": "PuTTY.PuTTY",
+   "ch": "putty",
+   "u": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+   "v": "0.85.0.0"
+  },
+  {
+   "key": "JetBrains.PyCharm.Community",
+   "cat": "dev",
+   "n": "PyCharm Community",
+   "d": "IDE Python",
+   "w": "JetBrains.PyCharm.Community",
+   "ch": "pycharm-community",
+   "u": "https://www.jetbrains.com/pycharm/download/",
+   "v": "2025.2.6.1",
+   "icon": "/icons/a66443162bbf1636611d881c157d3280.png"
+  },
+  {
+   "key": "Python.Python.3.13",
+   "cat": "dev",
+   "n": "Python 3.13",
+   "d": "Langage Python",
+   "w": "Python.Python.3.13",
+   "ch": "python313",
+   "u": "https://www.python.org/downloads/windows/",
+   "v": "3.13.17",
+   "icon": "/icons/f27b4d6a7d2aa858e1ba4a9db7347f06.png"
+  },
+  {
+   "key": "qBittorrent.qBittorrent",
+   "cat": "net",
+   "n": "qBittorrent",
+   "d": "Client torrent sans pub",
+   "w": "qBittorrent.qBittorrent",
+   "ch": "qbittorrent",
+   "u": "https://www.qbittorrent.org/download",
+   "v": "5.3.1",
+   "icon": "/icons/e482e6d2fccc078739ba426ec471a8fc.png"
+  },
+  {
+   "key": "QL-Win.QuickLook",
+   "cat": "util",
+   "n": "QuickLook",
+   "d": "Aperçu avec la barre espace",
+   "w": "QL-Win.QuickLook",
+   "ch": "quicklook",
+   "u": "https://github.com/QL-Win/QuickLook/releases/latest",
+   "v": "3.7.3"
   },
   {
    "key": "RevoUninstaller.RevoUninstaller",
@@ -1165,7 +1344,183 @@
    "w": "Rufus.Rufus",
    "ch": "rufus",
    "u": "https://rufus.ie/",
-   "v": "4.16"
+   "v": "4.16",
+   "icon": "/icons/efc046ceef69c25c5b4fcf0e4a4a3349.png"
+  },
+  {
+   "key": "Rustlang.Rustup",
+   "cat": "dev",
+   "n": "Rust (rustup)",
+   "d": "Langage Rust",
+   "w": "Rustlang.Rustup",
+   "ch": "rustup.install",
+   "u": "https://rustup.rs/",
+   "v": "1.29.3",
+   "icon": "/icons/0e5438f516eccb0b58be2cdc060ecc1a.png"
+  },
+  {
+   "key": "rustdesk",
+   "cat": "net",
+   "n": "RustDesk",
+   "d": "Bureau à distance libre",
+   "ch": "rustdesk",
+   "u": "https://rustdesk.com/",
+   "v": "1.5.5",
+   "icon": "/icons/17626bb2cb44efc6dfed1c494b9250a3.png"
+  },
+  {
+   "key": "ShareX.ShareX",
+   "cat": "img",
+   "n": "ShareX",
+   "d": "Captures d'écran avancées",
+   "w": "ShareX.ShareX",
+   "ch": "sharex",
+   "u": "https://getsharex.com/downloads",
+   "v": "22.5.0",
+   "icon": "/icons/d099ba3de9f0c182bd2e15d2867a684e.png"
+  },
+  {
+   "key": "Meltytech.Shotcut",
+   "cat": "media",
+   "n": "Shotcut",
+   "d": "Montage vidéo simple",
+   "w": "Meltytech.Shotcut",
+   "ch": "shotcut",
+   "u": "https://shotcut.org/download/",
+   "v": "26.11.15",
+   "icon": "/icons/9894b2afcdd5793568a8ec1eba9e1c43.png"
+  },
+  {
+   "key": "OpenWhisperSystems.Signal",
+   "cat": "com",
+   "n": "Signal",
+   "d": "Messagerie chiffrée",
+   "w": "OpenWhisperSystems.Signal",
+   "ch": "signal",
+   "u": "https://signal.org/download/",
+   "v": "8.39.3",
+   "icon": "/icons/4c7029bcb3fbc78788016554bd7d676b.png"
+  },
+  {
+   "key": "SlackTechnologies.Slack",
+   "cat": "com",
+   "n": "Slack",
+   "d": "Messagerie d'équipe",
+   "w": "SlackTechnologies.Slack",
+   "ch": "slack",
+   "u": "https://slack.com/downloads/windows",
+   "v": "4.53.304",
+   "icon": "/icons/70dcb631c64a024c2ca63706dc343c86.png"
+  },
+  {
+   "key": "Spotify.Spotify",
+   "cat": "media",
+   "n": "Spotify",
+   "d": "Musique en streaming",
+   "w": "Spotify.Spotify",
+   "ch": "spotify",
+   "u": "https://www.spotify.com/download/windows/",
+   "v": "1.3.14.3042",
+   "icon": "/icons/8305872348f46645cd9f9a6dd7a45a77.png"
+  },
+  {
+   "key": "Valve.Steam",
+   "cat": "game",
+   "n": "Steam",
+   "d": "La plus grande boutique de jeux",
+   "w": "Valve.Steam",
+   "ch": "steam",
+   "u": "https://store.steampowered.com/about/",
+   "v": "2.10.91.91",
+   "icon": "/icons/bebbae6e60ceffcd314679ad0db3ce4f.png"
+  },
+  {
+   "key": "SublimeHQ.SublimeText.4",
+   "cat": "dev",
+   "n": "Sublime Text",
+   "d": "Éditeur rapide",
+   "w": "SublimeHQ.SublimeText.4",
+   "ch": "sublimetext4",
+   "u": "https://www.sublimetext.com/download",
+   "v": "4.0.0.421500",
+   "icon": "/icons/0edc60ff85f05edc53db44e275cde5a5.png"
+  },
+  {
+   "key": "SumatraPDF.SumatraPDF",
+   "cat": "office",
+   "n": "SumatraPDF",
+   "d": "Lecteur PDF ultra léger",
+   "w": "SumatraPDF.SumatraPDF",
+   "ch": "sumatrapdf",
+   "u": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+   "v": "3.6.1",
+   "icon": "/icons/32aac2f00b28f4498e953986bbff7104.png"
+  },
+  {
+   "key": "Tailscale.Tailscale",
+   "cat": "net",
+   "n": "Tailscale",
+   "d": "Réseau privé simple",
+   "w": "Tailscale.Tailscale",
+   "ch": "tailscale",
+   "u": "https://tailscale.com/download/windows",
+   "v": "1.106.6",
+   "icon": "/icons/e1a1a7ad4547081a29f0bb1f59ebe5eb.png"
+  },
+  {
+   "key": "TeamViewer.TeamViewer",
+   "cat": "net",
+   "n": "TeamViewer",
+   "d": "Assistance à distance",
+   "w": "TeamViewer.TeamViewer",
+   "ch": "teamviewer",
+   "u": "https://www.teamviewer.com/download/windows/",
+   "v": "15.85.3",
+   "icon": "/icons/8a3dc4d9c099d2c437778ec72fcc8c1a.png"
+  },
+  {
+   "key": "Telegram.TelegramDesktop",
+   "cat": "com",
+   "n": "Telegram",
+   "d": "Messagerie rapide",
+   "w": "Telegram.TelegramDesktop",
+   "ch": "telegram",
+   "u": "https://desktop.telegram.org/",
+   "v": "7.5.3",
+   "icon": "/icons/d6d5a95def3987aac1a699b1a5c80940.png"
+  },
+  {
+   "key": "Mozilla.Thunderbird",
+   "cat": "com",
+   "n": "Thunderbird",
+   "d": "Client e-mail libre",
+   "w": "Mozilla.Thunderbird",
+   "ch": "thunderbird",
+   "u": "https://www.thunderbird.net/download/",
+   "v": "162.0",
+   "icon": "/icons/5ea57490387d297ec89582673eb84cea.png"
+  },
+  {
+   "key": "TorProject.TorBrowser",
+   "cat": "nav",
+   "n": "Tor Browser",
+   "d": "Navigation anonyme",
+   "w": "TorProject.TorBrowser",
+   "ch": "tor-browser",
+   "u": "https://www.torproject.org/download/",
+   "v": "16.0.3",
+   "icon": "/icons/5c78d5feba45d8db96b2080b44ff6d1b.png"
+  },
+  {
+   "key": "Ubisoft.Connect",
+   "cat": "game",
+   "n": "Ubisoft Connect",
+   "d": "Jeux Ubisoft",
+   "w": "Ubisoft.Connect",
+   "ch": "ubisoft-connect",
+   "u": "https://ubisoftconnect.com/",
+   "v": "175.4.0.13459",
+   "icon": "/icons/b2a1593b309245aed2e4ad87674ea3ed.png"
   },
   {
    "key": "Ventoy.Ventoy",
@@ -1175,97 +1530,8 @@
    "w": "Ventoy.Ventoy",
    "ch": "ventoy",
    "u": "https://www.ventoy.net/en/download.html",
-   "v": "1.1.19"
-  },
-  {
-   "key": "Balena.Etcher",
-   "cat": "util",
-   "n": "balenaEtcher",
-   "d": "Graver des images disque",
-   "w": "Balena.Etcher",
-   "ch": "etcher",
-   "u": "https://etcher.balena.io/#download-etcher",
-   "v": "2.1.12"
-  },
-  {
-   "key": "Malwarebytes.Malwarebytes",
-   "cat": "sec",
-   "n": "Malwarebytes",
-   "d": "Anti-malware",
-   "w": "Malwarebytes.Malwarebytes",
-   "ch": "malwarebytes",
-   "u": "https://www.malwarebytes.com/mwb-download",
-   "v": "5.8.2.430"
-  },
-  {
-   "key": "Bitwarden.Bitwarden",
-   "cat": "sec",
-   "n": "Bitwarden",
-   "d": "Gestionnaire de mots de passe",
-   "w": "Bitwarden.Bitwarden",
-   "ch": "bitwarden",
-   "u": "https://bitwarden.com/download/",
-   "v": "2026.11.2"
-  },
-  {
-   "key": "KeePassXCTeam.KeePassXC",
-   "cat": "sec",
-   "n": "KeePassXC",
-   "d": "Mots de passe hors ligne",
-   "w": "KeePassXCTeam.KeePassXC",
-   "ch": "keepassxc",
-   "u": "https://keepassxc.org/download/",
-   "v": "2.8.0"
-  },
-  {
-   "key": "DominikReichl.KeePass",
-   "cat": "sec",
-   "n": "KeePass",
-   "d": "Coffre de mots de passe",
-   "w": "DominikReichl.KeePass",
-   "ch": "keepass",
-   "u": "https://keepass.info/download.html",
-   "v": "2.62.0"
-  },
-  {
-   "key": "AgileBits.1Password",
-   "cat": "sec",
-   "n": "1Password",
-   "d": "Gestionnaire de mots de passe",
-   "w": "AgileBits.1Password",
-   "ch": "1password",
-   "u": "https://1password.com/downloads/windows",
-   "v": "8.12.50"
-  },
-  {
-   "key": "Proton.ProtonVPN",
-   "cat": "sec",
-   "n": "Proton VPN",
-   "d": "VPN suisse",
-   "w": "Proton.ProtonVPN",
-   "ch": "protonvpn",
-   "u": "https://protonvpn.com/download-windows",
-   "v": "5.1.10"
-  },
-  {
-   "key": "NordSecurity.NordVPN",
-   "cat": "sec",
-   "n": "NordVPN",
-   "d": "VPN",
-   "w": "NordSecurity.NordVPN",
-   "ch": "nordvpn",
-   "u": "https://nordvpn.com/download/windows/",
-   "v": "8.17.3.0"
-  },
-  {
-   "key": "WireGuard.WireGuard",
-   "cat": "sec",
-   "n": "WireGuard",
-   "d": "Tunnel VPN",
-   "w": "WireGuard.WireGuard",
-   "ch": "wireguard",
-   "u": "https://www.wireguard.com/install/",
-   "v": "1.1.1"
+   "v": "1.1.19",
+   "icon": "/icons/368abc68b4797b5a2bb35769449b346d.png"
   },
   {
    "key": "IDRIX.VeraCrypt",
@@ -1278,281 +1544,6 @@
    "v": "1.26.31"
   },
   {
-   "key": "Google.GoogleDrive",
-   "cat": "cloud",
-   "n": "Google Drive",
-   "d": "Stockage de Google",
-   "w": "Google.GoogleDrive",
-   "ch": "googledrive",
-   "u": "https://www.google.com/drive/download/",
-   "v": "135.0.1.0"
-  },
-  {
-   "key": "Dropbox.Dropbox",
-   "cat": "cloud",
-   "n": "Dropbox",
-   "d": "Synchronisation de fichiers",
-   "w": "Dropbox.Dropbox",
-   "ch": "dropbox",
-   "u": "https://www.dropbox.com/install",
-   "v": "281.4.5455"
-  },
-  {
-   "key": "Microsoft.OneDrive",
-   "cat": "cloud",
-   "n": "OneDrive",
-   "d": "Stockage de Microsoft",
-   "w": "Microsoft.OneDrive",
-   "ch": "onedrive",
-   "u": "https://www.microsoft.com/microsoft-365/onedrive/download",
-   "v": "26.218.1108.0006"
-  },
-  {
-   "key": "Proton.ProtonDrive",
-   "cat": "cloud",
-   "n": "Proton Drive",
-   "d": "Stockage chiffré",
-   "w": "Proton.ProtonDrive",
-   "u": "https://proton.me/drive/download",
-   "v": "3.2.0"
-  },
-  {
-   "key": "pCloudAG.pCloudDrive",
-   "cat": "cloud",
-   "n": "pCloud",
-   "d": "Stockage européen",
-   "w": "pCloudAG.pCloudDrive",
-   "ch": "pcloud",
-   "u": "https://www.pcloud.com/download-free-online-cloud-file-storage.html",
-   "v": "5.2.4"
-  },
-  {
-   "key": "Nextcloud.NextcloudDesktop",
-   "cat": "cloud",
-   "n": "Nextcloud",
-   "d": "Votre propre cloud",
-   "w": "Nextcloud.NextcloudDesktop",
-   "ch": "nextcloud-client",
-   "u": "https://nextcloud.com/install/#install-clients",
-   "v": "35.0.6"
-  },
-  {
-   "key": "9PKTQ5699M62",
-   "cat": "cloud",
-   "n": "iCloud",
-   "d": "Photos et fichiers Apple",
-   "w": "9PKTQ5699M62",
-   "ms": 1,
-   "ch": "icloud",
-   "u": "https://apps.microsoft.com/detail/9PKTQ5699M62"
-  },
-  {
-   "key": "AnyDesk.AnyDesk",
-   "cat": "net",
-   "n": "AnyDesk",
-   "d": "Bureau à distance",
-   "w": "AnyDesk.AnyDesk",
-   "ch": "anydesk",
-   "u": "https://anydesk.com/download",
-   "v": "9.8.6"
-  },
-  {
-   "key": "TeamViewer.TeamViewer",
-   "cat": "net",
-   "n": "TeamViewer",
-   "d": "Assistance à distance",
-   "w": "TeamViewer.TeamViewer",
-   "ch": "teamviewer",
-   "u": "https://www.teamviewer.com/download/windows/",
-   "v": "15.85.3"
-  },
-  {
-   "key": "rustdesk",
-   "cat": "net",
-   "n": "RustDesk",
-   "d": "Bureau à distance libre",
-   "ch": "rustdesk",
-   "u": "https://rustdesk.com/",
-   "v": "1.5.5"
-  },
-  {
-   "key": "Parsec.Parsec",
-   "cat": "net",
-   "n": "Parsec",
-   "d": "Bureau à distance pour jouer",
-   "w": "Parsec.Parsec",
-   "ch": "parsec",
-   "u": "https://parsec.app/downloads",
-   "v": "20240209.00"
-  },
-  {
-   "key": "Tailscale.Tailscale",
-   "cat": "net",
-   "n": "Tailscale",
-   "d": "Réseau privé simple",
-   "w": "Tailscale.Tailscale",
-   "ch": "tailscale",
-   "u": "https://tailscale.com/download/windows",
-   "v": "1.106.6"
-  },
-  {
-   "key": "qBittorrent.qBittorrent",
-   "cat": "net",
-   "n": "qBittorrent",
-   "d": "Client torrent sans pub",
-   "w": "qBittorrent.qBittorrent",
-   "ch": "qbittorrent",
-   "u": "https://www.qbittorrent.org/download",
-   "v": "5.3.1"
-  },
-  {
-   "key": "AppWork.JDownloader",
-   "cat": "net",
-   "n": "JDownloader",
-   "d": "Gestionnaire de téléchargements",
-   "w": "AppWork.JDownloader",
-   "ch": "jdownloader",
-   "u": "https://jdownloader.org/download/index"
-  },
-  {
-   "key": "WiresharkFoundation.Wireshark",
-   "cat": "net",
-   "n": "Wireshark",
-   "d": "Analyse du réseau",
-   "w": "WiresharkFoundation.Wireshark",
-   "ch": "wireshark",
-   "u": "https://www.wireshark.org/download.html",
-   "v": "5.0.1"
-  },
-  {
-   "key": "angryziber.AngryIPScanner",
-   "cat": "net",
-   "n": "Angry IP Scanner",
-   "d": "Scanner du réseau local",
-   "w": "angryziber.AngryIPScanner",
-   "ch": "angryip",
-   "u": "https://angryip.org/download/",
-   "v": "3.12.2"
-  },
-  {
-   "key": "Insecure.Nmap",
-   "cat": "net",
-   "n": "Nmap",
-   "d": "Scanner de ports",
-   "w": "Insecure.Nmap",
-   "ch": "nmap",
-   "u": "https://nmap.org/download"
-  },
-  {
-   "key": "Valve.Steam",
-   "cat": "game",
-   "n": "Steam",
-   "d": "La plus grande boutique de jeux",
-   "w": "Valve.Steam",
-   "ch": "steam",
-   "u": "https://store.steampowered.com/about/",
-   "v": "2.10.91.91"
-  },
-  {
-   "key": "EpicGames.EpicGamesLauncher",
-   "cat": "game",
-   "n": "Epic Games",
-   "d": "Jeux gratuits chaque semaine",
-   "w": "EpicGames.EpicGamesLauncher",
-   "ch": "epicgameslauncher",
-   "u": "https://store.epicgames.com/download",
-   "v": "1.3.210.0"
-  },
-  {
-   "key": "ElectronicArts.EADesktop",
-   "cat": "game",
-   "n": "EA app",
-   "d": "Jeux Electronic Arts",
-   "w": "ElectronicArts.EADesktop",
-   "ch": "ea-app",
-   "u": "https://www.ea.com/ea-app",
-   "v": "13.813.1.6327"
-  },
-  {
-   "key": "Ubisoft.Connect",
-   "cat": "game",
-   "n": "Ubisoft Connect",
-   "d": "Jeux Ubisoft",
-   "w": "Ubisoft.Connect",
-   "ch": "ubisoft-connect",
-   "u": "https://ubisoftconnect.com/",
-   "v": "175.4.0.13459"
-  },
-  {
-   "key": "GOG.Galaxy",
-   "cat": "game",
-   "n": "GOG Galaxy",
-   "d": "Jeux sans DRM",
-   "w": "GOG.Galaxy",
-   "ch": "goggalaxy",
-   "u": "https://www.gog.com/galaxy",
-   "v": "2.0.77.22"
-  },
-  {
-   "key": "Blizzard.BattleNet",
-   "cat": "game",
-   "n": "Battle.net",
-   "d": "Jeux Blizzard",
-   "w": "Blizzard.BattleNet",
-   "u": "https://download.battle.net/desktop",
-   "v": "2.0.0.4232"
-  },
-  {
-   "key": "Mojang.MinecraftLauncher",
-   "cat": "game",
-   "n": "Minecraft Launcher",
-   "d": "Lanceur Minecraft",
-   "w": "Mojang.MinecraftLauncher",
-   "ch": "minecraft-launcher",
-   "u": "https://www.minecraft.net/download",
-   "v": "1.0.0.20241010"
-  },
-  {
-   "key": "Playnite.Playnite",
-   "cat": "game",
-   "n": "Playnite",
-   "d": "Toutes vos bibliothèques en une",
-   "w": "Playnite.Playnite",
-   "ch": "playnite",
-   "u": "https://playnite.link/download.html",
-   "v": "10.67.0"
-  },
-  {
-   "key": "HeroicGamesLauncher.HeroicGamesLauncher",
-   "cat": "game",
-   "n": "Heroic",
-   "d": "Lanceur Epic et GOG libre",
-   "w": "HeroicGamesLauncher.HeroicGamesLauncher",
-   "ch": "heroic-games-launcher",
-   "u": "https://heroicgameslauncher.com/downloads",
-   "v": "2.22.4"
-  },
-  {
-   "key": "Guru3D.Afterburner",
-   "cat": "game",
-   "n": "MSI Afterburner",
-   "d": "Overclocking et FPS",
-   "w": "Guru3D.Afterburner",
-   "ch": "msiafterburner",
-   "u": "https://www.msi.com/Landing/afterburner/graphics-cards",
-   "v": "4.6.6"
-  },
-  {
-   "key": "MoonlightGameStreamingProject.Moonlight",
-   "cat": "game",
-   "n": "Moonlight",
-   "d": "Streaming de jeux",
-   "w": "MoonlightGameStreamingProject.Moonlight",
-   "ch": "moonlight-qt",
-   "u": "https://moonlight-stream.org/",
-   "v": "6.2.0.20261027"
-  },
-  {
    "key": "Microsoft.VCRedist.2015+.x64",
    "cat": "rt",
    "n": "Visual C++ 2015-2022",
@@ -1563,34 +1554,176 @@
    "v": "14.52.37029.0"
   },
   {
-   "key": "Microsoft.DotNet.DesktopRuntime.8",
-   "cat": "rt",
-   "n": ".NET Desktop Runtime 8",
-   "d": "Requis par de nombreux logiciels",
-   "w": "Microsoft.DotNet.DesktopRuntime.8",
-   "ch": "dotnet-8.0-desktopruntime",
-   "u": "https://dotnet.microsoft.com/download/dotnet/8.0",
-   "v": "8.0.34"
+   "key": "Microsoft.VisualStudio.2022.Community",
+   "cat": "dev",
+   "n": "Visual Studio 2022",
+   "d": "IDE C# et C++",
+   "w": "Microsoft.VisualStudio.2022.Community",
+   "ch": "visualstudio2022community",
+   "u": "https://visualstudio.microsoft.com/downloads/",
+   "v": "17.14.47",
+   "icon": "/icons/8aaec3d2cfbf814e180d61b94dad3188.png"
   },
   {
-   "key": "Oracle.JavaRuntimeEnvironment",
-   "cat": "rt",
-   "n": "Java (JRE)",
-   "d": "Pour les programmes Java",
-   "w": "Oracle.JavaRuntimeEnvironment",
-   "ch": "javaruntime",
-   "u": "https://www.java.com/download/",
-   "v": "8.0.5130.4"
+   "key": "Microsoft.VisualStudioCode",
+   "cat": "dev",
+   "n": "Visual Studio Code",
+   "d": "Éditeur de code",
+   "w": "Microsoft.VisualStudioCode",
+   "ch": "vscode",
+   "u": "https://code.visualstudio.com/download",
+   "v": "1.151.1",
+   "icon": "/icons/22422b3262c142fe28919f192ff678c7.png"
   },
   {
-   "key": "Microsoft.DirectX",
-   "cat": "rt",
-   "n": "DirectX",
-   "d": "Anciens jeux",
-   "w": "Microsoft.DirectX",
-   "ch": "directx",
-   "u": "https://www.microsoft.com/download/details.aspx?id=35",
-   "v": "9.29.1974.0"
+   "key": "Vivaldi.Vivaldi",
+   "cat": "nav",
+   "n": "Vivaldi",
+   "d": "Très personnalisable",
+   "w": "Vivaldi.Vivaldi",
+   "ch": "vivaldi",
+   "u": "https://vivaldi.com/download/",
+   "v": "8.3.4191.59",
+   "icon": "/icons/73516dd9f35000ddb52d6009f286a724.png"
+  },
+  {
+   "key": "VideoLAN.VLC",
+   "cat": "media",
+   "n": "VLC",
+   "d": "Lit toutes les vidéos",
+   "w": "VideoLAN.VLC",
+   "ch": "vlc",
+   "u": "https://www.videolan.org/vlc/download-windows.html",
+   "v": "3.0.24",
+   "icon": "/icons/3b8b9e16a50d677a3a138960cd825d34.png"
+  },
+  {
+   "key": "Waterfox.Waterfox",
+   "cat": "nav",
+   "n": "Waterfox",
+   "d": "Firefox rapide et sans télémétrie",
+   "w": "Waterfox.Waterfox",
+   "ch": "waterfox",
+   "u": "https://www.waterfox.net/download/",
+   "icon": "/icons/e4e483a0f5aebfbfb1add4a0e1e554f1.png"
+  },
+  {
+   "key": "9NKSQGP7F2NH",
+   "cat": "com",
+   "n": "WhatsApp",
+   "d": "Messagerie de Meta",
+   "w": "9NKSQGP7F2NH",
+   "ms": 1,
+   "u": "https://www.whatsapp.com/download"
+  },
+  {
+   "key": "WinDirStat.WinDirStat",
+   "cat": "util",
+   "n": "WinDirStat",
+   "d": "Analyse de l'espace disque",
+   "w": "WinDirStat.WinDirStat",
+   "ch": "windirstat",
+   "u": "https://windirstat.net/download.html",
+   "v": "2.9.3",
+   "icon": "/icons/6f03a5ab59a73bbbce4f7452edf2b139.png"
+  },
+  {
+   "key": "Microsoft.WindowsTerminal",
+   "cat": "dev",
+   "n": "Windows Terminal",
+   "d": "Terminal moderne",
+   "w": "Microsoft.WindowsTerminal",
+   "ch": "microsoft-windows-terminal",
+   "u": "https://apps.microsoft.com/detail/9N0DX20HK701",
+   "v": "1.25.3521.0"
+  },
+  {
+   "key": "RARLab.WinRAR",
+   "cat": "util",
+   "n": "WinRAR",
+   "d": "Archives RAR et ZIP",
+   "w": "RARLab.WinRAR",
+   "ch": "winrar",
+   "u": "https://www.win-rar.com/download.html",
+   "v": "7.30.0",
+   "icon": "/icons/6b208a221ce96c01bbdd8da58693b7f8.png"
+  },
+  {
+   "key": "WinSCP.WinSCP",
+   "cat": "dev",
+   "n": "WinSCP",
+   "d": "Transfert SFTP",
+   "w": "WinSCP.WinSCP",
+   "ch": "winscp",
+   "u": "https://winscp.net/eng/download.php",
+   "v": "6.7.2",
+   "icon": "/icons/fecee8e08e51bc5f1090d85814217cf3.png"
+  },
+  {
+   "key": "WireGuard.WireGuard",
+   "cat": "sec",
+   "n": "WireGuard",
+   "d": "Tunnel VPN",
+   "w": "WireGuard.WireGuard",
+   "ch": "wireguard",
+   "u": "https://www.wireguard.com/install/",
+   "v": "1.1.1",
+   "icon": "/icons/07347ffc56d2818d17bfd40a4b9b5c37.png"
+  },
+  {
+   "key": "WiresharkFoundation.Wireshark",
+   "cat": "net",
+   "n": "Wireshark",
+   "d": "Analyse du réseau",
+   "w": "WiresharkFoundation.Wireshark",
+   "ch": "wireshark",
+   "u": "https://www.wireshark.org/download.html",
+   "v": "5.0.1",
+   "icon": "/icons/b9a92dc76d55213ce79ceab96af5eb57.png"
+  },
+  {
+   "key": "AntibodySoftware.WizTree",
+   "cat": "util",
+   "n": "WizTree",
+   "d": "Ce qui remplit votre disque",
+   "w": "AntibodySoftware.WizTree",
+   "ch": "wiztree",
+   "u": "https://diskanalyzer.com/download",
+   "v": "4.35",
+   "icon": "/icons/6ef689afb7d7dbb814d67ce59e2b678d.png"
+  },
+  {
+   "key": "Kingsoft.WPSOffice",
+   "cat": "office",
+   "n": "WPS Office",
+   "d": "Suite bureautique gratuite",
+   "w": "Kingsoft.WPSOffice",
+   "ch": "wps-office-free",
+   "u": "https://www.wps.com/download/",
+   "v": "11.2.0.10223",
+   "icon": "/icons/916787acd5f3e914832f3f16ff6eff65.png"
+  },
+  {
+   "key": "XnSoft.XnViewMP",
+   "cat": "img",
+   "n": "XnView MP",
+   "d": "Visionneuse et convertisseur",
+   "w": "XnSoft.XnViewMP",
+   "ch": "xnviewmp",
+   "u": "https://www.xnview.com/en/xnviewmp/#downloads",
+   "v": "1.12.3",
+   "icon": "/icons/00c95ecce6e7a48c9d4afe99e09a5e3c.png"
+  },
+  {
+   "key": "Zoom.Zoom",
+   "cat": "com",
+   "n": "Zoom",
+   "d": "Réunions vidéo",
+   "w": "Zoom.Zoom",
+   "ch": "zoom",
+   "u": "https://zoom.us/download",
+   "v": "7.2.51704",
+   "icon": "/icons/bcaab205e0645e9b15d19d557549c534.png"
   }
  ]
 }
