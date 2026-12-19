@@ -174,7 +174,8 @@
    "w": "7zip.7zip",
    "ch": "7zip",
    "u": "https://7-zip.org/download.html",
-   "v": "26.06"
+   "v": "26.6.0",
+   "icon": "/icons/62c3be18535d915b26d5c837e599bdab.png"
   },
   {
    "key": "Adobe.Acrobat.Reader.64-bit",
@@ -184,7 +185,8 @@
    "w": "Adobe.Acrobat.Reader.64-bit",
    "ch": "adobereader",
    "u": "https://get.adobe.com/reader/",
-   "v": "26.003.22210"
+   "v": "2026.3.22210",
+   "icon": "/icons/dc8c74df307f77d5f08a68e2cd724238.png"
   },
   {
    "key": "AIMP.AIMP",
@@ -194,7 +196,7 @@
    "w": "AIMP.AIMP",
    "ch": "aimp",
    "u": "https://www.aimp.ru/?do=download",
-   "v": "5.10.2418",
+   "v": "5.40.2716",
    "icon": "/icons/f814d1644209aaa56b70105bba99d595.png"
   },
   {
@@ -227,7 +229,7 @@
    "w": "Audacity.Audacity",
    "ch": "audacity",
    "u": "https://www.audacityteam.org/download/",
-   "v": "4.0.2.263060742",
+   "v": "3.7.9",
    "icon": "/icons/583b06904f7f640ebadaf8ec91188f5f.png"
   },
   {
@@ -281,7 +283,7 @@
    "w": "BleachBit.BleachBit",
    "ch": "bleachbit",
    "u": "https://www.bleachbit.org/download/windows",
-   "v": "6.0.6.633",
+   "v": "6.0.6",
    "icon": "/icons/792a8bf6179f64daed13030584afb87a.png"
   },
   {
@@ -292,7 +294,7 @@
    "w": "BlenderFoundation.Blender",
    "ch": "blender",
    "u": "https://www.blender.org/download/",
-   "v": "5.3.1",
+   "v": "5.3.0",
    "icon": "/icons/672015d5a8a7be784f876c3cccf5e61a.png"
   },
   {
@@ -303,7 +305,7 @@
    "w": "Brave.Brave",
    "ch": "brave",
    "u": "https://brave.com/download/",
-   "v": "159.1.101.67",
+   "v": "1.101.67",
    "icon": "/icons/15bcdc5d25bb101adb5782162514f429.png"
   },
   {
@@ -336,7 +338,7 @@
    "w": "Google.Chrome",
    "ch": "googlechrome",
    "u": "https://www.google.com/chrome/",
-   "v": "159.0.8154.113",
+   "v": "160.0.8195.45",
    "icon": "/icons/84b02ac4d7754b260f1801c7ba49c612.png"
   },
   {
@@ -347,7 +349,7 @@
    "w": "CPUID.CPU-Z",
    "ch": "cpu-z",
    "u": "https://www.cpuid.com/softwares/cpu-z.html",
-   "v": "3.02.1",
+   "v": "3.2.1",
    "icon": "/icons/f8a76691b58c4a59ac6dbee61c4d117c.png"
   },
   {
@@ -391,7 +393,8 @@
    "w": "darktable.darktable",
    "ch": "darktable",
    "u": "https://www.darktable.org/install/",
-   "v": "5.6.2"
+   "v": "5.4.1",
+   "icon": "/icons/67d50d18916a9301eea6945b788110e1.png"
   },
   {
    "key": "Microsoft.DirectX",
@@ -401,7 +404,7 @@
    "w": "Microsoft.DirectX",
    "ch": "directx",
    "u": "https://www.microsoft.com/download/details.aspx?id=35",
-   "v": "9.29.1974.0",
+   "v": "9.29.1974.20210222",
    "icon": "/icons/314523dc712912322397cd4eb341b696.png"
   },
   {
@@ -412,7 +415,7 @@
    "w": "Discord.Discord",
    "ch": "discord",
    "u": "https://discord.com/download",
-   "v": "1.0.9275",
+   "v": "1.0.9274",
    "icon": "/icons/902b54ce69a4e6e63fdf710cc468168d.png"
   },
   {
@@ -423,7 +426,8 @@
    "w": "Ditto.Ditto",
    "ch": "ditto",
    "u": "https://ditto-cp.sourceforge.io/",
-   "v": "3.25.113.0"
+   "v": "3.25.113",
+   "icon": "/icons/7e3c03a53ed693142d82d32f734ab430.png"
   },
   {
    "key": "Docker.DockerDesktop",
@@ -444,7 +448,7 @@
    "w": "Dropbox.Dropbox",
    "ch": "dropbox",
    "u": "https://www.dropbox.com/install",
-   "v": "281.4.5455",
+   "v": "283.4.6250",
    "icon": "/icons/07498690e0f5fcb057909c0689fc90a6.png"
   },
   {
@@ -477,7 +481,7 @@
    "w": "EpicGames.EpicGamesLauncher",
    "ch": "epicgameslauncher",
    "u": "https://store.epicgames.com/download",
-   "v": "1.3.210.0",
+   "v": "1.3.210",
    "icon": "/icons/d1f4c06f1d8cecfe875c1dbf4fd63a96.png"
   },
   {
@@ -499,7 +503,7 @@
    "w": "voidtools.Everything",
    "ch": "everything",
    "u": "https://www.voidtools.com/downloads/",
-   "v": "1.4.1.1032",
+   "v": "1.4.11032",
    "icon": "/icons/52b82139f94d769e8e9931079851332e.png"
   },
   {
@@ -510,7 +514,7 @@
    "w": "Gyan.FFmpeg",
    "ch": "ffmpeg",
    "u": "https://www.gyan.dev/ffmpeg/builds/",
-   "v": "9.1",
+   "v": "9.1.0",
    "icon": "/icons/7c2941933978d0808d9e6937f483305e.png"
   },
   {
@@ -541,6 +545,7 @@
    "d": "Client FTP",
    "ch": "filezilla",
    "u": "https://filezilla-project.org/download.php?type=client",
+   "v": "3.72.1",
    "icon": "/icons/3dad2ed675a247961ccbdb6f00be3837.png"
   },
   {
@@ -595,7 +600,7 @@
    "w": "GIMP.GIMP",
    "ch": "gimp",
    "u": "https://www.gimp.org/downloads/",
-   "v": "3.2.6",
+   "v": "3.2.8",
    "icon": "/icons/2d3b4a5f9c88beb09e79b1b5c01ac8d0.png"
   },
   {
@@ -650,7 +655,7 @@
    "w": "Google.GoogleDrive",
    "ch": "googledrive",
    "u": "https://www.google.com/drive/download/",
-   "v": "135.0.1.0",
+   "v": "135.0.1",
    "icon": "/icons/6569b9b64d8eac8552f60e40f6f94993.png"
   },
   {
@@ -694,7 +699,7 @@
    "w": "HeidiSQL.HeidiSQL",
    "ch": "heidisql",
    "u": "https://www.heidisql.com/download.php",
-   "v": "12.23.0.7453",
+   "v": "12.23.0",
    "icon": "/icons/b51a389728265d937c6b414b0c08644e.png"
   },
   {
@@ -716,7 +721,7 @@
    "w": "REALiX.HWiNFO",
    "ch": "hwinfo",
    "u": "https://www.hwinfo.com/download/",
-   "v": "8.60",
+   "v": "8.28.0",
    "icon": "/icons/4ba0a6f42e134fb7edf0c276ddc63921.png"
   },
   {
@@ -727,7 +732,9 @@
    "w": "9PKTQ5699M62",
    "ms": 1,
    "ch": "icloud",
-   "u": "https://apps.microsoft.com/detail/9PKTQ5699M62"
+   "u": "https://apps.microsoft.com/detail/9PKTQ5699M62",
+   "v": "7.21.0.23",
+   "icon": "/icons/6c62d269754325c11c820f4eebec3bec.png"
   },
   {
    "key": "Inkscape.Inkscape",
@@ -748,7 +755,7 @@
    "w": "Insomnia.Insomnia",
    "ch": "insomnia-rest-api-client",
    "u": "https://insomnia.rest/download",
-   "v": "13.5.0",
+   "v": "2023.11.2",
    "icon": "/icons/13214f552af3c5aa3feeb54583e8b6ee.png"
   },
   {
@@ -759,7 +766,7 @@
    "w": "JetBrains.IntelliJIDEA.Community",
    "ch": "intellijidea-community",
    "u": "https://www.jetbrains.com/idea/download/",
-   "v": "2025.3",
+   "v": "2026.3.1",
    "icon": "/icons/a66443162bbf1636611d881c157d3280.png"
   },
   {
@@ -770,7 +777,7 @@
    "w": "IrfanSkiljan.IrfanView",
    "ch": "irfanview",
    "u": "https://www.irfanview.com/",
-   "v": "4.76",
+   "v": "4.76.0",
    "icon": "/icons/dc3ec8bc74b2b2075be22f52647d8c65.png"
   },
   {
@@ -792,7 +799,8 @@
    "w": "Oracle.JavaRuntimeEnvironment",
    "ch": "javaruntime",
    "u": "https://www.java.com/download/",
-   "v": "8.0.5130.4"
+   "v": "8.0.431",
+   "icon": "/icons/373f3904fcb10f6f997023235f4f38bb.png"
   },
   {
    "key": "EclipseAdoptium.Temurin.21.JDK",
@@ -813,6 +821,7 @@
    "w": "AppWork.JDownloader",
    "ch": "jdownloader",
    "u": "https://jdownloader.org/download/index",
+   "v": "180504.0.0",
    "icon": "/icons/df498107dbf36d09d66de83f0f5d7da3.png"
   },
   {
@@ -823,7 +832,8 @@
    "w": "Joplin.Joplin",
    "ch": "joplin",
    "u": "https://joplinapp.org/download/",
-   "v": "3.7.24"
+   "v": "3.7.24",
+   "icon": "/icons/ca4ad610540bfe2ac8be7bce9a932d7f.png"
   },
   {
    "key": "CodecGuide.K-LiteCodecPack.Standard",
@@ -833,7 +843,7 @@
    "w": "CodecGuide.K-LiteCodecPack.Standard",
    "ch": "k-litecodecpack-standard",
    "u": "https://codecguide.com/download_k-lite_codec_pack_standard.htm",
-   "v": "20.3.0",
+   "v": "20.2.0",
    "icon": "/icons/f9552ef1ec98899e57fb0ff653f380bc.png"
   },
   {
@@ -844,7 +854,7 @@
    "w": "KDE.Kdenlive",
    "ch": "kdenlive",
    "u": "https://kdenlive.org/download/",
-   "v": "26.12.0",
+   "v": "26.8.3",
    "icon": "/icons/84ba99f7ee5c761c137bc12ea47b3ef7.png"
   },
   {
@@ -877,7 +887,7 @@
    "w": "KDE.Krita",
    "ch": "krita",
    "u": "https://krita.org/en/download/",
-   "v": "5.3.5.0",
+   "v": "5.3.4.1",
    "icon": "/icons/4a6db665738b0807111d5eee292a44c2.png"
   },
   {
@@ -888,7 +898,7 @@
    "w": "TheDocumentFoundation.LibreOffice",
    "ch": "libreoffice-fresh",
    "u": "https://www.libreoffice.org/download/download-libreoffice/",
-   "v": "26.8.3.1",
+   "v": "26.8.3",
    "icon": "/icons/6876946344e2abe541335b7dc3e5b16e.png"
   },
   {
@@ -910,7 +920,7 @@
    "w": "Malwarebytes.Malwarebytes",
    "ch": "malwarebytes",
    "u": "https://www.malwarebytes.com/mwb-download",
-   "v": "5.8.2.430",
+   "v": "5.8.0.174",
    "icon": "/icons/86f1b484030e6e3ec15246d742f20723.png"
   },
   {
@@ -921,6 +931,7 @@
    "w": "Microsoft.Teams",
    "ch": "microsoft-teams-new-bootstrapper",
    "u": "https://www.microsoft.com/microsoft-teams/download-app",
+   "v": "1.0.2508703",
    "icon": "/icons/314523dc712912322397cd4eb341b696.png"
   },
   {
@@ -953,7 +964,8 @@
    "w": "clsid2.mpc-hc",
    "ch": "mpc-hc-clsid2",
    "u": "https://github.com/clsid2/mpc-hc/releases/latest",
-   "v": "2.8.7"
+   "v": "2.8.7",
+   "icon": "/icons/fab0a2da530ab063861fdd510dbe763d.png"
   },
   {
    "key": "Guru3D.Afterburner",
@@ -963,7 +975,7 @@
    "w": "Guru3D.Afterburner",
    "ch": "msiafterburner",
    "u": "https://www.msi.com/Landing/afterburner/graphics-cards",
-   "v": "4.6.6",
+   "v": "4.6.5.230429",
    "icon": "/icons/815364502881bbb473837f918c2d9d69.png"
   },
   {
@@ -974,7 +986,8 @@
    "w": "M2Team.NanaZip",
    "ch": "nanazip",
    "u": "https://github.com/M2Team/NanaZip/releases/latest",
-   "v": "7.0.1882"
+   "v": "7.0.1882",
+   "icon": "/icons/0923f4838a33c52515f642f4475d2949.png"
   },
   {
    "key": "Neovim.Neovim",
@@ -994,7 +1007,8 @@
    "d": "Films et séries",
    "w": "9WZDNCRFJ3TJ",
    "ms": 1,
-   "u": "https://apps.microsoft.com/detail/9WZDNCRFJ3TJ"
+   "u": "https://apps.microsoft.com/detail/9WZDNCRFJ3TJ",
+   "icon": "/icons/3b97f9045d193df40ecfa68f46d9ed7f.png"
   },
   {
    "key": "Nextcloud.NextcloudDesktop",
@@ -1014,7 +1028,9 @@
    "d": "Scanner de ports",
    "w": "Insecure.Nmap",
    "ch": "nmap",
-   "u": "https://nmap.org/download"
+   "u": "https://nmap.org/download",
+   "v": "7.993.0",
+   "icon": "/icons/82b5c02b87abe83da8375fde9538ee5a.png"
   },
   {
    "key": "OpenJS.NodeJS.LTS",
@@ -1035,7 +1051,7 @@
    "w": "NordSecurity.NordVPN",
    "ch": "nordvpn",
    "u": "https://nordvpn.com/download/windows/",
-   "v": "8.17.3.0",
+   "v": "8.17.3",
    "icon": "/icons/a89648fe75ece0a6bd6369c1dc432cf2.png"
   },
   {
@@ -1090,7 +1106,7 @@
    "w": "Microsoft.OneDrive",
    "ch": "onedrive",
    "u": "https://www.microsoft.com/microsoft-365/onedrive/download",
-   "v": "26.218.1108.0006",
+   "v": "26.213.1101.9",
    "icon": "/icons/314523dc712912322397cd4eb341b696.png"
   },
   {
@@ -1178,7 +1194,8 @@
    "w": "Giorgiotani.Peazip",
    "ch": "peazip",
    "u": "https://peazip.github.io/",
-   "v": "11.5.0"
+   "v": "11.5.0",
+   "icon": "/icons/a24f33c867bc9461ece24b4acf22d3fb.png"
   },
   {
    "key": "Playnite.Playnite",
@@ -1210,7 +1227,7 @@
    "w": "Postman.Postman",
    "ch": "postman",
    "u": "https://www.postman.com/downloads/",
-   "v": "12.41.7",
+   "v": "12.41.3",
    "icon": "/icons/2d263b48385abbeaab579b884e69982b.png"
   },
   {
@@ -1221,7 +1238,7 @@
    "w": "Daum.PotPlayer",
    "ch": "potplayer",
    "u": "https://potplayer.tv/",
-   "v": "26.10.21.0",
+   "v": "26.10.21",
    "icon": "/icons/f0211b445c5cb3a17966c3d271d6ca76.png"
   },
   {
@@ -1232,7 +1249,7 @@
    "w": "Microsoft.PowerShell",
    "ch": "powershell-core",
    "u": "https://github.com/PowerShell/PowerShell/releases/latest",
-   "v": "7.7.1.0",
+   "v": "7.6.11",
    "icon": "/icons/062bf6f49684fffae5f201c27fa4f3a7.png"
   },
   {
@@ -1243,7 +1260,8 @@
    "w": "Microsoft.PowerToys",
    "ch": "powertoys",
    "u": "https://github.com/microsoft/PowerToys/releases/latest",
-   "v": "0.102.3290"
+   "v": "0.102.3290",
+   "icon": "/icons/71c82e8fc6890d0a50707335fef54562.png"
   },
   {
    "key": "Proton.ProtonDrive",
@@ -1263,7 +1281,7 @@
    "w": "Proton.ProtonVPN",
    "ch": "protonvpn",
    "u": "https://protonvpn.com/download-windows",
-   "v": "5.1.10",
+   "v": "4.1.13",
    "icon": "/icons/7973e61c570f5a40dded909fd24da6a0.png"
   },
   {
@@ -1274,7 +1292,8 @@
    "w": "PuTTY.PuTTY",
    "ch": "putty",
    "u": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
-   "v": "0.85.0.0"
+   "v": "0.85.0",
+   "icon": "/icons/2680ca117eba0a81413ff34c6d4e09dc.png"
   },
   {
    "key": "JetBrains.PyCharm.Community",
@@ -1284,7 +1303,7 @@
    "w": "JetBrains.PyCharm.Community",
    "ch": "pycharm-community",
    "u": "https://www.jetbrains.com/pycharm/download/",
-   "v": "2025.2.6.1",
+   "v": "2025.3.0",
    "icon": "/icons/a66443162bbf1636611d881c157d3280.png"
   },
   {
@@ -1317,7 +1336,8 @@
    "w": "QL-Win.QuickLook",
    "ch": "quicklook",
    "u": "https://github.com/QL-Win/QuickLook/releases/latest",
-   "v": "3.7.3"
+   "v": "3.7.3",
+   "icon": "/icons/355cece4e1b53d180ed4e09be0a9d0ae.png"
   },
   {
    "key": "RevoUninstaller.RevoUninstaller",
@@ -1337,7 +1357,7 @@
    "w": "Rufus.Rufus",
    "ch": "rufus",
    "u": "https://rufus.ie/",
-   "v": "4.16",
+   "v": "4.16.0",
    "icon": "/icons/efc046ceef69c25c5b4fcf0e4a4a3349.png"
   },
   {
@@ -1348,7 +1368,7 @@
    "w": "Rustlang.Rustup",
    "ch": "rustup.install",
    "u": "https://rustup.rs/",
-   "v": "1.29.3",
+   "v": "1.27.1",
    "icon": "/icons/0e5438f516eccb0b58be2cdc060ecc1a.png"
   },
   {
@@ -1424,7 +1444,7 @@
    "w": "Valve.Steam",
    "ch": "steam",
    "u": "https://store.steampowered.com/about/",
-   "v": "2.10.91.91",
+   "v": "3.10.91.91241028",
    "icon": "/icons/bebbae6e60ceffcd314679ad0db3ce4f.png"
   },
   {
@@ -1490,7 +1510,7 @@
    "w": "Mozilla.Thunderbird",
    "ch": "thunderbird",
    "u": "https://www.thunderbird.net/download/",
-   "v": "162.0",
+   "v": "162.0.0",
    "icon": "/icons/5ea57490387d297ec89582673eb84cea.png"
   },
   {
@@ -1501,7 +1521,7 @@
    "w": "TorProject.TorBrowser",
    "ch": "tor-browser",
    "u": "https://www.torproject.org/download/",
-   "v": "16.0.3",
+   "v": "16.0.4",
    "icon": "/icons/5c78d5feba45d8db96b2080b44ff6d1b.png"
   },
   {
@@ -1534,7 +1554,8 @@
    "w": "IDRIX.VeraCrypt",
    "ch": "veracrypt",
    "u": "https://veracrypt.io/en/Downloads.html",
-   "v": "1.26.31"
+   "v": "1.26.31",
+   "icon": "/icons/b306cf914f753d994a306d0c50cbb935.png"
   },
   {
    "key": "Microsoft.VCRedist.2015+.x64",
@@ -1544,7 +1565,8 @@
    "w": "Microsoft.VCRedist.2015+.x64",
    "ch": "vcredist140",
    "u": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
-   "v": "14.52.37029.0"
+   "v": "14.52.37029",
+   "icon": "/icons/8aaec3d2cfbf814e180d61b94dad3188.png"
   },
   {
    "key": "Microsoft.VisualStudio.2022.Community",
@@ -1554,7 +1576,7 @@
    "w": "Microsoft.VisualStudio.2022.Community",
    "ch": "visualstudio2022community",
    "u": "https://visualstudio.microsoft.com/downloads/",
-   "v": "17.14.47",
+   "v": "117.14.47",
    "icon": "/icons/8aaec3d2cfbf814e180d61b94dad3188.png"
   },
   {
@@ -1565,7 +1587,7 @@
    "w": "Microsoft.VisualStudioCode",
    "ch": "vscode",
    "u": "https://code.visualstudio.com/download",
-   "v": "1.151.1",
+   "v": "1.151.0",
    "icon": "/icons/22422b3262c142fe28919f192ff678c7.png"
   },
   {
@@ -1576,7 +1598,7 @@
    "w": "Vivaldi.Vivaldi",
    "ch": "vivaldi",
    "u": "https://vivaldi.com/download/",
-   "v": "8.3.4191.59",
+   "v": "8.3.4191.64",
    "icon": "/icons/73516dd9f35000ddb52d6009f286a724.png"
   },
   {
@@ -1598,6 +1620,7 @@
    "w": "Waterfox.Waterfox",
    "ch": "waterfox",
    "u": "https://www.waterfox.net/download/",
+   "v": "26126.7.10",
    "icon": "/icons/e4e483a0f5aebfbfb1add4a0e1e554f1.png"
   },
   {
@@ -1607,7 +1630,8 @@
    "d": "Messagerie de Meta",
    "w": "9NKSQGP7F2NH",
    "ms": 1,
-   "u": "https://www.whatsapp.com/download"
+   "u": "https://www.whatsapp.com/download",
+   "icon": "/icons/59d07d9e56cdf9ddec49987fe0906a5e.png"
   },
   {
    "key": "WinDirStat.WinDirStat",
@@ -1628,7 +1652,8 @@
    "w": "Microsoft.WindowsTerminal",
    "ch": "microsoft-windows-terminal",
    "u": "https://apps.microsoft.com/detail/9N0DX20HK701",
-   "v": "1.25.3521.0"
+   "v": "1.25.3521",
+   "icon": "/icons/6f50cd973fc1d01b06d85279a9f0de68.png"
   },
   {
    "key": "RARLab.WinRAR",
@@ -1638,7 +1663,7 @@
    "w": "RARLab.WinRAR",
    "ch": "winrar",
    "u": "https://www.win-rar.com/download.html",
-   "v": "7.30.0",
+   "v": "7.23.0",
    "icon": "/icons/6b208a221ce96c01bbdd8da58693b7f8.png"
   },
   {
@@ -1671,7 +1696,7 @@
    "w": "WiresharkFoundation.Wireshark",
    "ch": "wireshark",
    "u": "https://www.wireshark.org/download.html",
-   "v": "5.0.1",
+   "v": "4.6.10",
    "icon": "/icons/b9a92dc76d55213ce79ceab96af5eb57.png"
   },
   {
@@ -1682,7 +1707,7 @@
    "w": "AntibodySoftware.WizTree",
    "ch": "wiztree",
    "u": "https://diskanalyzer.com/download",
-   "v": "4.35",
+   "v": "4.34.0",
    "icon": "/icons/6ef689afb7d7dbb814d67ce59e2b678d.png"
   },
   {
@@ -1715,7 +1740,7 @@
    "w": "Zoom.Zoom",
    "ch": "zoom",
    "u": "https://zoom.us/download",
-   "v": "7.2.51704",
+   "v": "7.2.5.51704",
    "icon": "/icons/bcaab205e0645e9b15d19d557549c534.png"
   }
  ]

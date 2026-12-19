@@ -628,7 +628,13 @@ func (s *Server) adminLogos(w http.ResponseWriter, r *http.Request) {
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 60*time.Second)
 		defer cancel()
-		icon, err := s.logos.Fetch(ctx, App{U: in.URL})
+		app := App{U: in.URL}
+		for _, a := range s.store.Site().Apps { // logiciel existant : son paquet Chocolatey sert de secours
+			if in.Key != "" && a.Key == in.Key {
+				app.N, app.Ch = a.N, a.Ch
+			}
+		}
+		icon, err := s.logos.Fetch(ctx, app)
 		if err != nil {
 			fail(w, 404, "logo introuvable : "+err.Error())
 			return

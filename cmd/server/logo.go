@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"html"
 	"image"
 	"image/color"
 	_ "image/gif"
@@ -304,6 +305,9 @@ func (l *LogoFetcher) Fetch(ctx context.Context, a App) (string, error) {
 				}
 			}
 		}
+		if p, err := l.chocoIcon(ctx, a.Ch); err == nil {
+			return p, nil
+		}
 		return "", errors.New("page officielle sur " + host + " : ajoutez le logo à la main")
 	}
 	var tries []string
@@ -318,8 +322,6 @@ func (l *LogoFetcher) Fetch(ctx context.Context, a App) (string, error) {
 	}
 	root := base.Scheme + "://" + base.Host
 	tries = append(tries, root+"/apple-touch-icon.png", root+"/favicon.ico")
-	// dernier recours : le service public d'icônes de Google
-	tries = append(tries, "https://www.google.com/s2/favicons?sz=128&domain="+url.QueryEscape(host))
 	seen := map[string]bool{}
 	for i, u := range tries {
 		if seen[u] || i > 12 {
@@ -336,7 +338,48 @@ func (l *LogoFetcher) Fetch(ctx context.Context, a App) (string, error) {
 		}
 		return l.saveIcon(norm)
 	}
+	// sinon : le logo du paquet Chocolatey, puis le service public d'icônes de Google
+	if p, err := l.chocoIcon(ctx, a.Ch); err == nil {
+		return p, nil
+	}
+	if b, _, err := l.get(ctx, "https://www.google.com/s2/favicons?sz=128&domain="+url.QueryEscape(host), 1<<20); err == nil {
+		if norm, err := normalizeIcon(b); err == nil {
+			return l.saveIcon(norm)
+		}
+	}
 	return "", errors.New("aucun logo trouvé")
+}
+
+var reChocoIcon = regexp.MustCompile(`<d:IconUrl>([^<]+)</d:IconUrl>`)
+
+// chocoIcon récupère le logo déclaré par le paquet Chocolatey du logiciel.
+func (l *LogoFetcher) chocoIcon(ctx context.Context, id string) (string, error) {
+	if id == "" || !reChoco.MatchString(id) {
+		return "", errors.New("pas de paquet Chocolatey")
+	}
+	u := "https://community.chocolatey.org/api/v2/Packages()?$filter=" +
+		url.QueryEscape("Id eq '"+id+"' and IsLatestVersion") + "&$select=IconUrl"
+	b, _, err := l.get(ctx, u, 1<<20)
+	if err != nil {
+		return "", err
+	}
+	m := reChocoIcon.FindSubmatch(b)
+	if m == nil {
+		return "", errors.New("paquet sans logo")
+	}
+	icon := html.UnescapeString(strings.TrimSpace(string(m[1])))
+	if !strings.HasPrefix(icon, "https://") || strings.Contains(strings.ToLower(icon), ".svg") {
+		return "", errors.New("logo du paquet inutilisable")
+	}
+	ib, _, err := l.get(ctx, icon, 1<<20)
+	if err != nil {
+		return "", err
+	}
+	norm, err := normalizeIcon(ib)
+	if err != nil {
+		return "", err
+	}
+	return l.saveIcon(norm)
 }
 
 // FillMissing cherche les logos de tous les logiciels qui n'en ont pas (en arrière-plan).
