@@ -174,7 +174,7 @@
    "w": "7zip.7zip",
    "ch": "7zip",
    "u": "https://7-zip.org/download.html",
-   "v": "26.6.0"
+   "v": "26.06"
   },
   {
    "key": "Adobe.Acrobat.Reader.64-bit",
@@ -423,7 +423,7 @@
    "w": "Ditto.Ditto",
    "ch": "ditto",
    "u": "https://ditto-cp.sourceforge.io/",
-   "v": "3.25.113"
+   "v": "3.25.113.0"
   },
   {
    "key": "Docker.DockerDesktop",
@@ -814,13 +814,6 @@
    "ch": "jdownloader",
    "u": "https://jdownloader.org/download/index",
    "icon": "/icons/df498107dbf36d09d66de83f0f5d7da3.png"
-  },
-  {
-   "key": "sdtgf",
-   "cat": "com",
-   "n": "je test",
-   "d": "dfgsdrfg",
-   "w": "sdtgf"
   },
   {
    "key": "Joplin.Joplin",
@@ -1541,8 +1534,7 @@
    "w": "IDRIX.VeraCrypt",
    "ch": "veracrypt",
    "u": "https://veracrypt.io/en/Downloads.html",
-   "v": "1.26.31",
-   "icon": "/icons/6a6e232632b33db4716f2e68162b925a.png"
+   "v": "1.26.31"
   },
   {
    "key": "Microsoft.VCRedist.2015+.x64",
@@ -1552,7 +1544,7 @@
    "w": "Microsoft.VCRedist.2015+.x64",
    "ch": "vcredist140",
    "u": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
-   "v": "14.52.37029"
+   "v": "14.52.37029.0"
   },
   {
    "key": "Microsoft.VisualStudio.2022.Community",
