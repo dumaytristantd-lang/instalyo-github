@@ -660,13 +660,14 @@ func (u *winUI) onCloseRequest() {
 	if cancelFlag.Load() {
 		return
 	}
-	r, _, _ := pMessageBoxW.Call(u.hwnd, uintptr(unsafe.Pointer(w16(tr("Arrêter l'installation après le logiciel en cours ?", "Stop the installation after the current app?")))),
+	r, _, _ := pMessageBoxW.Call(u.hwnd, uintptr(unsafe.Pointer(w16(tr("Arrêter maintenant ? Le logiciel en cours d'installation sera interrompu.", "Stop now? The app being installed will be interrupted.")))),
 		uintptr(unsafe.Pointer(w16("Instalyo"))), mbYesNo|mbIconQ)
 	if r == idYes {
 		cancelFlag.Store(true)
 		pSetWindowTextW.Call(u.button, uintptr(unsafe.Pointer(w16(tr("Arrêt…", "Stopping…")))))
 		pEnableWindow.Call(u.button, 0)
-		pSetWindowTextW.Call(u.step, uintptr(unsafe.Pointer(w16(tr("Arrêt après le logiciel en cours…", "Stopping after the current app…")))))
+		pSetWindowTextW.Call(u.step, uintptr(unsafe.Pointer(w16(tr("Arrêt en cours…", "Stopping…")))))
+		go stopCurrent() // interrompt tout de suite winget ou Chocolatey (et l'installateur qu'ils ont lancé)
 	}
 }
 

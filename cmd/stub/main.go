@@ -22,6 +22,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 )
@@ -136,10 +137,45 @@ func exitCode(err error) (uint32, bool) {
 	return 0, false
 }
 
+var (
+	curMu  sync.Mutex
+	curCmd *exec.Cmd // commande en cours (winget, choco…), arrêtée si l'utilisateur annule
+)
+
+var errCancelled = errors.New("annulé")
+
 func run(name string, args ...string) ([]byte, error) {
+	if cancelFlag.Load() {
+		return nil, errCancelled
+	}
 	cmd := exec.Command(name, args...)
 	hideWindow(cmd) // pas de fenêtre noire qui clignote
-	return cmd.CombinedOutput()
+	var out bytes.Buffer
+	cmd.Stdout, cmd.Stderr = &out, &out
+	if err := cmd.Start(); err != nil {
+		return nil, err
+	}
+	curMu.Lock()
+	curCmd = cmd
+	curMu.Unlock()
+	err := cmd.Wait()
+	curMu.Lock()
+	curCmd = nil
+	curMu.Unlock()
+	if cancelFlag.Load() && err != nil {
+		err = errCancelled
+	}
+	return out.Bytes(), err
+}
+
+// stopCurrent arrête la commande en cours et tout ce qu'elle a lancé.
+func stopCurrent() {
+	curMu.Lock()
+	c := curCmd
+	curMu.Unlock()
+	if c != nil && c.Process != nil {
+		killTree(c.Process.Pid)
+	}
 }
 
 // ---------- winget ----------
@@ -255,12 +291,18 @@ func install(ui UI, a App, mode string) (string, bool) {
 		}
 		last = m
 	}
+	if cancelFlag.Load() {
+		return tr("Interrompu", "Interrupted"), false
+	}
 	if tryC {
 		m, ok := viaChoco(ui, a)
 		if ok {
 			return m, true
 		}
 		last = m
+	}
+	if cancelFlag.Load() {
+		return tr("Interrompu", "Interrupted"), false
 	}
 	if m := openOfficial(a); m != tr("Aucune méthode disponible", "No method available") || last == "" {
 		return m, false
@@ -332,10 +374,13 @@ func worker(ui UI, p *Payload, elevated bool) {
 		} else {
 			msg, success = install(ui, a, p.Mode)
 		}
-		if success {
+		switch {
+		case success:
 			ok++
 			ui.Item(i, Done, msg)
-		} else {
+		case ui.Cancelled():
+			ui.Item(i, Failed, tr("Interrompu", "Interrupted"))
+		default:
 			ko = append(ko, a.Name)
 			ui.Item(i, Failed, msg)
 		}
@@ -347,12 +392,14 @@ func worker(ui UI, p *Payload, elevated bool) {
 		plan, summary := deskApply(p, sd, before)
 		deskNote = " " + summary
 		if p.Desk.hasPositions() && len(plan) > 0 {
+			ui.Step(tr("Placement des icônes sur le bureau…", "Placing the icons on the desktop…"))
 			if planPath != "" {
 				writePlan(planPath, plan) // le processus de l'utilisateur place les icônes
+				deskNote += positionsNote(waitPositions(planPath))
 			} else {
 				path := filepath.Join(os.TempDir(), fmt.Sprintf("instalyo-bureau-%d.txt", os.Getpid()))
 				writePlan(path, plan)
-				applyPositions(path)
+				deskNote += positionsNote(applyPositions(path))
 				os.Remove(path)
 			}
 		}
@@ -401,17 +448,21 @@ func main() {
 			// la copie avec droits administrateur prend le relais ; ce processus (celui de l'utilisateur)
 			// attend seulement le plan des icônes pour les placer sur le bureau.
 			if plan != "" && wait != nil {
+				place := func() {
+					res := applyPositions(plan)
+					os.Remove(plan)
+					os.WriteFile(plan+".ok", []byte(res), 0o644) // réponse pour la fenêtre d'installation
+				}
 				for {
 					if _, err := os.Stat(plan); err == nil {
-						applyPositions(plan)
-						os.Remove(plan)
+						place()
 						break
 					}
 					if wait(1000) {
 						if _, err := os.Stat(plan); err == nil {
-							applyPositions(plan)
-							os.Remove(plan)
+							place()
 						}
+						os.Remove(plan + ".ok")
 						break
 					}
 				}

@@ -33,6 +33,11 @@ func tr(fr, en string) string {
 }
 
 var trES = map[string]string{
+	"Stop now? The app being installed will be interrupted.": "¿Detener ahora? Se interrumpirá el programa que se está instalando.",
+	"Interrupted":                                  "Interrumpido",
+	"Placing the icons on the desktop…":            "Colocando los iconos en el escritorio…",
+	"The icons couldn't be placed automatically.":  "No se pudieron colocar los iconos automáticamente.",
+	"Icons placed: %s.":                            "Iconos colocados: %s.",
 	"%d icon(s) not found.":                        "%d icono(s) no encontrado(s).",
 	"%d app(s) · DEMO, nothing is installed":       "%d programa(s) · DEMOSTRACIÓN, no se instala nada",
 	"%d app(s) · latest stable version":            "%d programa(s) · última versión estable",
@@ -89,6 +94,11 @@ var trES = map[string]string{
 }
 
 var trDE = map[string]string{
+	"Stop now? The app being installed will be interrupted.": "Jetzt beenden? Das gerade installierte Programm wird unterbrochen.",
+	"Interrupted":                                  "Unterbrochen",
+	"Placing the icons on the desktop…":            "Symbole werden auf dem Desktop platziert…",
+	"The icons couldn't be placed automatically.":  "Die Symbole konnten nicht automatisch platziert werden.",
+	"Icons placed: %s.":                            "Platzierte Symbole: %s.",
 	"%d icon(s) not found.":                        "%d Symbol(e) nicht gefunden.",
 	"%d app(s) · DEMO, nothing is installed":       "%d Programm(e) · DEMO, es wird nichts installiert",
 	"%d app(s) · latest stable version":            "%d Programm(e) · neueste stabile Version",

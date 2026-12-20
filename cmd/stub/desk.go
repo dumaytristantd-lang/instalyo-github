@@ -8,14 +8,14 @@ package main
 //   - avec « clean », les autres raccourcis ajoutés pendant l'installation sont retirés aussi.
 // Les raccourcis déjà présents avant l'installation ne sont jamais touchés.
 // Les positions sont appliquées par le processus sans droits administrateur (celui de l'utilisateur,
-// qui seul peut piloter l'Explorateur), à partir d'un petit fichier « plan ».
+// qui seul peut piloter l'Explorateur), à partir d'un petit fichier « plan » ; il répond dans « plan.ok ».
 
 import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"strconv"
 	"strings"
+	"time"
 	"unicode"
 )
 
@@ -59,25 +59,6 @@ func (d *Desk) hasPositions() bool {
 }
 
 type shellDirs struct{ desktop, commonDesktop, startMenu, commonStartMenu string }
-
-func getShellDirs() (shellDirs, bool) {
-	out, err := run("powershell", "-NoProfile", "-NonInteractive", "-Command",
-		"[Environment]::GetFolderPath('Desktop');[Environment]::GetFolderPath('CommonDesktopDirectory');"+
-			"[Environment]::GetFolderPath('StartMenu');[Environment]::GetFolderPath('CommonStartMenu')")
-	if err != nil {
-		return shellDirs{}, false
-	}
-	var f []string
-	for _, l := range cleanLines(out) {
-		if l = strings.TrimSpace(l); l != "" {
-			f = append(f, l)
-		}
-	}
-	if len(f) != 4 || f[0] == "" {
-		return shellDirs{}, false
-	}
-	return shellDirs{f[0], f[1], f[2], f[3]}, true
-}
 
 func isShortcut(name string) bool {
 	e := strings.ToLower(filepath.Ext(name))
@@ -223,6 +204,7 @@ func deskApply(p *Payload, sd shellDirs, before map[string]bool) (plan []string,
 		case i >= 0 || p.Desk.Clean:
 			if os.Remove(f) == nil {
 				removed++
+				notifyShell(f, false)
 			}
 		}
 	}
@@ -244,9 +226,12 @@ func deskApply(p *Payload, sd shellDirs, before map[string]bool) (plan []string,
 		}
 		if src := startMenuShortcut(sd, p.Apps[i].Name); src != "" {
 			dst := filepath.Join(sd.desktop, filepath.Base(src))
-			if _, err := os.Stat(dst); err == nil || copyFile(src, dst) == nil {
+			if _, err := os.Stat(dst); err == nil {
+				have[i] = dst
+			} else if copyFile(src, dst) == nil {
 				have[i] = dst
 				added++
+				notifyShell(dst, true)
 			}
 		}
 	}
@@ -275,154 +260,22 @@ func writePlan(path string, plan []string) {
 	}
 }
 
-// applyPositions place les icônes du plan sur le bureau, en pilotant l'Explorateur (sans droits élevés).
-func applyPositions(planPath string) string {
-	b, err := os.ReadFile(planPath)
-	if err != nil || len(strings.TrimSpace(strings.TrimPrefix(string(b), "\ufeff"))) == 0 {
-		return ""
-	}
-	for _, l := range strings.Split(string(b), "\n") { // contrôle : nom de fichier simple, nombres
-		f := strings.Split(strings.TrimSpace(strings.TrimPrefix(l, "\ufeff")), "\t")
-		if len(f) == 1 && f[0] == "" {
-			continue
+// waitPositions attend la réponse du processus de l'utilisateur (au plus 45 s) : « placées/prévues ».
+func waitPositions(planPath string) string {
+	for i := 0; i < 90; i++ {
+		if b, err := os.ReadFile(planPath + ".ok"); err == nil {
+			os.Remove(planPath + ".ok")
+			return strings.TrimSpace(string(b))
 		}
-		if len(f) != 3 || strings.ContainsAny(f[0], `\/:*?"<>|`) {
-			return "plan invalide"
-		}
-		for _, n := range f[1:] {
-			if _, err := strconv.Atoi(n); err != nil {
-				return "plan invalide"
-			}
-		}
+		time.Sleep(500 * time.Millisecond)
 	}
-	script := filepath.Join(os.TempDir(), fmt.Sprintf("instalyo-bureau-%d.ps1", os.Getpid()))
-	if err := os.WriteFile(script, []byte(positionScript), 0o644); err != nil {
-		return err.Error()
-	}
-	defer os.Remove(script)
-	out, _ := run("powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-STA", "-File", script, "-List", planPath)
-	return strings.TrimSpace(string(out))
+	return ""
 }
 
-// positionScript : PowerShell + C# (interfaces COM de l'Explorateur : IShellWindows → IShellBrowser →
-// IFolderView). Désactive « Organisation automatique », puis place chaque raccourci du plan sur sa case.
-const positionScript = `param([string]$List)
-$ErrorActionPreference = 'Stop'
-$code = @'
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading;
-public static class InstalyoDesk {
-  [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X; public int Y; }
-  [ComImport, Guid("6D5140C1-7436-11CE-8034-00AA006009FA"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-  interface IServiceProvider { void QueryService(ref Guid sid, ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object o); }
-  [ComImport, Guid("000214E2-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-  interface IShellBrowser {
-    void GetWindow(out IntPtr h); void ContextSensitiveHelp(bool f);
-    void InsertMenusSB(IntPtr a, IntPtr b); void SetMenuSB(IntPtr a, IntPtr b, IntPtr c); void RemoveMenusSB(IntPtr a);
-    void SetStatusTextSB(IntPtr a); void EnableModelessSB(bool a); void TranslateAcceleratorSB(IntPtr a, ushort b);
-    void BrowseObject(IntPtr a, uint b); void GetViewStateStream(uint a, out IntPtr b); void GetControlWindow(uint a, out IntPtr b);
-    void SendControlMsg(uint a, uint b, IntPtr c, IntPtr d, out IntPtr e);
-    void QueryActiveShellView([MarshalAs(UnmanagedType.IUnknown)] out object v);
-  }
-  [ComImport, Guid("cde725b0-ccc9-4519-917e-325d72fab4ce"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-  interface IFolderView {
-    void GetCurrentViewMode(out uint m); void SetCurrentViewMode(uint m);
-    void GetFolder(ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object o);
-    void Item(int i, out IntPtr pidl); void ItemCount(uint f, out int n);
-    void Items(uint f, ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object o);
-    void GetSelectionMarkedItem(out int i); void GetFocusedItem(out int i);
-    void GetItemPosition(IntPtr pidl, out POINT pt); void GetSpacing(ref POINT pt); void GetDefaultSpacing(out POINT pt);
-    [PreserveSig] int GetAutoArrange(); void SelectItem(int i, uint f);
-    void SelectAndPositionItems(uint n, [MarshalAs(UnmanagedType.LPArray)] IntPtr[] pidls, [MarshalAs(UnmanagedType.LPArray)] POINT[] pts, uint f);
-  }
-  [ComImport, Guid("1af3a467-214f-4298-908e-06b03e0b39f9"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-  interface IFolderView2 {
-    void GetCurrentViewMode(out uint m); void SetCurrentViewMode(uint m);
-    void GetFolder(ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object o);
-    void Item(int i, out IntPtr pidl); void ItemCount(uint f, out int n);
-    void Items(uint f, ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object o);
-    void GetSelectionMarkedItem(out int i); void GetFocusedItem(out int i);
-    void GetItemPosition(IntPtr pidl, out POINT pt); void GetSpacing(ref POINT pt); void GetDefaultSpacing(out POINT pt);
-    [PreserveSig] int GetAutoArrange(); void SelectItem(int i, uint f);
-    void SelectAndPositionItems(uint n, IntPtr pidls, IntPtr pts, uint f);
-    void SetGroupBy(IntPtr key, bool asc); void GetGroupBy(IntPtr key, out bool asc);
-    void SetViewProperty(IntPtr pidl, IntPtr key, IntPtr pv); void GetViewProperty(IntPtr pidl, IntPtr key, IntPtr pv);
-    void SetTileViewProperties(IntPtr pidl, IntPtr s); void SetExtendedTileViewProperties(IntPtr pidl, IntPtr s);
-    void SetText(int t, IntPtr s);
-    void SetCurrentFolderFlags(uint mask, uint flags); void GetCurrentFolderFlags(out uint flags);
-  }
-  [ComImport, Guid("000214E6-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-  interface IShellFolder {
-    void ParseDisplayName(IntPtr h, IntPtr b, IntPtr name, IntPtr eaten, out IntPtr pidl, IntPtr attr);
-    void EnumObjects(IntPtr h, uint f, out IntPtr e);
-    void BindToObject(IntPtr p, IntPtr b, ref Guid r, out IntPtr o);
-    void BindToStorage(IntPtr p, IntPtr b, ref Guid r, out IntPtr o);
-    [PreserveSig] int CompareIDs(IntPtr l, IntPtr a, IntPtr b);
-    void CreateViewObject(IntPtr h, ref Guid r, out IntPtr o);
-    void GetAttributesOf(uint c, IntPtr a, ref uint f);
-    void GetUIObjectOf(IntPtr h, uint c, IntPtr a, ref Guid r, IntPtr res, out IntPtr o);
-    void GetDisplayNameOf(IntPtr pidl, uint flags, IntPtr strret);
-    void SetNameOf(IntPtr h, IntPtr p, IntPtr n, uint f, out IntPtr o);
-  }
-  [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)] static extern int StrRetToBuf(IntPtr pstr, IntPtr pidl, StringBuilder buf, int cch);
-
-  static IFolderView DesktopView() {
-    Type t = Type.GetTypeFromCLSID(new Guid("9BA05972-F6A8-11CF-A442-00A0C90A8F39"));
-    dynamic windows = Activator.CreateInstance(t);
-    object loc = 0; object root = null; int hwnd;
-    object disp = windows.FindWindowSW(ref loc, ref root, 8, out hwnd, 1);
-    Guid sid = new Guid("4C96BE40-915C-11CF-99D3-00AA004AE837"), iid = typeof(IShellBrowser).GUID;
-    object browser; ((IServiceProvider)disp).QueryService(ref sid, ref iid, out browser);
-    object view; ((IShellBrowser)browser).QueryActiveShellView(out view);
-    return (IFolderView)view;
-  }
-  static string NameOf(IShellFolder folder, IntPtr pidl) {
-    IntPtr sr = Marshal.AllocCoTaskMem(1024);
-    try {
-      for (int i = 0; i < 1024; i++) Marshal.WriteByte(sr, i, 0);
-      folder.GetDisplayNameOf(pidl, 0x8001, sr);
-      var sb = new StringBuilder(1024);
-      StrRetToBuf(sr, pidl, sb, sb.Capacity);
-      return sb.ToString();
-    } finally { Marshal.FreeCoTaskMem(sr); }
-  }
-  public static string Run(string[] lines) {
-    var want = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase);
-    foreach (var l in lines) {
-      var f = l.Trim(new char[] { '\uFEFF', ' ', '\r' }).Split('\t');
-      if (f.Length == 3) want[f[0]] = new int[] { int.Parse(f[1]), int.Parse(f[2]) };
-    }
-    IFolderView fv = DesktopView();
-    var fv2 = fv as IFolderView2;
-    if (fv2 != null) { try { fv2.SetCurrentFolderFlags(1, 0); } catch { } }
-    Guid iidSF = typeof(IShellFolder).GUID; object fo; fv.GetFolder(ref iidSF, out fo);
-    var folder = (IShellFolder)fo;
-    POINT sp = new POINT(); fv.GetSpacing(ref sp);
-    if (sp.X <= 0 || sp.Y <= 0) fv.GetDefaultSpacing(out sp);
-    int placed = 0;
-    for (int attempt = 0; attempt < 8 && want.Count > 0; attempt++) {
-      int n; fv.ItemCount(2, out n);
-      for (int i = 0; i < n && want.Count > 0; i++) {
-        IntPtr pidl; fv.Item(i, out pidl);
-        try {
-          string name = System.IO.Path.GetFileName(NameOf(folder, pidl));
-          int[] cr;
-          if (!want.TryGetValue(name, out cr)) continue;
-          var pt = new POINT { X = cr[0] * sp.X, Y = cr[1] * sp.Y };
-          fv.SelectAndPositionItems(1, new IntPtr[] { pidl }, new POINT[] { pt }, 0x80);
-          want.Remove(name); placed++;
-        } finally { Marshal.FreeCoTaskMem(pidl); }
-      }
-      if (want.Count > 0) Thread.Sleep(1000);
-    }
-    return "places=" + placed + " manquantes=" + want.Count;
-  }
+// positionsNote : phrase du résumé final sur le placement des icônes.
+func positionsNote(res string) string {
+	if res == "" {
+		return " " + tr("Les icônes n'ont pas pu être placées automatiquement.", "The icons couldn't be placed automatically.")
+	}
+	return " " + fmt.Sprintf(tr("Icônes placées : %s.", "Icons placed: %s."), res)
 }
-'@
-Add-Type -TypeDefinition $code -ReferencedAssemblies Microsoft.CSharp
-$lines = [System.IO.File]::ReadAllLines($List, [System.Text.Encoding]::UTF8)
-[InstalyoDesk]::Run($lines)
-`

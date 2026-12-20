@@ -6,6 +6,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"os/exec"
 )
 
@@ -32,3 +33,9 @@ func (c *consoleUI) Progress(d, t int)        { fmt.Printf("  progression %d/%d\
 func (c *consoleUI) Finish(s string, ok bool) { fmt.Println("==", s); close(c.done) }
 func (c *consoleUI) Cancelled() bool          { return cancelFlag.Load() }
 func (c *consoleUI) Wait()                    { <-c.done }
+
+func killTree(pid int) {
+	if p, err := os.FindProcess(pid); err == nil {
+		p.Kill()
+	}
+}

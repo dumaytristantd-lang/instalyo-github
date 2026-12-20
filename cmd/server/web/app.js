@@ -282,11 +282,15 @@ function deskMove(k, c, r){
 $("proOn").addEventListener("change", ()=>{ desk.on = $("proOn").checked; if (desk.on && !desk.want.size) chosen().forEach(a=>desk.want.add(keyOf(a))); renderDesk(); });
 $("proPlace").addEventListener("change", renderDesk);
 $("proApps").addEventListener("change", e=>{ const k = e.target.dataset.k; if (!k) return; e.target.checked ? desk.want.add(k) : desk.want.delete(k); renderDesk(); });
-$("desk").addEventListener("dragstart", e=>{ const t = e.target.closest(".tile"); if (t) { e.dataTransfer.setData("text/plain", t.dataset.k); e.dataTransfer.effectAllowed = "move"; } });
+let dragKey = null;
+$("desk").addEventListener("dragstart", e=>{ const t = e.target.closest(".tile"); if (!t) return; dragKey = t.dataset.k; t.classList.add("drag");
+  try { e.dataTransfer.setData("text/plain", dragKey); e.dataTransfer.effectAllowed = "move"; } catch(err){} });
+$("desk").addEventListener("dragend", ()=>{ dragKey = null; document.querySelectorAll("#desk .drag,#desk .over").forEach(el=>el.classList.remove("drag","over")); });
 $("desk").addEventListener("dragover", e=>{ const c = e.target.closest(".cell"); if (c) { e.preventDefault(); c.classList.add("over"); } });
 $("desk").addEventListener("dragleave", e=>{ const c = e.target.closest(".cell"); if (c) c.classList.remove("over"); });
 $("desk").addEventListener("drop", e=>{ const c = e.target.closest(".cell"); if (!c) return; e.preventDefault();
-  const k = e.dataTransfer.getData("text/plain"); if (desk.pos.has(k)) { deskMove(k, +c.dataset.c, +c.dataset.r); desk.pick = null; renderDesk(); } });
+  let k = dragKey; try { k = e.dataTransfer.getData("text/plain") || k; } catch(err){}
+  if (desk.pos.has(k)) { deskMove(k, +c.dataset.c, +c.dataset.r); desk.pick = null; dragKey = null; renderDesk(); } });
 $("desk").addEventListener("click", e=>{ // tactile : toucher une icône, puis une case
   const t = e.target.closest(".tile"), c = e.target.closest(".cell");
   if (t && desk.pick !== t.dataset.k) { desk.pick = t.dataset.k; renderDesk(); return; }

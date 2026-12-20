@@ -1,7 +1,6 @@
 package main
 
 import (
-	"strings"
 	"testing"
 )
 
@@ -42,12 +41,6 @@ func TestMatchScore(t *testing.T) {
 		if got := bestApp(f, apps); got != want {
 			t.Errorf("%s → %d, attendu %d", f, got, want)
 		}
-	}
-}
-
-func TestPositionScriptQuoting(t *testing.T) {
-	if strings.Count(positionScript, "'@") != 1 || !strings.Contains(positionScript, "@'") {
-		t.Fatal("bloc C# mal délimité")
 	}
 }
 

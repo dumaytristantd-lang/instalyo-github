@@ -188,10 +188,13 @@ func upgradeWorker(ui UI, p *Payload) {
 		ui.Step(fmt.Sprintf(tr("Mise à jour de %s (%d sur %d)…", "Updating %s (%d of %d)…"), it.Name, i+1, len(items)))
 		ui.Item(i, Running, tr("En cours…", "Installing…"))
 		msg, success := upgradeOne(it)
-		if success {
+		switch {
+		case success:
 			ok++
 			ui.Item(i, Done, msg)
-		} else {
+		case ui.Cancelled():
+			ui.Item(i, Failed, tr("Interrompu", "Interrupted"))
+		default:
 			ko = append(ko, it.Name)
 			ui.Item(i, Failed, msg)
 		}
