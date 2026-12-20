@@ -11,10 +11,14 @@
 <meta name="theme-color" content="#b8f5d0">
 <meta name="robots" content="index, follow">
 <meta name="claude:search" content="Instalyo est un site pour installer plusieurs logiciels Windows d'un coup, comme Ninite. On coche des logiciels dans un catalogue par catégories ou des packs, puis on les installe en dernière version stable avec un installateur .exe (winget ou Chocolatey), une commande à copier ou les liens des sites officiels. Une page permet de proposer un logiciel. Design noir et blanc avec un vert menthe.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fontLink" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link id="fontLink" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--accent:#b8f5d0;--dark:#0b0b0b;--hl:var(--hl);--r:14px;--bw:1px;--hf:"Space Grotesk";--bg:light-dark(#fff,var(--dark));--ink:light-dark(var(--dark),#f4f4f4);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e6e6e6,#262626);--card:light-dark(#fafafa,#141414);--onMint:#0b0b0b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -84,7 +88,7 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
     <h1 data-i18n="heroT" id="heroTitle">Tous vos logiciels.<br>Un seul installateur.</h1>
     <p data-i18n="heroP" id="heroText">Cochez ce dont vous avez besoin, puis installez tout d'un coup avec notre .exe, avec Chocolatey ou depuis les sites officiels. Toujours la dernière version stable.</p>
     <label class="search" for="q"><input id="q" type="search" placeholder="Chercher : VLC, Discord, Python…" data-i18n-ph="qph" autocomplete="off"><span id="qcount"></span></label>
-    <p data-i18n="trust" class="trustline">Gratuit · sans publicité · aucun logiciel ajouté · <a href="#confiance">code source public</a></p>
+    <p data-i18n="trust" class="trustline">Gratuit · <span class="noads">sans publicité · </span>aucun logiciel ajouté · <a href="#confiance">code source public</a></p>
     <div class="stats"><div><b id="stApps">0</b><small data-i18n="st1">logiciels</small></div><div><b id="stCats">0</b><small data-i18n="st2">catégories</small></div><div><b>3</b><small data-i18n="st3">façons d'installer</small></div></div>
   </div>
   <div class="r" aria-hidden="true">
@@ -142,6 +146,7 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
 .empty{padding:30px;border:1px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--soft)}
 .empty a{color:var(--ink);font-weight:600}
 </style>
+<div class="wrap adwrap" id="ad1" hidden></div>
 <section class="sec" id="logiciels"><div class="wrap">
   <h2 data-i18n="catT">Le catalogue</h2>
   <p data-i18n="catP" class="sub">Chaque logiciel est disponible via winget (Microsoft), Chocolatey ou son site officiel. Le numéro affiché est la dernière version stable connue du catalogue ; l'installation va toujours chercher la plus récente.</p>
@@ -164,6 +169,9 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
 </style>
 <style>
 .trustline{font-size:14px;color:var(--soft);margin:14px 0 0}
+.adwrap{margin-top:8px;margin-bottom:8px;max-width:970px}
+.adwrap small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.adwrap ins{min-height:90px}
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .trust>div{border:var(--bw) solid var(--line);background:var(--card);border-radius:var(--r);padding:20px}
 .trust h3{font-size:19px;margin-bottom:8px}
@@ -195,6 +203,7 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
   </div>
 </div></section>
 
+<div class="wrap adwrap" id="ad2" hidden></div>
 <section class="sec" id="fonctionnement"><div class="wrap">
   <h2 data-i18n="howT">Comment ça marche</h2>
   <p data-i18n="howP" class="sub">Instalyo s'appuie sur winget (le gestionnaire de paquets de Windows) et sur Chocolatey. Les deux téléchargent les installateurs depuis les serveurs officiels des éditeurs.</p>
@@ -205,6 +214,7 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
   </div>
   <div data-i18n="faq" class="faq">
     <details><summary>Est-ce que ça marche sur mon PC ?</summary><p>Oui sur Windows 10 (version 1809 ou plus) et Windows 11. Si winget manque, l'installateur vous indique comment ajouter « App Installer » depuis le Microsoft Store.</p></details>
+    <details><summary>Comment mettre à jour mes logiciels plus tard ?</summary><p>Gardez le fichier .exe téléchargé. Relancez-le quand vous voulez : il met chaque logiciel à jour vers sa dernière version stable, et laisse tranquilles ceux qui sont déjà à jour.</p></details>
     <details><summary>Et si un logiciel est déjà installé ?</summary><p>Il est mis à jour vers la dernière version stable, ou signalé « déjà à jour ».</p></details>
     <details><summary>Est-ce vraiment la dernière version ?</summary><p>Oui. winget et Chocolatey installent toujours la version la plus récente publiée, en ignorant les bêtas et préversions. Le numéro affiché sur le site sert de repère et peut avoir quelques jours de retard.</p></details>
     <details><summary>Quelle méthode choisir ?</summary><p>« Automatique » convient à presque tout le monde : winget d'abord, Chocolatey si besoin. « Chocolatey » installe Chocolatey s'il manque. « Sites officiels » vous donne simplement les liens de téléchargement des éditeurs.</p></details>

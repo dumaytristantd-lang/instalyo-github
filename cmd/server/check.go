@@ -216,9 +216,10 @@ func (c *Checker) Run(updateVersions bool) bool {
 					r.Choco, vc = c.choco(ctx, a.Ch)
 				}
 				r.Site = c.site(ctx, a.U)
-				r.Version = vc
-				if r.Version == "" {
-					r.Version = vw
+				// la plus récente des deux sources (à égalité, l'écriture de winget, plus proche de l'éditeur)
+				r.Version = vw
+				if vc != "" && (vw == "" || versionLess(vw, vc)) {
+					r.Version = vc
 				}
 				results[i] = r
 				c.mu.Lock()

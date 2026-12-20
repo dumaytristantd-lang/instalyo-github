@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "theme": {
   "siteName": "instalyo",
   "heroTitle": "Tous vos logiciels.\nUn seul installateur.",
@@ -18,19 +18,19 @@
   },
   {
    "id": "com",
-   "name": "Messagerie \u0026 visio"
+   "name": "Messagerie & visio"
   },
   {
    "id": "media",
-   "name": "Musique \u0026 vidéo"
+   "name": "Musique & vidéo"
   },
   {
    "id": "img",
-   "name": "Images \u0026 design"
+   "name": "Images & design"
   },
   {
    "id": "office",
-   "name": "Bureautique \u0026 PDF"
+   "name": "Bureautique & PDF"
   },
   {
    "id": "dev",
@@ -42,15 +42,15 @@
   },
   {
    "id": "sec",
-   "name": "Sécurité \u0026 mots de passe"
+   "name": "Sécurité & mots de passe"
   },
   {
    "id": "cloud",
-   "name": "Cloud \u0026 stockage"
+   "name": "Cloud & stockage"
   },
   {
    "id": "net",
-   "name": "Réseau \u0026 accès à distance"
+   "name": "Réseau & accès à distance"
   },
   {
    "id": "game",
@@ -141,6 +141,30 @@
     "Brave.Brave",
     "IDRIX.VeraCrypt"
    ]
+  },
+  {
+   "id": "artcraft",
+   "name": "Suite ArtCraft",
+   "desc": "Toute la suite créative libre ArtCraft.",
+   "apps": [
+    "ArtCraft.PhotoCraft",
+    "ArtCraft.VectorCraft",
+    "ArtCraft.FilmCraft",
+    "ArtCraft.LightCraft",
+    "ArtCraft.PdfCraft",
+    "ArtCraft.EffectCraft",
+    "ArtCraft.DesignCraft",
+    "ArtCraft.FigCraft",
+    "ArtCraft.TextureCraft",
+    "ArtCraft.MaterialCraft",
+    "ArtCraft.SoundCraft",
+    "ArtCraft.WordCraft",
+    "ArtCraft.DeckCraft",
+    "ArtCraft.CadCraft",
+    "ArtCraft.GridCraft",
+    "ArtCraft.CraftAnything",
+    "ArtCraft.CraftLauncher"
+   ]
   }
  ],
  "apps": [
@@ -154,6 +178,24 @@
    "u": "https://dotnet.microsoft.com/download/dotnet/8.0",
    "v": "8.0.34",
    "icon": "/icons/1d0caafce5ac795ea7b638cb2886a24f.png"
+  },
+  {
+   "key": "Microsoft.DotNet.DesktopRuntime.9",
+   "cat": "rt",
+   "n": ".NET Desktop Runtime 9",
+   "d": "Requis par certains logiciels",
+   "w": "Microsoft.DotNet.DesktopRuntime.9",
+   "ch": "dotnet-9.0-desktopruntime",
+   "u": "https://dotnet.microsoft.com/download/dotnet/9.0"
+  },
+  {
+   "key": "Microsoft.DotNet.SDK.8",
+   "cat": "dev",
+   "n": ".NET SDK 8",
+   "d": "Développer en C# et .NET",
+   "w": "Microsoft.DotNet.SDK.8",
+   "ch": "dotnet-8.0-sdk",
+   "u": "https://dotnet.microsoft.com/"
   },
   {
    "key": "AgileBits.1Password",
@@ -189,6 +231,15 @@
    "icon": "/icons/dc8c74df307f77d5f08a68e2cd724238.png"
   },
   {
+   "key": "Famatech.AdvancedIPScanner",
+   "cat": "net",
+   "n": "Advanced IP Scanner",
+   "d": "Scanner le réseau local",
+   "w": "Famatech.AdvancedIPScanner",
+   "ch": "advanced-ip-scanner",
+   "u": "https://www.advanced-ip-scanner.com/"
+  },
+  {
    "key": "AIMP.AIMP",
    "cat": "media",
    "n": "AIMP",
@@ -198,6 +249,24 @@
    "u": "https://www.aimp.ru/?do=download",
    "v": "5.40.2716",
    "icon": "/icons/f814d1644209aaa56b70105bba99d595.png"
+  },
+  {
+   "key": "Amazon.Games",
+   "cat": "game",
+   "n": "Amazon Games",
+   "d": "Jeux Prime Gaming",
+   "w": "Amazon.Games",
+   "ch": "amazongames",
+   "u": "https://gaming.amazon.com/"
+  },
+  {
+   "key": "Google.AndroidStudio",
+   "cat": "dev",
+   "n": "Android Studio",
+   "d": "Créer des applis Android",
+   "w": "Google.AndroidStudio",
+   "ch": "androidstudio",
+   "u": "https://developer.android.com/studio"
   },
   {
    "key": "angryziber.AngryIPScanner",
@@ -211,6 +280,15 @@
    "icon": "/icons/25faeaabf684af216c60e9a55ef4e010.png"
   },
   {
+   "key": "Anki.Anki",
+   "cat": "office",
+   "n": "Anki",
+   "d": "Cartes mémoire pour réviser",
+   "w": "Anki.Anki",
+   "ch": "anki",
+   "u": "https://apps.ankiweb.net/"
+  },
+  {
    "key": "AnyDesk.AnyDesk",
    "cat": "net",
    "n": "AnyDesk",
@@ -220,6 +298,31 @@
    "u": "https://anydesk.com/download",
    "v": "9.8.6",
    "icon": "/icons/834cb2b98ceedff454c74a0f98e6a541.png"
+  },
+  {
+   "key": "ArduinoSA.IDE.stable",
+   "cat": "dev",
+   "n": "Arduino IDE",
+   "d": "Programmer des cartes Arduino",
+   "w": "ArduinoSA.IDE.stable",
+   "ch": "arduino",
+   "u": "https://www.arduino.cc/en/software"
+  },
+  {
+   "key": "ArtCraft.ArtCraft",
+   "cat": "img",
+   "n": "ArtCraft",
+   "d": "Création d'images et de vidéos par IA",
+   "w": "ArtCraft.ArtCraft",
+   "u": "https://getartcraft.com/"
+  },
+  {
+   "key": "ArtCraft.CraftLauncher",
+   "cat": "util",
+   "n": "ArtCraft Launcher",
+   "d": "Installe et met à jour toute la suite ArtCraft, AniCraft compris",
+   "w": "ArtCraft.CraftLauncher",
+   "u": "https://getartcraft.com/apps"
   },
   {
    "key": "Audacity.Audacity",
@@ -242,6 +345,15 @@
    "u": "https://www.autohotkey.com/",
    "v": "2.0.35",
    "icon": "/icons/b5551f7859ccef2096c113de3e4f0c06.png"
+  },
+  {
+   "key": "Microsoft.Sysinternals.Autoruns",
+   "cat": "util",
+   "n": "Autoruns",
+   "d": "Programmes au démarrage",
+   "w": "Microsoft.Sysinternals.Autoruns",
+   "ch": "autoruns",
+   "u": "https://learn.microsoft.com/sysinternals/downloads/autoruns"
   },
   {
    "key": "Balena.Etcher",
@@ -298,6 +410,15 @@
    "icon": "/icons/672015d5a8a7be784f876c3cccf5e61a.png"
   },
   {
+   "key": "Box.Box",
+   "cat": "cloud",
+   "n": "Box",
+   "d": "Stockage en entreprise",
+   "w": "Box.Box",
+   "ch": "box-drive",
+   "u": "https://www.box.com/"
+  },
+  {
    "key": "Brave.Brave",
    "cat": "nav",
    "n": "Brave",
@@ -307,6 +428,15 @@
    "u": "https://brave.com/download/",
    "v": "1.101.67",
    "icon": "/icons/15bcdc5d25bb101adb5782162514f429.png"
+  },
+  {
+   "key": "Bruno.Bruno",
+   "cat": "dev",
+   "n": "Bruno",
+   "d": "Client API hors ligne",
+   "w": "Bruno.Bruno",
+   "ch": "bruno",
+   "u": "https://www.usebruno.com/"
   },
   {
    "key": "Klocman.BulkCrapUninstaller",
@@ -320,6 +450,23 @@
    "icon": "/icons/791677e728ee1c30f7e04685bbbdfe47.png"
   },
   {
+   "key": "Oven-sh.Bun",
+   "cat": "dev",
+   "n": "Bun",
+   "d": "JavaScript rapide tout-en-un",
+   "w": "Oven-sh.Bun",
+   "ch": "bun",
+   "u": "https://bun.sh/"
+  },
+  {
+   "key": "ArtCraft.CadCraft",
+   "cat": "img",
+   "n": "CADCraft",
+   "d": "Dessin technique et CAO (préversion)",
+   "w": "ArtCraft.CadCraft",
+   "u": "https://getartcraft.com/apps/cadcraft"
+  },
+  {
    "key": "calibre.calibre",
    "cat": "office",
    "n": "calibre",
@@ -329,6 +476,24 @@
    "u": "https://calibre-ebook.com/download_windows",
    "v": "9.21.0",
    "icon": "/icons/39f61d31055ac908d83fe87826779fe5.png"
+  },
+  {
+   "key": "Canva.Canva",
+   "cat": "img",
+   "n": "Canva",
+   "d": "Création graphique facile",
+   "w": "Canva.Canva",
+   "ch": "canva",
+   "u": "https://www.canva.com/"
+  },
+  {
+   "key": "Piriform.CCleaner",
+   "cat": "util",
+   "n": "CCleaner",
+   "d": "Nettoyage du PC",
+   "w": "Piriform.CCleaner",
+   "ch": "ccleaner",
+   "u": "https://www.ccleaner.com/"
   },
   {
    "key": "Google.Chrome",
@@ -342,6 +507,33 @@
    "icon": "/icons/84b02ac4d7754b260f1801c7ba49c612.png"
   },
   {
+   "key": "Google.ChromeRemoteDesktopHost",
+   "cat": "net",
+   "n": "Chrome Remote Desktop",
+   "d": "Accès à distance de Google",
+   "w": "Google.ChromeRemoteDesktopHost",
+   "ch": "chrome-remote-desktop-host",
+   "u": "https://remotedesktop.google.com/"
+  },
+  {
+   "key": "Hibbiki.Chromium",
+   "cat": "nav",
+   "n": "Chromium",
+   "d": "Chrome sans les services Google",
+   "w": "Hibbiki.Chromium",
+   "ch": "chromium",
+   "u": "https://www.chromium.org/"
+  },
+  {
+   "key": "Kitware.CMake",
+   "cat": "dev",
+   "n": "CMake",
+   "d": "Système de compilation",
+   "w": "Kitware.CMake",
+   "ch": "cmake",
+   "u": "https://cmake.org/"
+  },
+  {
    "key": "CPUID.CPU-Z",
    "cat": "util",
    "n": "CPU-Z",
@@ -351,6 +543,23 @@
    "u": "https://www.cpuid.com/softwares/cpu-z.html",
    "v": "3.2.1",
    "icon": "/icons/f8a76691b58c4a59ac6dbee61c4d117c.png"
+  },
+  {
+   "key": "ArtCraft.CraftAnything",
+   "cat": "dev",
+   "n": "Craft Anything",
+   "d": "Comprendre un logiciel et créer sa version (préversion)",
+   "w": "ArtCraft.CraftAnything",
+   "u": "https://getartcraft.com/apps/craft-anything"
+  },
+  {
+   "key": "Cryptomator.Cryptomator",
+   "cat": "sec",
+   "n": "Cryptomator",
+   "d": "Chiffrer ses fichiers dans le cloud",
+   "w": "Cryptomator.Cryptomator",
+   "ch": "cryptomator",
+   "u": "https://cryptomator.org/"
   },
   {
    "key": "CrystalDewWorld.CrystalDiskInfo",
@@ -375,6 +584,15 @@
    "icon": "/icons/7620e17abcba9b64ee244942a0bc4b05.png"
   },
   {
+   "key": "Overwolf.CurseForge",
+   "cat": "game",
+   "n": "CurseForge",
+   "d": "Mods pour vos jeux",
+   "w": "Overwolf.CurseForge",
+   "ch": "curseforge",
+   "u": "https://www.curseforge.com/"
+  },
+  {
    "key": "Anysphere.Cursor",
    "cat": "dev",
    "n": "Cursor",
@@ -395,6 +613,49 @@
    "u": "https://www.darktable.org/install/",
    "v": "5.4.1",
    "icon": "/icons/67d50d18916a9301eea6945b788110e1.png"
+  },
+  {
+   "key": "DBeaver.DBeaver.Community",
+   "cat": "dev",
+   "n": "DBeaver",
+   "d": "Client de bases de données",
+   "w": "DBeaver.DBeaver.Community",
+   "ch": "dbeaver",
+   "u": "https://dbeaver.io/"
+  },
+  {
+   "key": "ArtCraft.DeckCraft",
+   "cat": "office",
+   "n": "DeckCraft",
+   "d": "Présentations (préversion)",
+   "w": "ArtCraft.DeckCraft",
+   "u": "https://getartcraft.com/apps/deckcraft"
+  },
+  {
+   "key": "Deezer.Deezer",
+   "cat": "media",
+   "n": "Deezer",
+   "d": "Musique en streaming",
+   "w": "Deezer.Deezer",
+   "ch": "deezer",
+   "u": "https://www.deezer.com/"
+  },
+  {
+   "key": "DenoLand.Deno",
+   "cat": "dev",
+   "n": "Deno",
+   "d": "JavaScript et TypeScript sécurisés",
+   "w": "DenoLand.Deno",
+   "ch": "deno",
+   "u": "https://deno.com/"
+  },
+  {
+   "key": "ArtCraft.DesignCraft",
+   "cat": "img",
+   "n": "DesignCraft",
+   "d": "Mise en page et publication (préversion)",
+   "w": "ArtCraft.DesignCraft",
+   "u": "https://getartcraft.com/apps/designcraft"
   },
   {
    "key": "Microsoft.DirectX",
@@ -463,6 +724,23 @@
    "icon": "/icons/1661be933b51594eb1d35803dcf43a76.png"
   },
   {
+   "key": "File-New-Project.EarTrumpet",
+   "cat": "util",
+   "n": "EarTrumpet",
+   "d": "Volume par application",
+   "w": "File-New-Project.EarTrumpet",
+   "ch": "eartrumpet",
+   "u": "https://eartrumpet.app/"
+  },
+  {
+   "key": "ArtCraft.EffectCraft",
+   "cat": "media",
+   "n": "EffectCraft",
+   "d": "Animation graphique et effets visuels (préversion)",
+   "w": "ArtCraft.EffectCraft",
+   "u": "https://getartcraft.com/apps/effectcraft"
+  },
+  {
    "key": "Element.Element",
    "cat": "com",
    "n": "Element",
@@ -472,6 +750,15 @@
    "u": "https://element.io/download",
    "v": "1.12.38",
    "icon": "/icons/c1613b74d2eeb1778b7901ca070a833b.png"
+  },
+  {
+   "key": "eMClient.eMClient",
+   "cat": "com",
+   "n": "eM Client",
+   "d": "Mails, agenda et contacts",
+   "w": "eMClient.eMClient",
+   "ch": "em-client",
+   "u": "https://www.emclient.com/"
   },
   {
    "key": "EpicGames.EpicGamesLauncher",
@@ -507,6 +794,15 @@
    "icon": "/icons/52b82139f94d769e8e9931079851332e.png"
   },
   {
+   "key": "flux.flux",
+   "cat": "util",
+   "n": "f.lux",
+   "d": "Écran plus doux le soir",
+   "w": "flux.flux",
+   "ch": "f.lux",
+   "u": "https://justgetflux.com/"
+  },
+  {
    "key": "Gyan.FFmpeg",
    "cat": "media",
    "n": "FFmpeg",
@@ -516,6 +812,14 @@
    "u": "https://www.gyan.dev/ffmpeg/builds/",
    "v": "9.1.0",
    "icon": "/icons/7c2941933978d0808d9e6937f483305e.png"
+  },
+  {
+   "key": "ArtCraft.FigCraft",
+   "cat": "img",
+   "n": "FigCraft",
+   "d": "Design d'interfaces et prototypes (préversion)",
+   "w": "ArtCraft.FigCraft",
+   "u": "https://getartcraft.com/apps/figcraft"
   },
   {
    "key": "Figma.Figma",
@@ -549,6 +853,14 @@
    "icon": "/icons/3dad2ed675a247961ccbdb6f00be3837.png"
   },
   {
+   "key": "ArtCraft.FilmCraft",
+   "cat": "media",
+   "n": "FilmCraft",
+   "d": "Montage vidéo (préversion)",
+   "w": "ArtCraft.FilmCraft",
+   "u": "https://getartcraft.com/apps/filmcraft"
+  },
+  {
    "key": "Mozilla.Firefox",
    "cat": "nav",
    "n": "Firefox",
@@ -569,6 +881,24 @@
    "u": "https://flameshot.org/#download",
    "v": "12.1.0",
    "icon": "/icons/39f782a406867c32d431eb0b8b9cdb1f.png"
+  },
+  {
+   "key": "Ablaze.Floorp",
+   "cat": "nav",
+   "n": "Floorp",
+   "d": "Firefox très personnalisable",
+   "w": "Ablaze.Floorp",
+   "ch": "floorp",
+   "u": "https://floorp.app/"
+  },
+  {
+   "key": "Flow-Launcher.Flow-Launcher",
+   "cat": "util",
+   "n": "Flow Launcher",
+   "d": "Lanceur rapide au clavier",
+   "w": "Flow-Launcher.Flow-Launcher",
+   "ch": "flow-launcher",
+   "u": "https://www.flowlauncher.com/"
   },
   {
    "key": "PeterPawlowski.foobar2000",
@@ -593,6 +923,24 @@
    "icon": "/icons/76a5c52ac1f67653e3d61cd5d9ed5ed2.png"
   },
   {
+   "key": "SoftDeluxe.FreeDownloadManager",
+   "cat": "util",
+   "n": "Free Download Manager",
+   "d": "Gestionnaire de téléchargements",
+   "w": "SoftDeluxe.FreeDownloadManager",
+   "ch": "freedownloadmanager",
+   "u": "https://www.freedownloadmanager.org/"
+  },
+  {
+   "key": "FreeCAD.FreeCAD",
+   "cat": "img",
+   "n": "FreeCAD",
+   "d": "Modélisation 3D paramétrique",
+   "w": "FreeCAD.FreeCAD",
+   "ch": "freecad",
+   "u": "https://www.freecad.org/"
+  },
+  {
    "key": "GIMP.GIMP",
    "cat": "img",
    "n": "GIMP",
@@ -615,6 +963,15 @@
    "icon": "/icons/0cad64f650806590d2d53f8e273d81b0.png"
   },
   {
+   "key": "GitHub.cli",
+   "cat": "dev",
+   "n": "GitHub CLI",
+   "d": "GitHub en ligne de commande",
+   "w": "GitHub.cli",
+   "ch": "gh",
+   "u": "https://cli.github.com/"
+  },
+  {
    "key": "GitHub.GitHubDesktop",
    "cat": "dev",
    "n": "GitHub Desktop",
@@ -626,6 +983,15 @@
    "icon": "/icons/14c53f35c6dcd40c46c18616ad080661.png"
   },
   {
+   "key": "Axosoft.GitKraken",
+   "cat": "dev",
+   "n": "GitKraken",
+   "d": "Git en interface graphique",
+   "w": "Axosoft.GitKraken",
+   "ch": "gitkraken",
+   "u": "https://www.gitkraken.com/"
+  },
+  {
    "key": "GoLang.Go",
    "cat": "dev",
    "n": "Go",
@@ -635,6 +1001,15 @@
    "u": "https://go.dev/dl/",
    "v": "1.27.5",
    "icon": "/icons/b0dcb155e728cda678ae5bd611c6b43d.png"
+  },
+  {
+   "key": "GodotEngine.GodotEngine",
+   "cat": "dev",
+   "n": "Godot",
+   "d": "Moteur de jeux libre",
+   "w": "GodotEngine.GodotEngine",
+   "ch": "godot",
+   "u": "https://godotengine.org/"
   },
   {
    "key": "GOG.Galaxy",
@@ -659,6 +1034,15 @@
    "icon": "/icons/6569b9b64d8eac8552f60e40f6f94993.png"
   },
   {
+   "key": "GnuPG.Gpg4win",
+   "cat": "sec",
+   "n": "Gpg4win",
+   "d": "Chiffrement OpenPGP",
+   "w": "GnuPG.Gpg4win",
+   "ch": "gpg4win",
+   "u": "https://www.gpg4win.org/"
+  },
+  {
    "key": "TechPowerUp.GPU-Z",
    "cat": "util",
    "n": "GPU-Z",
@@ -679,6 +1063,14 @@
    "u": "https://getgreenshot.org/downloads/",
    "v": "1.3.328",
    "icon": "/icons/12b6dd4065aca0cbd311b9e49c099296.png"
+  },
+  {
+   "key": "ArtCraft.GridCraft",
+   "cat": "office",
+   "n": "GridCraft",
+   "d": "Tableur et analyse de données (préversion)",
+   "w": "ArtCraft.GridCraft",
+   "u": "https://getartcraft.com/apps/gridcraft"
   },
   {
    "key": "HandBrake.HandBrake",
@@ -725,6 +1117,15 @@
    "icon": "/icons/4ba0a6f42e134fb7edf0c276ddc63921.png"
   },
   {
+   "key": "CPUID.HWMonitor",
+   "cat": "util",
+   "n": "HWMonitor",
+   "d": "Températures et tensions",
+   "w": "CPUID.HWMonitor",
+   "ch": "hwmonitor",
+   "u": "https://www.cpuid.com/softwares/hwmonitor.html"
+  },
+  {
    "key": "9PKTQ5699M62",
    "cat": "cloud",
    "n": "iCloud",
@@ -735,6 +1136,24 @@
    "u": "https://apps.microsoft.com/detail/9PKTQ5699M62",
    "v": "7.21.0.23",
    "icon": "/icons/6c62d269754325c11c820f4eebec3bec.png"
+  },
+  {
+   "key": "DuongDieuPhap.ImageGlass",
+   "cat": "img",
+   "n": "ImageGlass",
+   "d": "Visionneuse d'images moderne",
+   "w": "DuongDieuPhap.ImageGlass",
+   "ch": "imageglass",
+   "u": "https://imageglass.org/"
+  },
+  {
+   "key": "LIGHTNINGUK.ImgBurn",
+   "cat": "util",
+   "n": "ImgBurn",
+   "d": "Graver des CD et DVD",
+   "w": "LIGHTNINGUK.ImgBurn",
+   "ch": "imgburn",
+   "u": "https://www.imgburn.com/"
   },
   {
    "key": "Inkscape.Inkscape",
@@ -781,6 +1200,15 @@
    "icon": "/icons/dc3ec8bc74b2b2075be22f52647d8c65.png"
   },
   {
+   "key": "ItchIo.Itch",
+   "cat": "game",
+   "n": "itch.io",
+   "d": "Jeux indépendants",
+   "w": "ItchIo.Itch",
+   "ch": "itch",
+   "u": "https://itch.io/app"
+  },
+  {
    "key": "Apple.iTunes",
    "cat": "media",
    "n": "iTunes",
@@ -803,6 +1231,15 @@
    "icon": "/icons/373f3904fcb10f6f997023235f4f38bb.png"
   },
   {
+   "key": "EclipseAdoptium.Temurin.17.JRE",
+   "cat": "rt",
+   "n": "Java 17 (Temurin)",
+   "d": "Pour les programmes Java 17",
+   "w": "EclipseAdoptium.Temurin.17.JRE",
+   "ch": "temurin17jre",
+   "u": "https://adoptium.net/"
+  },
+  {
    "key": "EclipseAdoptium.Temurin.21.JDK",
    "cat": "dev",
    "n": "Java JDK 21",
@@ -823,6 +1260,24 @@
    "u": "https://jdownloader.org/download/index",
    "v": "180504.0.0",
    "icon": "/icons/df498107dbf36d09d66de83f0f5d7da3.png"
+  },
+  {
+   "key": "Jellyfin.JellyfinMediaPlayer",
+   "cat": "media",
+   "n": "Jellyfin Media Player",
+   "d": "Lecteur pour serveur Jellyfin",
+   "w": "Jellyfin.JellyfinMediaPlayer",
+   "ch": "jellyfin-media-player",
+   "u": "https://jellyfin.org/"
+  },
+  {
+   "key": "JetBrains.Toolbox",
+   "cat": "dev",
+   "n": "JetBrains Toolbox",
+   "d": "Gérer les IDE JetBrains",
+   "w": "JetBrains.Toolbox",
+   "ch": "jetbrainstoolbox",
+   "u": "https://www.jetbrains.com/toolbox-app/"
   },
   {
    "key": "Joplin.Joplin",
@@ -880,6 +1335,15 @@
    "icon": "/icons/a3e18e2a61972641c188831f0175c810.png"
   },
   {
+   "key": "XBMCFoundation.Kodi",
+   "cat": "media",
+   "n": "Kodi",
+   "d": "Centre multimédia",
+   "w": "XBMCFoundation.Kodi",
+   "ch": "kodi",
+   "u": "https://kodi.tv/"
+  },
+  {
    "key": "KDE.Krita",
    "cat": "img",
    "n": "Krita",
@@ -913,6 +1377,59 @@
    "icon": "/icons/3268f2f364a1f1fa3acb6d64e574b585.png"
   },
   {
+   "key": "ArtCraft.LightCraft",
+   "cat": "img",
+   "n": "LightCraft",
+   "d": "Photothèque et développement RAW (préversion)",
+   "w": "ArtCraft.LightCraft",
+   "u": "https://getartcraft.com/apps/lightcraft"
+  },
+  {
+   "key": "Skillbrains.Lightshot",
+   "cat": "img",
+   "n": "Lightshot",
+   "d": "Capture d'écran rapide",
+   "w": "Skillbrains.Lightshot",
+   "ch": "lightshot",
+   "u": "https://app.prntscr.com/"
+  },
+  {
+   "key": "LMMS.LMMS",
+   "cat": "media",
+   "n": "LMMS",
+   "d": "Création musicale libre",
+   "w": "LMMS.LMMS",
+   "ch": "lmms",
+   "u": "https://lmms.io/"
+  },
+  {
+   "key": "LocalSend.LocalSend",
+   "cat": "util",
+   "n": "LocalSend",
+   "d": "Partage de fichiers en local",
+   "w": "LocalSend.LocalSend",
+   "ch": "localsend",
+   "u": "https://localsend.org/"
+  },
+  {
+   "key": "Logseq.Logseq",
+   "cat": "office",
+   "n": "Logseq",
+   "d": "Notes en plan et graphe",
+   "w": "Logseq.Logseq",
+   "ch": "logseq",
+   "u": "https://logseq.com/"
+  },
+  {
+   "key": "Foundry376.Mailspring",
+   "cat": "com",
+   "n": "Mailspring",
+   "d": "Client e-mail moderne",
+   "w": "Foundry376.Mailspring",
+   "ch": "mailspring",
+   "u": "https://getmailspring.com/"
+  },
+  {
    "key": "Malwarebytes.Malwarebytes",
    "cat": "sec",
    "n": "Malwarebytes",
@@ -922,6 +1439,32 @@
    "u": "https://www.malwarebytes.com/mwb-download",
    "v": "5.8.0.174",
    "icon": "/icons/86f1b484030e6e3ec15246d742f20723.png"
+  },
+  {
+   "key": "ArtCraft.MaterialCraft",
+   "cat": "img",
+   "n": "MaterialCraft",
+   "d": "Matériaux 3D procéduraux par nœuds (préversion)",
+   "w": "ArtCraft.MaterialCraft",
+   "u": "https://getartcraft.com/apps/materialcraft"
+  },
+  {
+   "key": "MediaArea.MediaInfo.GUI",
+   "cat": "media",
+   "n": "MediaInfo",
+   "d": "Infos techniques des vidéos",
+   "w": "MediaArea.MediaInfo.GUI",
+   "ch": "mediainfo",
+   "u": "https://mediaarea.net/MediaInfo"
+  },
+  {
+   "key": "Mega.MEGASync",
+   "cat": "cloud",
+   "n": "MEGA",
+   "d": "Stockage chiffré généreux",
+   "w": "Mega.MEGASync",
+   "ch": "megasync",
+   "u": "https://mega.io/"
   },
   {
    "key": "Microsoft.Teams",
@@ -946,6 +1489,15 @@
    "icon": "/icons/dfcd9a9e8a0578eb1371e78b4afafc35.png"
   },
   {
+   "key": "Mobatek.MobaXterm",
+   "cat": "net",
+   "n": "MobaXterm",
+   "d": "Terminal SSH tout-en-un",
+   "w": "Mobatek.MobaXterm",
+   "ch": "mobaxterm",
+   "u": "https://mobaxterm.mobatek.net/"
+  },
+  {
    "key": "MoonlightGameStreamingProject.Moonlight",
    "cat": "game",
    "n": "Moonlight",
@@ -968,6 +1520,15 @@
    "icon": "/icons/fab0a2da530ab063861fdd510dbe763d.png"
   },
   {
+   "key": "mRemoteNG.mRemoteNG",
+   "cat": "net",
+   "n": "mRemoteNG",
+   "d": "Plusieurs connexions à distance",
+   "w": "mRemoteNG.mRemoteNG",
+   "ch": "mremoteng",
+   "u": "https://mremoteng.org/"
+  },
+  {
    "key": "Guru3D.Afterburner",
    "cat": "game",
    "n": "MSI Afterburner",
@@ -979,6 +1540,33 @@
    "icon": "/icons/815364502881bbb473837f918c2d9d69.png"
   },
   {
+   "key": "MullvadVPN.MullvadVPN",
+   "cat": "sec",
+   "n": "Mullvad VPN",
+   "d": "VPN axé vie privée",
+   "w": "MullvadVPN.MullvadVPN",
+   "ch": "mullvad-app",
+   "u": "https://mullvad.net/"
+  },
+  {
+   "key": "Mumble.Mumble.Client",
+   "cat": "com",
+   "n": "Mumble",
+   "d": "Chat vocal libre et rapide",
+   "w": "Mumble.Mumble.Client",
+   "ch": "mumble",
+   "u": "https://www.mumble.info/"
+  },
+  {
+   "key": "Musescore.Musescore",
+   "cat": "media",
+   "n": "MuseScore",
+   "d": "Écriture de partitions",
+   "w": "Musescore.Musescore",
+   "ch": "musescore",
+   "u": "https://musescore.org/"
+  },
+  {
    "key": "M2Team.NanaZip",
    "cat": "util",
    "n": "NanaZip",
@@ -986,8 +1574,17 @@
    "w": "M2Team.NanaZip",
    "ch": "nanazip",
    "u": "https://github.com/M2Team/NanaZip/releases/latest",
-   "v": "7.0.1882",
+   "v": "7.0.1935",
    "icon": "/icons/0923f4838a33c52515f642f4475d2949.png"
+  },
+  {
+   "key": "Cyanfish.NAPS2",
+   "cat": "office",
+   "n": "NAPS2",
+   "d": "Numériser des documents",
+   "w": "Cyanfish.NAPS2",
+   "ch": "naps2",
+   "u": "https://www.naps2.com/"
   },
   {
    "key": "Neovim.Neovim",
@@ -1121,6 +1718,15 @@
    "icon": "/icons/38da9d1337d58d1ec5f062e5e73bed69.png"
   },
   {
+   "key": "Open-Shell.Open-Shell-Menu",
+   "cat": "util",
+   "n": "Open-Shell",
+   "d": "Menu Démarrer classique",
+   "w": "Open-Shell.Open-Shell-Menu",
+   "ch": "open-shell",
+   "u": "https://open-shell.github.io/Open-Shell-Menu/"
+  },
+  {
    "key": "Opera.Opera",
    "cat": "nav",
    "n": "Opera",
@@ -1176,6 +1782,14 @@
    "icon": "/icons/6dc2a191c96f50605d53f784a77c05fb.png"
   },
   {
+   "key": "ArtCraft.PdfCraft",
+   "cat": "office",
+   "n": "PdfCraft",
+   "d": "Lire, organiser et sécuriser des PDF (préversion)",
+   "w": "ArtCraft.PdfCraft",
+   "u": "https://getartcraft.com/apps/pdfcraft"
+  },
+  {
    "key": "PDFsam.PDFsam",
    "cat": "office",
    "n": "PDFsam Basic",
@@ -1196,6 +1810,14 @@
    "u": "https://peazip.github.io/",
    "v": "11.5.0",
    "icon": "/icons/a24f33c867bc9461ece24b4acf22d3fb.png"
+  },
+  {
+   "key": "ArtCraft.PhotoCraft",
+   "cat": "img",
+   "n": "PhotoCraft",
+   "d": "Retouche photo libre, façon Photoshop (préversion)",
+   "w": "ArtCraft.PhotoCraft",
+   "u": "https://getartcraft.com/apps/photocraft"
   },
   {
    "key": "Playnite.Playnite",
@@ -1264,6 +1886,24 @@
    "icon": "/icons/71c82e8fc6890d0a50707335fef54562.png"
   },
   {
+   "key": "PrismLauncher.PrismLauncher",
+   "cat": "game",
+   "n": "Prism Launcher",
+   "d": "Gérer plusieurs Minecraft",
+   "w": "PrismLauncher.PrismLauncher",
+   "ch": "prismlauncher",
+   "u": "https://prismlauncher.org/"
+  },
+  {
+   "key": "Microsoft.Sysinternals.ProcessExplorer",
+   "cat": "util",
+   "n": "Process Explorer",
+   "d": "Gestionnaire de tâches avancé",
+   "w": "Microsoft.Sysinternals.ProcessExplorer",
+   "ch": "procexp",
+   "u": "https://learn.microsoft.com/sysinternals/downloads/process-explorer"
+  },
+  {
    "key": "Proton.ProtonDrive",
    "cat": "cloud",
    "n": "Proton Drive",
@@ -1272,6 +1912,24 @@
    "u": "https://proton.me/drive/download",
    "v": "3.2.0",
    "icon": "/icons/33acd95ab9d5504f18413173626233a3.png"
+  },
+  {
+   "key": "Proton.ProtonMail",
+   "cat": "sec",
+   "n": "Proton Mail",
+   "d": "E-mail chiffré",
+   "w": "Proton.ProtonMail",
+   "ch": "protonmail",
+   "u": "https://proton.me/mail"
+  },
+  {
+   "key": "Proton.ProtonPass",
+   "cat": "sec",
+   "n": "Proton Pass",
+   "d": "Gestionnaire de mots de passe chiffré",
+   "w": "Proton.ProtonPass",
+   "ch": "protonpass",
+   "u": "https://proton.me/pass"
   },
   {
    "key": "Proton.ProtonVPN",
@@ -1338,6 +1996,51 @@
    "u": "https://github.com/QL-Win/QuickLook/releases/latest",
    "v": "3.7.3",
    "icon": "/icons/355cece4e1b53d180ed4e09be0a9d0ae.png"
+  },
+  {
+   "key": "Famatech.RadminVPN",
+   "cat": "net",
+   "n": "Radmin VPN",
+   "d": "Réseau local virtuel pour jouer",
+   "w": "Famatech.RadminVPN",
+   "ch": "radmin-vpn",
+   "u": "https://www.radmin-vpn.com/"
+  },
+  {
+   "key": "RawTherapee.RawTherapee",
+   "cat": "img",
+   "n": "RawTherapee",
+   "d": "Développement photo RAW",
+   "w": "RawTherapee.RawTherapee",
+   "ch": "rawtherapee",
+   "u": "https://rawtherapee.com/"
+  },
+  {
+   "key": "Cockos.REAPER",
+   "cat": "media",
+   "n": "REAPER",
+   "d": "Studio d'enregistrement audio",
+   "w": "Cockos.REAPER",
+   "ch": "reaper",
+   "u": "https://www.reaper.fm/"
+  },
+  {
+   "key": "Piriform.Recuva",
+   "cat": "util",
+   "n": "Recuva",
+   "d": "Récupérer des fichiers supprimés",
+   "w": "Piriform.Recuva",
+   "ch": "recuva",
+   "u": "https://www.ccleaner.com/recuva"
+  },
+  {
+   "key": "Libretro.RetroArch",
+   "cat": "game",
+   "n": "RetroArch",
+   "d": "Émulateurs rétro tout-en-un",
+   "w": "Libretro.RetroArch",
+   "ch": "retroarch",
+   "u": "https://www.retroarch.com/"
   },
   {
    "key": "RevoUninstaller.RevoUninstaller",
@@ -1415,6 +2118,15 @@
    "icon": "/icons/4c7029bcb3fbc78788016554bd7d676b.png"
   },
   {
+   "key": "Henry++.simplewall",
+   "cat": "sec",
+   "n": "simplewall",
+   "d": "Pare-feu simple",
+   "w": "Henry++.simplewall",
+   "ch": "simplewall",
+   "u": "https://github.com/henrypp/simplewall"
+  },
+  {
    "key": "SlackTechnologies.Slack",
    "cat": "com",
    "n": "Slack",
@@ -1424,6 +2136,32 @@
    "u": "https://slack.com/downloads/windows",
    "v": "4.53.304",
    "icon": "/icons/70dcb631c64a024c2ca63706dc343c86.png"
+  },
+  {
+   "key": "ArtCraft.SoundCraft",
+   "cat": "media",
+   "n": "SoundCraft",
+   "d": "Studio audio numérique (préversion)",
+   "w": "ArtCraft.SoundCraft",
+   "u": "https://getartcraft.com/apps/soundcraft"
+  },
+  {
+   "key": "Atlassian.Sourcetree",
+   "cat": "dev",
+   "n": "Sourcetree",
+   "d": "Client Git gratuit",
+   "w": "Atlassian.Sourcetree",
+   "ch": "sourcetree",
+   "u": "https://www.sourcetreeapp.com/"
+  },
+  {
+   "key": "Piriform.Speccy",
+   "cat": "util",
+   "n": "Speccy",
+   "d": "Infos sur le matériel",
+   "w": "Piriform.Speccy",
+   "ch": "speccy",
+   "u": "https://www.ccleaner.com/speccy"
   },
   {
    "key": "Spotify.Spotify",
@@ -1448,6 +2186,15 @@
    "icon": "/icons/bebbae6e60ceffcd314679ad0db3ce4f.png"
   },
   {
+   "key": "Stremio.Stremio",
+   "cat": "media",
+   "n": "Stremio",
+   "d": "Films et séries en streaming",
+   "w": "Stremio.Stremio",
+   "ch": "stremio",
+   "u": "https://www.stremio.com/"
+  },
+  {
    "key": "SublimeHQ.SublimeText.4",
    "cat": "dev",
    "n": "Sublime Text",
@@ -1470,6 +2217,15 @@
    "icon": "/icons/32aac2f00b28f4498e953986bbff7104.png"
   },
   {
+   "key": "SyncTrayzor.SyncTrayzor",
+   "cat": "cloud",
+   "n": "SyncTrayzor",
+   "d": "Synchronisation Syncthing",
+   "w": "SyncTrayzor.SyncTrayzor",
+   "ch": "synctrayzor",
+   "u": "https://github.com/canton7/SyncTrayzor"
+  },
+  {
    "key": "Tailscale.Tailscale",
    "cat": "net",
    "n": "Tailscale",
@@ -1479,6 +2235,15 @@
    "u": "https://tailscale.com/download/windows",
    "v": "1.106.6",
    "icon": "/icons/e1a1a7ad4547081a29f0bb1f59ebe5eb.png"
+  },
+  {
+   "key": "TeamSpeakSystems.TeamSpeakClient",
+   "cat": "com",
+   "n": "TeamSpeak",
+   "d": "Chat vocal pour les joueurs",
+   "w": "TeamSpeakSystems.TeamSpeakClient",
+   "ch": "teamspeak",
+   "u": "https://www.teamspeak.com/"
   },
   {
    "key": "TeamViewer.TeamViewer",
@@ -1503,6 +2268,23 @@
    "icon": "/icons/d6d5a95def3987aac1a699b1a5c80940.png"
   },
   {
+   "key": "Termius.Termius",
+   "cat": "net",
+   "n": "Termius",
+   "d": "Client SSH moderne",
+   "w": "Termius.Termius",
+   "ch": "termius",
+   "u": "https://termius.com/"
+  },
+  {
+   "key": "ArtCraft.TextureCraft",
+   "cat": "img",
+   "n": "TextureCraft",
+   "d": "Peinture de textures 3D (préversion)",
+   "w": "ArtCraft.TextureCraft",
+   "u": "https://getartcraft.com/apps/texturecraft"
+  },
+  {
    "key": "Mozilla.Thunderbird",
    "cat": "com",
    "n": "Thunderbird",
@@ -1525,6 +2307,42 @@
    "icon": "/icons/5c78d5feba45d8db96b2080b44ff6d1b.png"
   },
   {
+   "key": "CharlesMilette.TranslucentTB",
+   "cat": "util",
+   "n": "TranslucentTB",
+   "d": "Barre des tâches transparente",
+   "w": "CharlesMilette.TranslucentTB",
+   "ch": "translucenttb",
+   "u": "https://github.com/TranslucentTB/TranslucentTB"
+  },
+  {
+   "key": "JAMSoftware.TreeSize.Free",
+   "cat": "util",
+   "n": "TreeSize Free",
+   "d": "Ce qui prend de la place",
+   "w": "JAMSoftware.TreeSize.Free",
+   "ch": "treesizefree",
+   "u": "https://www.jam-software.com/treesize_free"
+  },
+  {
+   "key": "xanderfrangos.twinkletray",
+   "cat": "util",
+   "n": "Twinkle Tray",
+   "d": "Luminosité des écrans externes",
+   "w": "xanderfrangos.twinkletray",
+   "ch": "twinkle-tray",
+   "u": "https://twinkletray.com/"
+  },
+  {
+   "key": "appmakes.Typora",
+   "cat": "office",
+   "n": "Typora",
+   "d": "Éditeur Markdown",
+   "w": "appmakes.Typora",
+   "ch": "typora",
+   "u": "https://typora.io/"
+  },
+  {
    "key": "Ubisoft.Connect",
    "cat": "game",
    "n": "Ubisoft Connect",
@@ -1534,6 +2352,32 @@
    "u": "https://ubisoftconnect.com/",
    "v": "175.4.0.13459",
    "icon": "/icons/b2a1593b309245aed2e4ad87674ea3ed.png"
+  },
+  {
+   "key": "Unity.UnityHub",
+   "cat": "dev",
+   "n": "Unity Hub",
+   "d": "Moteur de jeux Unity",
+   "w": "Unity.UnityHub",
+   "ch": "unity-hub",
+   "u": "https://unity.com/"
+  },
+  {
+   "key": "Upscayl.Upscayl",
+   "cat": "img",
+   "n": "Upscayl",
+   "d": "Agrandir des images avec l'IA",
+   "w": "Upscayl.Upscayl",
+   "ch": "upscayl",
+   "u": "https://upscayl.org/"
+  },
+  {
+   "key": "ArtCraft.VectorCraft",
+   "cat": "img",
+   "n": "VectorCraft",
+   "d": "Illustration vectorielle (préversion)",
+   "w": "ArtCraft.VectorCraft",
+   "u": "https://getartcraft.com/apps/vectorcraft"
   },
   {
    "key": "Ventoy.Ventoy",
@@ -1558,6 +2402,15 @@
    "icon": "/icons/b306cf914f753d994a306d0c50cbb935.png"
   },
   {
+   "key": "Rakuten.Viber",
+   "cat": "com",
+   "n": "Viber",
+   "d": "Appels et messages gratuits",
+   "w": "Rakuten.Viber",
+   "ch": "viber",
+   "u": "https://www.viber.com/"
+  },
+  {
    "key": "Microsoft.VCRedist.2015+.x64",
    "cat": "rt",
    "n": "Visual C++ 2015-2022",
@@ -1567,6 +2420,15 @@
    "u": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
    "v": "14.52.37029",
    "icon": "/icons/8aaec3d2cfbf814e180d61b94dad3188.png"
+  },
+  {
+   "key": "Microsoft.VCRedist.2015+.x86",
+   "cat": "rt",
+   "n": "Visual C++ 2015-2022 (x86)",
+   "d": "Requis par les jeux 32 bits",
+   "w": "Microsoft.VCRedist.2015+.x86",
+   "ch": "vcredist140",
+   "u": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist"
   },
   {
    "key": "Microsoft.VisualStudio.2022.Community",
@@ -1587,7 +2449,7 @@
    "w": "Microsoft.VisualStudioCode",
    "ch": "vscode",
    "u": "https://code.visualstudio.com/download",
-   "v": "1.151.0",
+   "v": "1.151.1",
    "icon": "/icons/22422b3262c142fe28919f192ff678c7.png"
   },
   {
@@ -1624,6 +2486,15 @@
    "icon": "/icons/e4e483a0f5aebfbfb1add4a0e1e554f1.png"
   },
   {
+   "key": "Microsoft.EdgeWebView2Runtime",
+   "cat": "rt",
+   "n": "WebView2",
+   "d": "Moteur web de Microsoft pour les applis",
+   "w": "Microsoft.EdgeWebView2Runtime",
+   "ch": "webview2-runtime",
+   "u": "https://developer.microsoft.com/microsoft-edge/webview2/"
+  },
+  {
    "key": "9NKSQGP7F2NH",
    "cat": "com",
    "n": "WhatsApp",
@@ -1654,6 +2525,15 @@
    "u": "https://apps.microsoft.com/detail/9N0DX20HK701",
    "v": "1.25.3521",
    "icon": "/icons/6f50cd973fc1d01b06d85279a9f0de68.png"
+  },
+  {
+   "key": "WinMerge.WinMerge",
+   "cat": "dev",
+   "n": "WinMerge",
+   "d": "Comparer des fichiers",
+   "w": "WinMerge.WinMerge",
+   "ch": "winmerge",
+   "u": "https://winmerge.org/"
   },
   {
    "key": "RARLab.WinRAR",
@@ -1711,6 +2591,14 @@
    "icon": "/icons/6ef689afb7d7dbb814d67ce59e2b678d.png"
   },
   {
+   "key": "ArtCraft.WordCraft",
+   "cat": "office",
+   "n": "WordCraft",
+   "d": "Traitement de texte (préversion)",
+   "w": "ArtCraft.WordCraft",
+   "u": "https://getartcraft.com/apps/wordcraft"
+  },
+  {
    "key": "Kingsoft.WPSOffice",
    "cat": "office",
    "n": "WPS Office",
@@ -1733,6 +2621,51 @@
    "icon": "/icons/00c95ecce6e7a48c9d4afe99e09a5e3c.png"
   },
   {
+   "key": "Xournal++.Xournal++",
+   "cat": "office",
+   "n": "Xournal++",
+   "d": "Notes manuscrites et annotation de PDF",
+   "w": "Xournal++.Xournal++",
+   "ch": "xournalplusplus",
+   "u": "https://xournalpp.github.io/"
+  },
+  {
+   "key": "yt-dlp.yt-dlp",
+   "cat": "media",
+   "n": "yt-dlp",
+   "d": "Télécharger des vidéos en ligne de commande",
+   "w": "yt-dlp.yt-dlp",
+   "ch": "yt-dlp",
+   "u": "https://github.com/yt-dlp/yt-dlp"
+  },
+  {
+   "key": "ZedIndustries.Zed",
+   "cat": "dev",
+   "n": "Zed",
+   "d": "Éditeur de code ultra rapide",
+   "w": "ZedIndustries.Zed",
+   "ch": "zed",
+   "u": "https://zed.dev/"
+  },
+  {
+   "key": "Zen-Team.Zen-Browser",
+   "cat": "nav",
+   "n": "Zen Browser",
+   "d": "Firefox épuré et moderne",
+   "w": "Zen-Team.Zen-Browser",
+   "ch": "zen-browser",
+   "u": "https://zen-browser.app/"
+  },
+  {
+   "key": "ZeroTier.ZeroTierOne",
+   "cat": "net",
+   "n": "ZeroTier",
+   "d": "Réseau privé virtuel",
+   "w": "ZeroTier.ZeroTierOne",
+   "ch": "zerotier-one",
+   "u": "https://www.zerotier.com/"
+  },
+  {
    "key": "Zoom.Zoom",
    "cat": "com",
    "n": "Zoom",
@@ -1742,6 +2675,15 @@
    "u": "https://zoom.us/download",
    "v": "7.2.5.51704",
    "icon": "/icons/bcaab205e0645e9b15d19d557549c534.png"
+  },
+  {
+   "key": "DigitalScholar.Zotero",
+   "cat": "office",
+   "n": "Zotero",
+   "d": "Gestion de bibliographie",
+   "w": "DigitalScholar.Zotero",
+   "ch": "zotero",
+   "u": "https://www.zotero.org/"
   }
  ]
 }

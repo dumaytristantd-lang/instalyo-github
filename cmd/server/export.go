@@ -68,7 +68,41 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		u, _ := url.Parse(form)
 		connect += " " + u.Scheme + "://" + u.Host
 	}
-	meta := `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src ` + connect + `; base-uri 'none'; form-action 'self'; object-src 'none'">` + "\n" + `<meta name="referrer" content="strict-origin-when-cross-origin">` + "\n"
+	// publicité AdSense (facultative) : réglée dans reglages.json, à côté du dossier data
+	var ads struct {
+		Pub     string `json:"pub"`
+		Slot    string `json:"slot"`
+		Stats   string `json:"stats"`
+		Editeur string `json:"editeur"`
+		Contact string `json:"contact"`
+	}
+	if b, err := os.ReadFile(filepath.Join(filepath.Dir(filepath.Clean(s.store.dir)), "reglages.json")); err == nil {
+		json.Unmarshal(b, &ads)
+	}
+	if !reAdPub.MatchString(ads.Pub) || !reAdSlot.MatchString(ads.Slot) {
+		ads.Pub, ads.Slot = "", ""
+	}
+	script, frame, img := "'self'", "", "'self' data:"
+	adTag := ""
+	if !reStatsCode.MatchString(ads.Stats) {
+		ads.Stats = ""
+	}
+	if ads.Stats != "" { // statistiques GoatCounter, sans cookie
+		script += " https://gc.zgo.at"
+		connect += " https://" + ads.Stats + ".goatcounter.com"
+		img += " https://" + ads.Stats + ".goatcounter.com"
+		adTag += `<script data-goatcounter="https://` + ads.Stats + `.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` + "\n"
+	}
+	if ads.Pub != "" {
+		// domaines exigés par Google pour afficher les annonces (et le message de consentement RGPD)
+		g := " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com"
+		script += g
+		connect += g
+		frame = "; frame-src" + g
+		img = "'self' data: https:"
+		adTag += `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=` + ads.Pub + `" crossorigin="anonymous"></script>` + "\n"
+	}
+	meta := `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src ` + script + `; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src ` + img + `; connect-src ` + connect + frame + `; base-uri 'none'; form-action 'self'; object-src 'none'">` + "\n" + `<meta name="referrer" content="strict-origin-when-cross-origin">` + "\n" + adTag
 	// adresse publique : le domaine, sinon l'adresse GitHub Pages déduite du dépôt (dans GitHub Actions)
 	base, repo := "", ""
 	if gr := os.Getenv("GITHUB_REPOSITORY"); regexp.MustCompile(`^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$`).MatchString(gr) {
@@ -84,23 +118,43 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	extra := meta
 	if base != "" {
-		extra += `<link rel="canonical" href="` + base + `">` + "\n" + `<meta property="og:url" content="` + base + `">` + "\n"
+		extra += `<link rel="canonical" href="` + base + `">` + "\n" + `<meta property="og:url" content="` + base + `">` + "\n" +
+			`<meta property="og:image" content="` + base + `og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` + "\n" +
+			`<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="` + base + `og.png">` + "\n" +
+			`<link rel="alternate" hreflang="fr" href="` + base + `?lang=fr"><link rel="alternate" hreflang="en" href="` + base + `?lang=en"><link rel="alternate" hreflang="x-default" href="` + base + `">` + "\n"
 	}
 	page := strings.Replace(string(idx), `<meta name="viewport"`, extra+`<meta name="viewport"`, 1)
 	// liens fixes vers les pages du catalogue (pour Google et pour les visiteurs)
-	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+`</span>
+	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a></span>
   <span data-i18n="marks">`, 1)
 	if err := write("index.html", []byte(page)); err != nil {
 		return err
 	}
-	for _, f := range []string{"app.js", "favicon.svg"} {
+	os.MkdirAll(filepath.Join(dir, "fonts"), 0o755)
+	if ents, err := fs.ReadDir(webFS, "web/fonts"); err == nil {
+		for _, e := range ents {
+			b, _ := fs.ReadFile(webFS, "web/fonts/"+e.Name())
+			if err := write(filepath.Join("fonts", e.Name()), b); err != nil {
+				return err
+			}
+		}
+	}
+	for _, f := range []string{"app.js", "favicon.svg", "og.png"} {
 		b, _ := fs.ReadFile(webFS, "web/"+f)
 		if err := write(f, b); err != nil {
 			return err
 		}
 	}
 	// données publiques + réglages du mode statique
-	st, _ := json.Marshal(map[string]string{"form": form, "repo": repo})
+	stm := map[string]any{"form": form, "repo": repo}
+	if ads.Stats != "" {
+		stm["stats"] = true
+	}
+	if ads.Pub != "" {
+		stm["ads"] = map[string]string{"pub": ads.Pub, "slot": ads.Slot}
+		write("ads.txt", []byte("google.com, "+strings.TrimPrefix(ads.Pub, "ca-")+", DIRECT, f08c47fec0942fa0\n"))
+	}
+	st, _ := json.Marshal(stm)
 	data := strings.TrimSuffix(string(s.store.PublicData()), ";") + ";\nwindow.INSTALYO_STATIC=" + string(st) + ";\n"
 	if err := write("data.js", []byte(data)); err != nil {
 		return err
@@ -135,7 +189,11 @@ func exportStatic(s *Server, dir, form, cname string) error {
 			}
 		}
 	}
-	pages, err := writeSEO(s, dir, base)
+	opt := seoOpts{Stats: ads.Stats, Editor: ads.Editeur, Contact: ads.Contact, Form: form != "", Ads: ads.Pub != ""}
+	if b, err := os.ReadFile(filepath.Join(s.store.dir, "i18n-en.json")); err == nil {
+		json.Unmarshal(b, &opt.EN)
+	}
+	pages, err := writeSEO(s, dir, base, opt)
 	if err != nil {
 		return err
 	}

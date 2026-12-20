@@ -484,6 +484,16 @@ function settingsGithub(st) {
   <div class="card grid"><h2>Site en ligne (GitHub)</h2>
     <label class="f">Formulaire « Proposer un logiciel » <small>adresse Formspree, ex. https://formspree.io/f/xxxxxxx</small><input id="gForm" value="${esc(g.formulaire)}" placeholder="https://formspree.io/f/…"></label>
     <label class="f">Nom de domaine <small>facultatif, ex. instalyo.com — laissez vide pour l'adresse github.io</small><input id="gDom" value="${esc(g.domaine)}" placeholder="instalyo.com"></label>
+    <h2 style="margin-top:10px">Mentions légales</h2>
+    <label class="f">Éditeur du site <small>votre nom (obligatoire en France)</small><input id="gEd" maxlength="80" value="${esc(g.editeur || "")}" placeholder="Prénom Nom"></label>
+    <label class="f">Adresse de contact <small>affichée dans les mentions légales</small><input id="gCt" type="email" maxlength="120" value="${esc(g.contact || "")}" placeholder="vous@exemple.fr"></label>
+    <h2 style="margin-top:10px">Statistiques (GoatCounter)</h2>
+    <p class="muted" style="margin:0;font-size:13px">Compteur de visites gratuit, sans cookie ni bandeau. Créez un compte sur goatcounter.com puis indiquez son nom.${g.stats ? ` <a href="https://${esc(g.stats)}.goatcounter.com" target="_blank" rel="noopener">Ouvrir les statistiques ↗</a>` : ""}</p>
+    <label class="f">Nom du compte <small>ex. instalyo pour instalyo.goatcounter.com</small><input id="gSt" maxlength="40" value="${esc(g.stats || "")}" placeholder="instalyo"></label>
+    <h2 style="margin-top:10px">Publicité (Google AdSense)</h2>
+    <p class="muted" style="margin:0;font-size:13px">Deux emplacements discrets, marqués « Publicité ». Laissez vide pour un site sans pub. AdSense exige votre propre nom de domaine.</p>
+    <label class="f">Identifiant éditeur <small>ex. ca-pub-1234567890123456</small><input id="gPub" value="${esc(g.pub || "")}" placeholder="ca-pub-…"></label>
+    <label class="f">Identifiant du bloc d'annonces <small>des chiffres, ex. 1234567890</small><input id="gSlot" value="${esc(g.slot || "")}" placeholder="1234567890"></label>
     <button class="btn mint" id="gSave" type="button">Enregistrer</button>
   </div>
   <div class="card grid"><h2>Demandes des visiteurs</h2>
@@ -495,7 +505,7 @@ function settingsGithub(st) {
     <p class="muted" style="margin:0;font-size:13px">En ligne, GitHub met à jour les versions et les logos chaque nuit tout seul.</p>
   </div></div>`;
   $("gSave").onclick = async () => {
-    try { await guarded(() => api("PUT", "github", { formulaire: $("gForm").value.trim(), domaine: $("gDom").value.trim() }), "Réglages enregistrés — publiez avec GitHub Desktop"); await refresh(); settings(); } catch (e) {}
+    try { await guarded(() => api("PUT", "github", { formulaire: $("gForm").value.trim(), domaine: $("gDom").value.trim(), pub: $("gPub").value.trim(), slot: $("gSlot").value.trim(), stats: $("gSt").value.trim(), editeur: $("gEd").value.trim(), contact: $("gCt").value.trim() }), "Réglages enregistrés — publiez avec GitHub Desktop"); await refresh(); settings(); } catch (e) {}
   };
   $("sSave").onclick = async () => {
     if (!$("sGh").value) return;

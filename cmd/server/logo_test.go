@@ -118,3 +118,18 @@ func TestSharedHosts(t *testing.T) {
 		t.Fatalf("logo GitHub accepté : %v", err)
 	}
 }
+
+func TestVersionLess(t *testing.T) {
+	cases := []struct {
+		a, b string
+		less bool
+	}{
+		{"3.7.9", "4.0.2", true}, {"5.3.1", "5.3.0", false}, {"26.06", "26.6.0", false}, {"26.6.0", "26.06", false},
+		{"1.0.9274", "1.0.9275", true}, {"159.1.101.67", "1.101.67", false},
+	}
+	for _, c := range cases {
+		if got := versionLess(c.a, c.b); got != c.less {
+			t.Errorf("versionLess(%q,%q)=%v, attendu %v", c.a, c.b, got, c.less)
+		}
+	}
+}

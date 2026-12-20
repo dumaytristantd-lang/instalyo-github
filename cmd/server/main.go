@@ -29,6 +29,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync"
 	"syscall"
@@ -214,7 +215,7 @@ func decodeBody(w http.ResponseWriter, r *http.Request, max int64, v any) error 
 }
 
 const csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-	"font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; " +
+	"font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; " +
 	"base-uri 'none'; form-action 'self'; object-src 'none'"
 
 func (s *Server) secure(next http.Handler) http.Handler {
@@ -436,7 +437,17 @@ func (s *Server) adminState(w http.ResponseWriter, r *http.Request) {
 type githubSettings struct {
 	Formulaire string `json:"formulaire"`
 	Domaine    string `json:"domaine"`
+	Pub        string `json:"pub,omitempty"`     // AdSense : ca-pub-XXXXXXXXXXXXXXXX
+	Slot       string `json:"slot,omitempty"`    // AdSense : identifiant du bloc d'annonces
+	Stats      string `json:"stats,omitempty"`   // GoatCounter : nom du compte (xxx.goatcounter.com)
+	Editeur    string `json:"editeur,omitempty"` // mentions légales
+	Contact    string `json:"contact,omitempty"` // mentions légales
 }
+
+var (
+	reAdPub  = regexp.MustCompile(`^ca-pub-[0-9]{10,20}$`)
+	reAdSlot = regexp.MustCompile(`^[0-9]{6,15}$`)
+)
 
 func (s *Server) readGithubCfg() *githubSettings {
 	if s.githubCfg == "" {
@@ -464,6 +475,33 @@ func (s *Server) adminPutGithub(w http.ResponseWriter, r *http.Request) {
 	in.Domaine = strings.TrimSuffix(strings.TrimPrefix(strings.TrimPrefix(in.Domaine, "https://"), "http://"), "/")
 	if in.Formulaire != "" && (!httpsURL(in.Formulaire) || len(in.Formulaire) > 200) {
 		fail(w, 400, "l'adresse du formulaire doit commencer par https:// (ex. https://formspree.io/f/xxxxxxx)")
+		return
+	}
+	in.Pub, in.Slot = strings.TrimSpace(in.Pub), strings.TrimSpace(in.Slot)
+	if strings.HasPrefix(in.Pub, "pub-") {
+		in.Pub = "ca-" + in.Pub
+	}
+	if in.Pub != "" && !reAdPub.MatchString(in.Pub) {
+		fail(w, 400, "identifiant AdSense invalide (ex. ca-pub-1234567890123456)")
+		return
+	}
+	in.Stats = strings.TrimSuffix(strings.TrimPrefix(strings.TrimPrefix(strings.ToLower(strings.TrimSpace(in.Stats)), "https://"), "http://"), "/")
+	in.Stats = strings.TrimSuffix(in.Stats, ".goatcounter.com")
+	if in.Stats != "" && !reStatsCode.MatchString(in.Stats) {
+		fail(w, 400, "compte GoatCounter invalide (ex. instalyo)")
+		return
+	}
+	in.Editeur, in.Contact = strings.TrimSpace(in.Editeur), strings.TrimSpace(in.Contact)
+	if len([]rune(in.Editeur)) > 80 || strings.ContainsAny(in.Editeur, "<>\r\n") {
+		fail(w, 400, "nom de l'éditeur trop long ou invalide")
+		return
+	}
+	if _, ok := validEmail(in.Contact); in.Contact != "" && !ok {
+		fail(w, 400, "adresse de contact invalide")
+		return
+	}
+	if in.Slot != "" && !reAdSlot.MatchString(in.Slot) {
+		fail(w, 400, "identifiant de bloc d'annonces invalide (des chiffres, ex. 1234567890)")
 		return
 	}
 	if in.Domaine != "" && !reDomain.MatchString(in.Domaine) {
@@ -804,6 +842,26 @@ func main() {
 	localAdmin := flag.Bool("local-admin", false, "TEST SUR UN PC : administration sur http://localhost:PORT/admin/ sans jeton (refusé si le serveur écoute sur le réseau)")
 	flag.Parse()
 
+	// Sur GitHub (publication automatique), la mise à jour des versions et des logos se fait sur une copie
+	// du catalogue, qui sert ensuite à fabriquer le site : le dépôt n'est jamais modifié, donc plus aucun
+	// conflit avec les modifications faites depuis le back-office sur le PC.
+	if os.Getenv("GITHUB_ACTIONS") == "true" && (*refresh || *exportDir != "") {
+		work := filepath.Join(os.TempDir(), "instalyo-travail")
+		if *refresh {
+			os.RemoveAll(work)
+			if err := os.CopyFS(filepath.Join(work, "data"), os.DirFS(*dataDir)); err != nil {
+				log.Fatalf("copie de travail : %v", err)
+			}
+			if b, err := os.ReadFile(filepath.Join(filepath.Dir(filepath.Clean(*dataDir)), "reglages.json")); err == nil {
+				os.WriteFile(filepath.Join(work, "reglages.json"), b, 0o644)
+			}
+		}
+		if st, err := os.Stat(filepath.Join(work, "data", "site.json")); err == nil && st.Mode().IsRegular() {
+			*dataDir = filepath.Join(work, "data")
+			log.Printf("GitHub : catalogue de travail %s (le dépôt n'est pas modifié)", *dataDir)
+		}
+	}
+
 	store, err := OpenStore(*dataDir)
 	if err != nil {
 		log.Fatalf("données : %v", err)
@@ -860,6 +918,7 @@ func main() {
 	mux.HandleFunc("GET /index.html", s.serveIndex)
 	mux.Handle("GET /app.js", http.FileServerFS(static))
 	mux.Handle("GET /favicon.svg", http.FileServerFS(static))
+	mux.Handle("GET /fonts/{name}", http.FileServerFS(static))
 	mux.HandleFunc("GET /data.js", s.serveDataJS)
 	mux.HandleFunc("GET /stub.js", s.serveStubJS)
 	mux.HandleFunc("GET /icons/{name}", s.serveIcon)

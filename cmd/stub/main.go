@@ -330,7 +330,7 @@ func worker(ui UI, p *Payload, elevated bool) {
 	case ui.Cancelled():
 		ui.Finish(fmt.Sprintf(tr("Installation arrêtée : %d logiciel(s) installé(s).", "Installation stopped: %d app(s) installed."), ok), false)
 	case len(ko) == 0:
-		ui.Finish(fmt.Sprintf(tr("Terminé en %s : les %d logiciels sont installés et à jour.", "Done in %s: all %d apps are installed and up to date."), d, n), true)
+		ui.Finish(fmt.Sprintf(tr("Terminé en %s : les %d logiciels sont installés et à jour. Gardez ce fichier : relancez-le plus tard pour tout mettre à jour.", "Done in %s: all %d apps are installed and up to date. Keep this file: run it again later to update everything."), d, n), true)
 	default:
 		ui.Finish(fmt.Sprintf(tr("Terminé en %s : %d sur %d installés. À finir à la main : %s.", "Done in %s: %d of %d installed. To finish by hand: %s."), d, ok, n, strings.Join(ko, ", ")), false)
 	}
