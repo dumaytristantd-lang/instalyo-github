@@ -122,7 +122,7 @@ var seoText = map[string]map[string]string{
 		"otherPacks": "Autres packs", "nApps": "logiciels", "readyPacks": "Packs prêts à l'emploi",
 		"listH": "Les %d logiciels Windows à installer en une fois", "listLead": "Tout le catalogue %s, par catégorie. Chaque logiciel s'installe dans sa dernière version stable, depuis la source officielle.",
 		"foot":  "installez vos logiciels Windows en une fois, en dernière version stable, depuis les sources officielles. Les marques citées appartiennent à leurs propriétaires respectifs.",
-		"legal": "Mentions légales", "privacy": "Confidentialité", "other": "English",
+		"legal": "Mentions légales", "privacy": "Confidentialité", "terms": "Conditions d'utilisation", "other": "English",
 	},
 	"en": {
 		"allApps": "All apps", "cookies": "Cookie settings", "choose": "Choose my apps", "home": "Home", "apps": "Apps",
@@ -137,14 +137,14 @@ var seoText = map[string]map[string]string{
 		"otherPacks": "Other packs", "nApps": "apps", "readyPacks": "Ready-made packs",
 		"listH": "%d Windows apps to install in one go", "listLead": "The whole %s catalog, by category. Every app installs in its latest stable version, from the official source.",
 		"foot":  "install your Windows apps in one go, in their latest stable version, from official sources. Trademarks belong to their respective owners.",
-		"legal": "Legal notice", "privacy": "Privacy", "other": "Français",
+		"legal": "Legal notice", "privacy": "Privacy", "terms": "Terms of use", "other": "Français",
 	},
 }
 
 // chemins par langue
 var seoPath = map[string]map[string]string{
-	"fr": {"app": "logiciel/", "pack": "pack/", "list": "logiciels/", "legal": "mentions-legales/", "privacy": "confidentialite/"},
-	"en": {"app": "en/app/", "pack": "en/pack/", "list": "en/apps/", "legal": "en/legal/", "privacy": "en/privacy/"},
+	"fr": {"app": "logiciel/", "pack": "pack/", "list": "logiciels/", "legal": "mentions-legales/", "privacy": "confidentialite/", "terms": "conditions/"},
+	"en": {"app": "en/app/", "pack": "en/pack/", "list": "en/apps/", "legal": "en/legal/", "privacy": "en/privacy/", "terms": "en/terms/"},
 }
 
 const seoCSS = `:root{color-scheme:light dark;--a:{{.Accent}};--d:{{.Dark}};--bg:light-dark(#fff,var(--d));--ink:light-dark(var(--d),#f4f4f4);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e6e6e6,#262626);--card:light-dark(#fafafa,#141414)}
@@ -175,7 +175,8 @@ ol.st{padding-left:22px}ol.st li{margin:6px 0}
 .cats h2{font-size:21px;margin:30px 0 10px}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--soft);font-size:14px}
 footer a{color:var(--soft)}
-.legal h2{font-size:21px;margin:30px 0 8px}.legal p,.legal li{color:var(--ink);max-width:46em}`
+.legal h2{font-size:21px;margin:30px 0 8px}.legal p,.legal li{color:var(--ink);max-width:46em}
+.legal .tw{overflow-x:auto}.legal table{border-collapse:collapse;font-size:14px;margin:6px 0;min-width:640px}.legal th,.legal td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.legal th{background:var(--card)}`
 
 const seoHead = `{{define "head"}}<!DOCTYPE html>
 <html lang="{{.Lang}}"><head><meta charset="utf-8">
@@ -194,7 +195,7 @@ const seoHead = `{{define "head"}}<!DOCTYPE html>
 <header><div class="w"><a class="brand" href="{{.Home}}"><i></i>{{.SiteName}}</a><nav><a href="{{.Root}}{{index .T "listPath"}}">{{index .T "allApps"}}</a>{{if .Alt}}<a href="{{.Alt}}" hreflang="{{.AltLang}}">{{index .T "other"}}</a>{{end}}<a class="cta" href="{{.Home}}">{{index .T "choose"}}</a></nav></div></header>
 <main><div class="w">{{end}}
 {{define "foot"}}</div></main>
-<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a>{{if .GA}} · <a href="#" data-cookies>{{index .T "cookies"}}</a>{{end}}</div></footer>
+<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a> · <a href="{{.Root}}{{index .T "termsPath"}}">{{index .T "terms"}}</a>{{if .GA}} · <a href="#" data-cookies>{{index .T "cookies"}}</a>{{end}}</div></footer>
 </body></html>{{end}}
 {{define "av"}}<span class="av{{if .S}} s{{end}}" style="background:{{.A.Bg | safeCSS}}">{{if .A.IconRel}}<img src="{{.R}}{{.A.IconRel}}" alt="" loading="lazy">{{else}}{{.A.Initials}}{{end}}</span>{{end}}
 {{define "card"}}<a href="{{.R}}{{.P}}{{.A.Slug}}/">{{template "av" (dict "A" .A "S" true "R" .R)}}<span>{{.A.N}}<small>{{.A.D}}</small></span></a>{{end}}`
@@ -240,59 +241,113 @@ const seoListTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}{{$ap := ind
 const seoLegalTpl = `{{template "head" .}}<div class="legal">{{if eq .Lang "fr"}}
 <h1>Mentions légales</h1>
 <h2>Éditeur du site</h2>
-<p>{{if .Opt.Editor}}{{.Opt.Editor}}, particulier.{{else}}Éditeur non renseigné.{{end}}{{if .Opt.Contact}} Contact : <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>.{{end}}</p>
+<p>{{if .Opt.Editor}}Site personnel édité à titre non professionnel par {{.Opt.Editor}}.{{else}}Site personnel édité à titre non professionnel.{{end}}{{if .Opt.Contact}} Contact : <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>.{{end}}</p>
+{{if .Opt.Editor}}<p>Directeur de la publication : {{.Opt.Editor}}.</p>{{end}}
 <h2>Hébergement</h2>
-<p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Logiciels et marques</h2>
-<p>{{.SiteName}} n'héberge aucun logiciel : chaque installation est téléchargée depuis la source officielle de son éditeur, via winget (Microsoft), Chocolatey ou le site de l'éditeur. Les noms, logos et marques cités appartiennent à leurs propriétaires respectifs et ne sont utilisés que pour désigner leurs logiciels.</p>
+<p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. Site : <a href="https://pages.github.com" rel="noopener">pages.github.com</a>.</p>
+<h2>Signaler un contenu</h2>
+<p>Pour signaler un contenu illicite, une erreur ou une marque utilisée à tort{{if .Opt.Contact}}, écrivez à <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>{{else}}, utilisez le formulaire du site{{end}}. Chaque signalement est examiné et le contenu en cause est retiré si nécessaire.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les textes, la présentation et le code de {{.SiteName}} appartiennent à leur auteur. Le code source est consultable publiquement, mais sa reproduction ou sa réutilisation demande l'accord de l'auteur.</p>
+<p>{{.SiteName}} n'héberge aucun logiciel : chaque installation est téléchargée depuis la source officielle de son éditeur, via winget (Microsoft), Chocolatey ou le site de l'éditeur. Les noms, logos et marques cités appartiennent à leurs propriétaires respectifs et ne servent qu'à désigner leurs logiciels.</p>
 <h2>Responsabilité</h2>
-<p>{{.SiteName}} est fourni gratuitement, tel quel. L'utilisation de chaque logiciel reste soumise à sa propre licence.</p>
+<p>{{.SiteName}} est fourni gratuitement, tel quel. L'utilisation de chaque logiciel reste soumise à sa propre licence. Voir les <a href="{{.Root}}{{index .T "termsPath"}}">conditions d'utilisation</a>.</p>
 {{else}}
 <h1>Legal notice</h1>
 <h2>Publisher</h2>
-<p>{{if .Opt.Editor}}{{.Opt.Editor}}, private individual.{{else}}Publisher not specified.{{end}}{{if .Opt.Contact}} Contact: <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>.{{end}}</p>
+<p>{{if .Opt.Editor}}Personal website published on a non-professional basis by {{.Opt.Editor}}.{{else}}Personal website published on a non-professional basis.{{end}}{{if .Opt.Contact}} Contact: <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>.{{end}}</p>
+{{if .Opt.Editor}}<p>Publication director: {{.Opt.Editor}}.</p>{{end}}
 <h2>Hosting</h2>
-<p>GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
-<h2>Software and trademarks</h2>
+<p>GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Phone: +1 877 448 4820. Website: <a href="https://pages.github.com" rel="noopener">pages.github.com</a>.</p>
+<h2>Report content</h2>
+<p>To report illegal content, a mistake or a misused trademark{{if .Opt.Contact}}, write to <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>{{else}}, use the site's form{{end}}. Every report is reviewed and the content is removed if needed.</p>
+<h2>Intellectual property</h2>
+<p>The texts, design and code of {{.SiteName}} belong to their author. The source code is publicly viewable, but copying or reusing it requires the author's permission.</p>
 <p>{{.SiteName}} hosts no software: each installation is downloaded from its publisher's official source, through winget (Microsoft), Chocolatey or the publisher's website. Names, logos and trademarks belong to their respective owners and are only used to identify their software.</p>
 <h2>Liability</h2>
-<p>{{.SiteName}} is provided free of charge, as is. Each app remains subject to its own license.</p>
+<p>{{.SiteName}} is provided free of charge, as is. Each app remains subject to its own license. See the <a href="{{.Root}}{{index .T "termsPath"}}">terms of use</a>.</p>
 {{end}}</div>{{template "foot" .}}`
 
 const seoPrivacyTpl = `{{template "head" .}}<div class="legal">{{if eq .Lang "fr"}}
-<h1>Confidentialité</h1>
-<p>{{.SiteName}} collecte le moins de données possible. Pas de compte, pas de cookie publicitaire{{if .Opt.Ads}} de notre part{{end}}{{if .Opt.GA}}, et des cookies de mesure d'audience seulement si vous les acceptez{{end}}.</p>
-<h2>Votre sélection de logiciels</h2>
-<p>Elle est gardée uniquement dans votre navigateur (stockage local), avec votre choix de langue, pour la retrouver à votre prochaine visite. Rien n'est envoyé à {{.SiteName}}. L'installateur est fabriqué dans votre navigateur.</p>
-{{if .Opt.Form}}<h2>Proposer un logiciel</h2>
-<p>Quand vous proposez un logiciel, le formulaire transmet le nom du logiciel, son site, votre message et votre adresse e-mail à Formspree (Formspree, Inc., États-Unis), qui les envoie à l'éditeur par e-mail. Votre adresse sert uniquement à vous répondre ; elle n'est ni affichée, ni partagée, ni utilisée pour de la publicité. Formspree conserve la demande selon ses propres règles de confidentialité.</p>{{end}}
-{{if .Opt.Stats}}<h2>Statistiques de visite</h2>
-<p>Le site compte ses visites avec GoatCounter, un service de statistiques sans cookie qui ne suit pas les visiteurs d'un site à l'autre et ne garde pas d'adresse IP. Seuls des totaux anonymes sont conservés (pages vues, installateurs créés, logiciels les plus choisis).</p>{{end}}
-{{if .Opt.GA}}<h2>Cookies de mesure d'audience</h2>
-<p>Si vous l'acceptez dans le bandeau affiché à votre première visite, le site utilise Google Analytics (Google Ireland Limited) pour mesurer son audience : pages vues, installateurs créés, pays et type d'appareil. Ces cookies (_ga et _ga_…) durent au plus 13 mois et ne servent pas à la publicité ; les signaux publicitaires de Google sont désactivés. Google peut traiter ces données aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis. Sans votre accord, aucun cookie de mesure n'est déposé. Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page ; votre choix est redemandé au bout de 13 mois.</p>{{end}}
-{{if .Opt.Ads}}<h2>Publicité</h2>
-<p>Des annonces Google AdSense sont affichées. Google peut utiliser des cookies pour les afficher ; votre consentement vous est demandé par le message de Google lors de votre première visite, et vous pouvez le retirer à tout moment.</p>{{end}}
-<h2>Hébergement</h2>
-<p>Comme tout hébergeur, GitHub peut enregistrer techniquement l'adresse IP des visiteurs pour la sécurité du service (voir la déclaration de confidentialité de GitHub).</p>
+<h1>Politique de confidentialité</h1>
+<p>{{.SiteName}} collecte le moins de données possible : pas de compte, pas de vente de données{{if not .Opt.Ads}}, pas de publicité{{end}}.</p>
+<h2>Responsable du traitement</h2>
+<p>{{if .Opt.Editor}}{{.Opt.Editor}}, éditeur du site{{else}}L'éditeur du site{{end}}{{if .Opt.Contact}}, joignable à <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>{{end}}.</p>
+<h2>Données traitées</h2>
+<div class="tw"><table>
+<tr><th>Quoi</th><th>Pourquoi</th><th>Base légale</th><th>Durée</th><th>Qui y a accès</th></tr>
+<tr><td>Votre sélection de logiciels et votre langue, gardées dans votre navigateur</td><td>Les retrouver à votre prochaine visite</td><td>Nécessaire au service demandé</td><td>Jusqu'à ce que vous effaciez les données du site</td><td>Personne : rien n'est envoyé</td></tr>
+{{if .Opt.Form}}<tr><td>Demande d'ajout : nom et site du logiciel, message, adresse e-mail</td><td>Traiter la demande et vous répondre</td><td>Intérêt légitime : répondre à votre demande</td><td>12 mois après la dernière réponse</td><td>L'éditeur ; Formspree, Inc. (sous-traitant, États-Unis)</td></tr>{{end}}
+{{if .Opt.GA}}<tr><td>Mesure d'audience : pages vues, installateurs créés, pays, type d'appareil, identifiant de cookie</td><td>Savoir quelles pages et quels logiciels intéressent les visiteurs</td><td>Votre consentement</td><td>Cookies : 13 mois au plus. Données : 2 mois dans Google Analytics</td><td>L'éditeur ; Google Ireland Limited et Google LLC</td></tr>
+<tr><td>Votre choix sur les cookies, gardé dans votre navigateur</td><td>Ne pas vous redemander à chaque page</td><td>Obligation légale de respecter votre choix</td><td>13 mois</td><td>Personne : rien n'est envoyé</td></tr>{{end}}
+{{if .Opt.Ads}}<tr><td>Publicité : cookies et identifiants Google AdSense</td><td>Afficher des annonces</td><td>Votre consentement, demandé par le message de Google</td><td>Selon les règles de Google</td><td>Google Ireland Limited et ses partenaires</td></tr>{{end}}
+<tr><td>Adresse IP et journaux techniques</td><td>Sécurité et bon fonctionnement de l'hébergement</td><td>Intérêt légitime de l'hébergeur</td><td>Selon les règles de GitHub</td><td>GitHub, Inc. (États-Unis)</td></tr>
+</table></div>
+<p>L'installateur fonctionne entièrement sur votre ordinateur : il n'envoie rien à {{.SiteName}}.</p>
+{{if .Opt.GA}}<h2>Cookies</h2>
+<p>Aucun cookie de mesure n'est déposé sans votre accord. Si vous acceptez dans le bandeau, Google Analytics dépose les cookies _ga et _ga_… ; ils ne servent pas à la publicité et les signaux publicitaires de Google sont désactivés. Votre choix est redemandé au bout de 13 mois. Vous pouvez le changer à tout moment avec le lien « Gérer les cookies » en bas de chaque page.</p>{{end}}
+<h2>Transferts hors de l'Union européenne</h2>
+<p>GitHub{{if .Opt.GA}}, Google{{end}}{{if .Opt.Form}} et Formspree{{end}} peuvent traiter ces données aux États-Unis. Ces transferts reposent sur le Data Privacy Framework UE–États-Unis ou sur les clauses contractuelles types de la Commission européenne, selon le prestataire.</p>
 <h2>Vos droits</h2>
-<p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données{{if .Opt.Contact}} en écrivant à <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>{{end}}. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>
+<p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité, et vous opposer à leur traitement. Vous pouvez retirer votre consentement à tout moment, et donner des directives sur le sort de vos données après votre décès.{{if .Opt.Contact}} Écrivez à <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a> : réponse sous un mois.{{end}}</p>
+<p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">www.cnil.fr</a>).</p>
 {{else}}
-<h1>Privacy</h1>
-<p>{{.SiteName}} collects as little data as possible. No account, no advertising cookies{{if .Opt.Ads}} of our own{{end}}{{if .Opt.GA}}, and audience measurement cookies only if you accept them{{end}}.</p>
-<h2>Your app selection</h2>
-<p>It is only kept in your browser (local storage), along with your language choice, so you find it on your next visit. Nothing is sent to {{.SiteName}}. The installer is built inside your browser.</p>
-{{if .Opt.Form}}<h2>Suggesting an app</h2>
-<p>When you suggest an app, the form sends the app name, its website, your message and your e-mail address to Formspree (Formspree, Inc., USA), which e-mails them to the publisher. Your address is only used to reply to you; it is never shown, shared or used for advertising. Formspree keeps the request according to its own privacy policy.</p>{{end}}
-{{if .Opt.Stats}}<h2>Visit statistics</h2>
-<p>The site counts visits with GoatCounter, a cookie-free analytics service that doesn't track visitors across sites and doesn't keep IP addresses. Only anonymous totals are kept (page views, installers created, most chosen apps).</p>{{end}}
-{{if .Opt.GA}}<h2>Audience measurement cookies</h2>
-<p>If you accept them in the banner shown on your first visit, the site uses Google Analytics (Google Ireland Limited) to measure its audience: page views, installers created, country and device type. These cookies (_ga and _ga_…) last at most 13 months and are not used for advertising; Google's advertising signals are turned off. Google may process this data in the United States, under the EU–US Data Privacy Framework. Without your consent, no measurement cookie is set. You can change your mind at any time with the "Cookie settings" link at the bottom of every page; you are asked again after 13 months.</p>{{end}}
-{{if .Opt.Ads}}<h2>Advertising</h2>
-<p>Google AdSense ads are shown. Google may use cookies to show them; Google's message asks for your consent on your first visit, and you can withdraw it at any time.</p>{{end}}
-<h2>Hosting</h2>
-<p>Like any host, GitHub may technically log visitors' IP addresses for the security of its service (see GitHub's privacy statement).</p>
+<h1>Privacy policy</h1>
+<p>{{.SiteName}} collects as little data as possible: no account, no selling of data{{if not .Opt.Ads}}, no advertising{{end}}.</p>
+<h2>Data controller</h2>
+<p>{{if .Opt.Editor}}{{.Opt.Editor}}, the site's publisher{{else}}The site's publisher{{end}}{{if .Opt.Contact}}, reachable at <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>{{end}}.</p>
+<h2>Data processed</h2>
+<div class="tw"><table>
+<tr><th>What</th><th>Why</th><th>Legal basis</th><th>How long</th><th>Who can access it</th></tr>
+<tr><td>Your app selection and language, kept in your browser</td><td>Restore them on your next visit</td><td>Needed for the service you asked for</td><td>Until you clear the site's data</td><td>No one: nothing is sent</td></tr>
+{{if .Opt.Form}}<tr><td>App suggestion: app name and website, message, e-mail address</td><td>Handle the request and reply to you</td><td>Legitimate interest: replying to your request</td><td>12 months after the last reply</td><td>The publisher; Formspree, Inc. (processor, USA)</td></tr>{{end}}
+{{if .Opt.GA}}<tr><td>Audience measurement: page views, installers created, country, device type, cookie identifier</td><td>Learn which pages and apps interest visitors</td><td>Your consent</td><td>Cookies: 13 months at most. Data: 2 months in Google Analytics</td><td>The publisher; Google Ireland Limited and Google LLC</td></tr>
+<tr><td>Your cookie choice, kept in your browser</td><td>Not asking again on every page</td><td>Legal obligation to respect your choice</td><td>13 months</td><td>No one: nothing is sent</td></tr>{{end}}
+{{if .Opt.Ads}}<tr><td>Advertising: Google AdSense cookies and identifiers</td><td>Show ads</td><td>Your consent, asked by Google's message</td><td>According to Google's rules</td><td>Google Ireland Limited and its partners</td></tr>{{end}}
+<tr><td>IP address and technical logs</td><td>Security and operation of the hosting</td><td>The host's legitimate interest</td><td>According to GitHub's rules</td><td>GitHub, Inc. (USA)</td></tr>
+</table></div>
+<p>The installer runs entirely on your computer: it sends nothing to {{.SiteName}}.</p>
+{{if .Opt.GA}}<h2>Cookies</h2>
+<p>No measurement cookie is set without your consent. If you accept in the banner, Google Analytics sets the _ga and _ga_… cookies; they are not used for advertising and Google's advertising signals are turned off. You are asked again after 13 months. You can change your choice at any time with the "Cookie settings" link at the bottom of every page.</p>{{end}}
+<h2>Transfers outside the European Union</h2>
+<p>GitHub{{if .Opt.GA}}, Google{{end}}{{if .Opt.Form}} and Formspree{{end}} may process this data in the United States. These transfers rely on the EU–US Data Privacy Framework or on the European Commission's standard contractual clauses, depending on the provider.</p>
 <h2>Your rights</h2>
-<p>You can ask to access, correct or delete your data{{if .Opt.Contact}} by writing to <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>{{end}}.</p>
+<p>You can ask to access, correct, erase or port your data, ask to restrict its processing, and object to it. You can withdraw your consent at any time.{{if .Opt.Contact}} Write to <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>: you will get an answer within one month.{{end}}</p>
+<p>If you think your rights are not respected, you can lodge a complaint with the French data protection authority, the CNIL (<a href="https://www.cnil.fr" rel="noopener">www.cnil.fr</a>), or with the authority of your country.</p>
+{{end}}</div>{{template "foot" .}}`
+
+const seoTermsTpl = `{{template "head" .}}<div class="legal">{{if eq .Lang "fr"}}
+<h1>Conditions d'utilisation</h1>
+<p>En utilisant {{.SiteName}} ou un installateur créé sur le site, vous acceptez ces conditions.</p>
+<h2>Le service</h2>
+<p>{{.SiteName}} est un service gratuit qui vous permet de choisir des logiciels Windows et de créer un installateur. Cet installateur les télécharge depuis leurs sources officielles : winget (Microsoft), Chocolatey ou le site de l'éditeur. {{.SiteName}} n'héberge, ne vend et ne modifie aucun logiciel.</p>
+<h2>Licences des logiciels installés</h2>
+<p>Chaque logiciel reste soumis à la licence de son éditeur. Certains sont payants, ou demandent un compte ou un abonnement.</p>
+<p>Pour installer sans interruption, l'installateur accepte en votre nom les contrats de licence des logiciels que vous avez choisis, ainsi que les conditions des sources winget et Microsoft Store. En lançant l'installateur, vous déclarez avoir pris connaissance de ces licences et les accepter. Vous pouvez les consulter sur le site de chaque éditeur, avec le lien « Site officiel » de chaque page logiciel.</p>
+<h2>Votre utilisation</h2>
+<p>Vous n'installez des logiciels que sur un ordinateur que vous avez le droit d'utiliser ainsi, et vous les utilisez selon leurs licences. Pensez à sauvegarder vos données avant d'installer ou de mettre à jour des logiciels.</p>
+<h2>Garantie et responsabilité</h2>
+<p>{{.SiteName}} est fourni tel quel, sans garantie. Le contenu et le fonctionnement de chaque logiciel relèvent de son éditeur. Dans les limites permises par la loi, {{.SiteName}} ne peut être tenu responsable des dommages liés à l'installation ou à l'utilisation des logiciels.</p>
+<h2>Disponibilité et modifications</h2>
+<p>Le site, son catalogue et ces conditions peuvent évoluer ou être interrompus à tout moment. La version en ligne est celle qui s'applique.</p>
+<h2>Droit applicable</h2>
+<p>Ces conditions sont soumises au droit français.{{if .Opt.Contact}} Pour toute réclamation, écrivez d'abord à <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>.{{end}} À défaut d'accord, les tribunaux français sont compétents, sous réserve des règles qui protègent les consommateurs.</p>
+{{else}}
+<h1>Terms of use</h1>
+<p>By using {{.SiteName}} or an installer created on the site, you accept these terms.</p>
+<h2>The service</h2>
+<p>{{.SiteName}} is a free service that lets you choose Windows apps and create an installer. The installer downloads them from their official sources: winget (Microsoft), Chocolatey or the publisher's website. {{.SiteName}} hosts, sells and modifies no software.</p>
+<h2>Licenses of the installed apps</h2>
+<p>Each app remains subject to its publisher's license. Some are paid, or require an account or a subscription.</p>
+<p>To install without interruption, the installer accepts on your behalf the license agreements of the apps you chose, as well as the terms of the winget and Microsoft Store sources. By running the installer, you confirm that you have read and accept these licenses. You can read them on each publisher's website, through the "Official website" link on each app page.</p>
+<h2>Your use</h2>
+<p>You only install apps on a computer you are allowed to use this way, and you use them according to their licenses. Back up your data before installing or updating apps.</p>
+<h2>Warranty and liability</h2>
+<p>{{.SiteName}} is provided as is, without warranty. The content and behavior of each app are its publisher's responsibility. To the extent permitted by law, {{.SiteName}} cannot be held liable for damage related to installing or using the apps.</p>
+<h2>Availability and changes</h2>
+<p>The site, its catalog and these terms may change or stop at any time. The online version is the one that applies.</p>
+<h2>Governing law</h2>
+<p>These terms are governed by French law.{{if .Opt.Contact}} For any complaint, please write first to <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>.{{end}} Failing an agreement, French courts have jurisdiction, subject to the rules that protect consumers.</p>
 {{end}}</div>{{template "foot" .}}`
 
 var reHexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
@@ -319,7 +374,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		},
 	}
 	tpl := template.Must(template.New("x").Funcs(funcs).Parse(seoHead))
-	for name, src := range map[string]string{"app": seoAppTpl, "pack": seoPackTpl, "list": seoListTpl, "legal": seoLegalTpl, "privacy": seoPrivacyTpl} {
+	for name, src := range map[string]string{"app": seoAppTpl, "pack": seoPackTpl, "list": seoListTpl, "legal": seoLegalTpl, "privacy": seoPrivacyTpl, "terms": seoTermsTpl} {
 		template.Must(tpl.New(name).Parse(src))
 	}
 	accent, dark := "#b8f5d0", "#0b0b0b"
@@ -351,7 +406,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		for k, v := range seoText[lang] {
 			T[k] = v
 		}
-		T["listPath"], T["appPath"], T["packPath"], T["legalPath"], T["privacyPath"] = P["list"], P["app"], P["pack"], P["legal"], P["privacy"]
+		T["listPath"], T["appPath"], T["packPath"], T["legalPath"], T["privacyPath"], T["termsPath"] = P["list"], P["app"], P["pack"], P["legal"], P["privacy"], P["terms"]
 		catName := map[string]string{}
 		for _, c := range site.Categories {
 			catName[c.ID] = c.Name
@@ -557,6 +612,10 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 			return 0, err
 		}
 		if err := render("privacy", P["privacy"], page(privT, privT, P["privacy"], OP["privacy"])); err != nil {
+			return 0, err
+		}
+		termsT := map[string]string{"fr": "Conditions d'utilisation – " + name, "en": "Terms of use – " + name}[lang]
+		if err := render("terms", P["terms"], page(termsT, termsT, P["terms"], OP["terms"])); err != nil {
 			return 0, err
 		}
 	}

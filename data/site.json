@@ -2884,7 +2884,8 @@
    "d": "Agent de code IA d'OpenAI (application)",
    "w": "9PLM9XGG6VKS",
    "ms": 1,
-   "u": "https://developers.openai.com/codex/app/windows"
+   "u": "https://developers.openai.com/codex/app/windows",
+   "icon": "/icons/31ce06364f167f9b4edc818a8e60668d.png"
   },
   {
    "key": "OpenAI.Codex",

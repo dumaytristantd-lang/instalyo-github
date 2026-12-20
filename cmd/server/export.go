@@ -145,8 +145,23 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	page := strings.Replace(string(idx), `<meta name="viewport"`, extra+`<meta name="viewport"`, 1)
 	// liens fixes vers les pages du catalogue (pour Google et pour les visiteurs)
-	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a>`+map[bool]string{true: ` · <a href="#" data-cookies data-i18n="cookies">Gérer les cookies</a>`, false: ""}[ads.GA != ""]+`</span>
+	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a> · <a href="conditions/" id="termsLink" data-i18n="terms">Conditions d'utilisation</a>`+map[bool]string{true: ` · <a href="#" data-cookies data-i18n="cookies">Gérer les cookies</a>`, false: ""}[ads.GA != ""]+`</span>
   <span data-i18n="marks">`, 1)
+	// avant le téléchargement : l'installateur accepte les licences des logiciels pour l'utilisateur
+	exeBtn := `<button data-i18n="exe" class="btn mint" id="getExe"`
+	if i := strings.Index(page, exeBtn); i >= 0 {
+		if j := strings.Index(page[i:], "</button>"); j >= 0 {
+			k := i + j + len("</button>")
+			page = page[:k] + "\n" + `    <p data-i18n="cgu" style="margin:8px 0 0;font-size:13px;color:var(--soft)">En téléchargeant, vous acceptez les <a href="conditions/">conditions d'utilisation</a> : l'installateur accepte pour vous les licences des logiciels choisis.</p>` + page[k:]
+		}
+	}
+	// sous le formulaire : lien vers la politique de confidentialité
+	if i := strings.Index(page, `<p data-i18n="w3"`); i >= 0 {
+		if j := strings.Index(page[i:], "</p>"); j >= 0 {
+			k := i + j + len("</p>")
+			page = page[:k] + `<p data-i18n="w4" style="margin:4px 0 0"><a href="confidentialite/">Politique de confidentialité</a></p>` + page[k:]
+		}
+	}
 	if err := write("index.html", []byte(page)); err != nil {
 		return err
 	}
