@@ -373,6 +373,9 @@ func worker(ui UI, p *Payload, elevated bool) {
 			}
 		} else {
 			msg, success = install(ui, a, p.Mode)
+			if success {
+				ensureStartMenu(a, elevated) // logiciel portable : icône dans le menu Démarrer
+			}
 		}
 		switch {
 		case success:

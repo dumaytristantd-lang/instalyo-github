@@ -64,6 +64,9 @@ var (
 	iidFolderView      = mustGUID("CDE725B0-CCC9-4519-917E-325D72FAB4CE")
 	iidFolderView2     = mustGUID("1AF3A467-214F-4298-908E-06B03E0B39F9")
 	iidShellFolder     = mustGUID("000214E6-0000-0000-C000-000000000046")
+	clsidShellLink     = mustGUID("00021401-0000-0000-C000-000000000046")
+	iidShellLinkW      = mustGUID("000214F9-0000-0000-C000-000000000046")
+	iidPersistFile     = mustGUID("0000010B-0000-0000-C000-000000000046")
 )
 
 func knownFolder(id guid) string {
@@ -274,4 +277,32 @@ func applyPositions(planPath string) string {
 		}
 	}
 	return fmt.Sprintf("%d/%d", placed, total)
+}
+
+// createShortcut crée un raccourci .lnk vers un programme (IShellLinkW + IPersistFile).
+func createShortcut(target, lnk string) error {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+	pCoInitializeEx.Call(0, 0x2)
+	defer pCoUninitialize.Call()
+	var p unsafe.Pointer
+	if r, _, _ := pCoCreateInstance.Call(uintptr(unsafe.Pointer(&clsidShellLink)), 0, 0x1, /* CLSCTX_INPROC_SERVER */
+		uintptr(unsafe.Pointer(&iidShellLinkW)), uintptr(unsafe.Pointer(&p))); r != 0 || p == nil {
+		return fmt.Errorf("ShellLink 0x%X", r)
+	}
+	sl := com{p}
+	defer sl.release()
+	sl.call(20, uintptr(unsafe.Pointer(w16(target))))              // SetPath
+	sl.call(9, uintptr(unsafe.Pointer(w16(filepath.Dir(target))))) // SetWorkingDirectory
+	sl.call(17, uintptr(unsafe.Pointer(w16(target))), 0)           // SetIconLocation
+	pf := sl.query(iidPersistFile)
+	if !pf.ok() {
+		return fmt.Errorf("IPersistFile")
+	}
+	defer pf.release()
+	os.MkdirAll(filepath.Dir(lnk), 0o755)
+	if r := pf.call(6, uintptr(unsafe.Pointer(w16(lnk))), 1); r != 0 { // Save
+		return fmt.Errorf("enregistrement 0x%X", r)
+	}
+	return nil
 }

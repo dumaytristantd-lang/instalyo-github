@@ -1,6 +1,8 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -58,5 +60,23 @@ func TestTr(t *testing.T) {
 		if len(m) < 50 {
 			t.Errorf("traductions incomplètes : %d", len(m))
 		}
+	}
+}
+
+func TestPortableExe(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("ProgramFiles", root)
+	t.Setenv("LOCALAPPDATA", t.TempDir())
+	t.Setenv("ChocolateyInstall", t.TempDir())
+	d := filepath.Join(root, "WinGet", "Packages", "Rufus.Rufus_Microsoft.Winget.Source_8wekyb3d8bbwe")
+	os.MkdirAll(d, 0o755)
+	for _, f := range []string{"rufus-4.16.exe", "uninstall.exe"} {
+		os.WriteFile(filepath.Join(d, f), []byte("x"), 0o644)
+	}
+	if got := portableExe(App{Name: "Rufus", Winget: "Rufus.Rufus"}); filepath.Base(got) != "rufus-4.16.exe" {
+		t.Fatalf("exe : %q", got)
+	}
+	if got := portableExe(App{Name: "VLC", Winget: "VideoLAN.VLC"}); got != "" {
+		t.Fatalf("pas de dossier portable attendu : %q", got)
 	}
 }
