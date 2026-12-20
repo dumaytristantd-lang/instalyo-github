@@ -55,6 +55,7 @@ func appKey(a App) string {
 // Réglages facultatifs des pages fixes.
 type seoOpts struct {
 	Stats   string // compte GoatCounter (statistiques sans cookies)
+	GA      string // Google Analytics 4 (cookies, après accord)
 	Editor  string // éditeur du site (mentions légales)
 	Contact string // adresse de contact
 	Form    bool   // formulaire de demandes actif (Formspree)
@@ -72,6 +73,8 @@ type enData struct {
 }
 
 var reStatsCode = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{1,39}$`)
+
+var reGA = regexp.MustCompile(`^G-[A-Z0-9]{6,12}$`)
 
 type seoApp struct {
 	App
@@ -94,7 +97,7 @@ type seoCat struct {
 
 type seoPage struct {
 	Lang, Title, Desc, Canonical, Alt, AltLang, Root, Home, OG string
-	Accent, Dark, SiteName, Updated, Stats                     string
+	Accent, Dark, SiteName, Updated, Stats, GA                 string
 	T                                                          map[string]string
 	App                                                        *seoApp
 	Pack                                                       *seoPack
@@ -107,7 +110,7 @@ type seoPage struct {
 // Textes des pages, par langue.
 var seoText = map[string]map[string]string{
 	"fr": {
-		"allApps": "Tous les logiciels", "choose": "Choisir mes logiciels", "home": "Accueil", "apps": "Logiciels",
+		"allApps": "Tous les logiciels", "cookies": "Gérer les cookies", "choose": "Choisir mes logiciels", "home": "Accueil", "apps": "Logiciels",
 		"install": "Installer", "onWin": "sur Windows", "with": "avec", "official": "Site officiel ↗", "category": "Catégorie",
 		"lastVer": "Dernière version repérée", "checked": "vérifiée le", "system": "Système", "price": "Prix", "free": "Instalyo est gratuit",
 		"how": "Comment installer", "step1": "est déjà coché.", "step2": "Ajoutez d'autres logiciels si vous le souhaitez, puis cliquez sur « Créer mon installateur ».",
@@ -122,7 +125,7 @@ var seoText = map[string]map[string]string{
 		"legal": "Mentions légales", "privacy": "Confidentialité", "other": "English",
 	},
 	"en": {
-		"allApps": "All apps", "choose": "Choose my apps", "home": "Home", "apps": "Apps",
+		"allApps": "All apps", "cookies": "Cookie settings", "choose": "Choose my apps", "home": "Home", "apps": "Apps",
 		"install": "Install", "onWin": "on Windows", "with": "with", "official": "Official site ↗", "category": "Category",
 		"lastVer": "Latest version seen", "checked": "checked on", "system": "System", "price": "Price", "free": "Instalyo is free",
 		"how": "How to install", "step1": "is already checked.", "step2": "Add other apps if you like, then click “Create my installer”.",
@@ -176,7 +179,7 @@ footer a{color:var(--soft)}
 
 const seoHead = `{{define "head"}}<!DOCTYPE html>
 <html lang="{{.Lang}}"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:{{if .Stats}} https://{{.Stats}}.goatcounter.com{{end}}; {{if .Stats}}script-src https://gc.zgo.at; connect-src https://{{.Stats}}.goatcounter.com; {{end}}base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:{{if .Stats}} https://{{.Stats}}.goatcounter.com{{end}}{{if .GA}} https://*.google-analytics.com https://*.googletagmanager.com{{end}}; {{if or .Stats .GA}}script-src{{if .Stats}} https://gc.zgo.at{{end}}{{if .GA}} 'self' https://www.googletagmanager.com{{end}}; connect-src{{if .Stats}} https://{{.Stats}}.goatcounter.com{{end}}{{if .GA}} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com{{end}}; {{end}}base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{.Title}}</title><meta name="description" content="{{.Desc}}">
 {{if .Canonical}}<link rel="canonical" href="{{.Canonical}}"><meta property="og:url" content="{{.Canonical}}">{{end}}
@@ -186,11 +189,12 @@ const seoHead = `{{define "head"}}<!DOCTYPE html>
 <meta name="robots" content="index, follow"><link rel="icon" href="{{.Root}}favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url({{.Root}}fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url({{.Root}}fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url({{.Root}}fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
 ` + seoCSS + `</style>
-{{if .Stats}}<script data-goatcounter="https://{{.Stats}}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{{end}}</head><body>
+{{if .Stats}}<script data-goatcounter="https://{{.Stats}}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{{end}}
+{{if .GA}}<script src="{{.Root}}consent.js" data-ga="{{.GA}}" data-privacy="{{.Root}}{{index .T "privacyPath"}}" defer></script>{{end}}</head><body>
 <header><div class="w"><a class="brand" href="{{.Home}}"><i></i>{{.SiteName}}</a><nav><a href="{{.Root}}{{index .T "listPath"}}">{{index .T "allApps"}}</a>{{if .Alt}}<a href="{{.Alt}}" hreflang="{{.AltLang}}">{{index .T "other"}}</a>{{end}}<a class="cta" href="{{.Home}}">{{index .T "choose"}}</a></nav></div></header>
 <main><div class="w">{{end}}
 {{define "foot"}}</div></main>
-<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a></div></footer>
+<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a>{{if .GA}} · <a href="#" data-cookies>{{index .T "cookies"}}</a>{{end}}</div></footer>
 </body></html>{{end}}
 {{define "av"}}<span class="av{{if .S}} s{{end}}" style="background:{{.A.Bg | safeCSS}}">{{if .A.IconRel}}<img src="{{.R}}{{.A.IconRel}}" alt="" loading="lazy">{{else}}{{.A.Initials}}{{end}}</span>{{end}}
 {{define "card"}}<a href="{{.R}}{{.P}}{{.A.Slug}}/">{{template "av" (dict "A" .A "S" true "R" .R)}}<span>{{.A.N}}<small>{{.A.D}}</small></span></a>{{end}}`
@@ -257,13 +261,15 @@ const seoLegalTpl = `{{template "head" .}}<div class="legal">{{if eq .Lang "fr"}
 
 const seoPrivacyTpl = `{{template "head" .}}<div class="legal">{{if eq .Lang "fr"}}
 <h1>Confidentialité</h1>
-<p>{{.SiteName}} collecte le moins de données possible. Pas de compte, pas de cookie publicitaire{{if .Opt.Ads}} de notre part{{end}}.</p>
+<p>{{.SiteName}} collecte le moins de données possible. Pas de compte, pas de cookie publicitaire{{if .Opt.Ads}} de notre part{{end}}{{if .Opt.GA}}, et des cookies de mesure d'audience seulement si vous les acceptez{{end}}.</p>
 <h2>Votre sélection de logiciels</h2>
 <p>Elle est gardée uniquement dans votre navigateur (stockage local), avec votre choix de langue, pour la retrouver à votre prochaine visite. Rien n'est envoyé à {{.SiteName}}. L'installateur est fabriqué dans votre navigateur.</p>
 {{if .Opt.Form}}<h2>Proposer un logiciel</h2>
 <p>Quand vous proposez un logiciel, le formulaire transmet le nom du logiciel, son site, votre message et votre adresse e-mail à Formspree (Formspree, Inc., États-Unis), qui les envoie à l'éditeur par e-mail. Votre adresse sert uniquement à vous répondre ; elle n'est ni affichée, ni partagée, ni utilisée pour de la publicité. Formspree conserve la demande selon ses propres règles de confidentialité.</p>{{end}}
 {{if .Opt.Stats}}<h2>Statistiques de visite</h2>
 <p>Le site compte ses visites avec GoatCounter, un service de statistiques sans cookie qui ne suit pas les visiteurs d'un site à l'autre et ne garde pas d'adresse IP. Seuls des totaux anonymes sont conservés (pages vues, installateurs créés, logiciels les plus choisis).</p>{{end}}
+{{if .Opt.GA}}<h2>Cookies de mesure d'audience</h2>
+<p>Si vous l'acceptez dans le bandeau affiché à votre première visite, le site utilise Google Analytics (Google Ireland Limited) pour mesurer son audience : pages vues, installateurs créés, pays et type d'appareil. Ces cookies (_ga et _ga_…) durent au plus 13 mois et ne servent pas à la publicité ; les signaux publicitaires de Google sont désactivés. Google peut traiter ces données aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis. Sans votre accord, aucun cookie de mesure n'est déposé. Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies » en bas de chaque page ; votre choix est redemandé au bout de 13 mois.</p>{{end}}
 {{if .Opt.Ads}}<h2>Publicité</h2>
 <p>Des annonces Google AdSense sont affichées. Google peut utiliser des cookies pour les afficher ; votre consentement vous est demandé par le message de Google lors de votre première visite, et vous pouvez le retirer à tout moment.</p>{{end}}
 <h2>Hébergement</h2>
@@ -272,13 +278,15 @@ const seoPrivacyTpl = `{{template "head" .}}<div class="legal">{{if eq .Lang "fr
 <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données{{if .Opt.Contact}} en écrivant à <a href="mailto:{{.Opt.Contact}}">{{.Opt.Contact}}</a>{{end}}. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>
 {{else}}
 <h1>Privacy</h1>
-<p>{{.SiteName}} collects as little data as possible. No account, no advertising cookies{{if .Opt.Ads}} of our own{{end}}.</p>
+<p>{{.SiteName}} collects as little data as possible. No account, no advertising cookies{{if .Opt.Ads}} of our own{{end}}{{if .Opt.GA}}, and audience measurement cookies only if you accept them{{end}}.</p>
 <h2>Your app selection</h2>
 <p>It is only kept in your browser (local storage), along with your language choice, so you find it on your next visit. Nothing is sent to {{.SiteName}}. The installer is built inside your browser.</p>
 {{if .Opt.Form}}<h2>Suggesting an app</h2>
 <p>When you suggest an app, the form sends the app name, its website, your message and your e-mail address to Formspree (Formspree, Inc., USA), which e-mails them to the publisher. Your address is only used to reply to you; it is never shown, shared or used for advertising. Formspree keeps the request according to its own privacy policy.</p>{{end}}
 {{if .Opt.Stats}}<h2>Visit statistics</h2>
 <p>The site counts visits with GoatCounter, a cookie-free analytics service that doesn't track visitors across sites and doesn't keep IP addresses. Only anonymous totals are kept (page views, installers created, most chosen apps).</p>{{end}}
+{{if .Opt.GA}}<h2>Audience measurement cookies</h2>
+<p>If you accept them in the banner shown on your first visit, the site uses Google Analytics (Google Ireland Limited) to measure its audience: page views, installers created, country and device type. These cookies (_ga and _ga_…) last at most 13 months and are not used for advertising; Google's advertising signals are turned off. Google may process this data in the United States, under the EU–US Data Privacy Framework. Without your consent, no measurement cookie is set. You can change your mind at any time with the "Cookie settings" link at the bottom of every page; you are asked again after 13 months.</p>{{end}}
 {{if .Opt.Ads}}<h2>Advertising</h2>
 <p>Google AdSense ads are shown. Google may use cookies to show them; Google's message asks for your consent on your first visit, and you can withdraw it at any time.</p>{{end}}
 <h2>Hosting</h2>
@@ -325,10 +333,14 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 	if site.Theme.SiteName != "" {
 		name = strings.ToUpper(site.Theme.SiteName[:1]) + site.Theme.SiteName[1:]
 	}
-	stats := ""
+	stats, ga := "", ""
 	if reStatsCode.MatchString(opt.Stats) {
 		stats = opt.Stats
 	}
+	if reGA.MatchString(opt.GA) {
+		ga = opt.GA
+	}
+	opt.GA = ga
 	var urls []string
 	count := 0
 
@@ -448,7 +460,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 				home = root + "?lang=en"
 			}
 			p := seoPage{Lang: lang, Title: title, Desc: desc, Root: root, Home: home, Accent: accent, Dark: dark, SiteName: name,
-				Updated: updated, Stats: stats, T: T, Opt: opt, AltLang: other}
+				Updated: updated, Stats: stats, GA: ga, T: T, Opt: opt, AltLang: other}
 			if otherRel != "" {
 				p.Alt = root + otherRel
 			}

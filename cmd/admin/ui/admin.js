@@ -490,6 +490,9 @@ function settingsGithub(st) {
     <h2 style="margin-top:10px">Statistiques (GoatCounter)</h2>
     <p class="muted" style="margin:0;font-size:13px">Compteur de visites gratuit, sans cookie ni bandeau. Créez un compte sur goatcounter.com puis indiquez son nom.${g.stats ? ` <a href="https://${esc(g.stats)}.goatcounter.com" target="_blank" rel="noopener">Ouvrir les statistiques ↗</a>` : ""}</p>
     <label class="f">Nom du compte <small>ex. instalyo pour instalyo.goatcounter.com</small><input id="gSt" maxlength="40" value="${esc(g.stats || "")}" placeholder="instalyo"></label>
+    <h2 style="margin-top:10px">Statistiques avec cookies (Google Analytics)</h2>
+    <p class="muted" style="margin:0;font-size:13px">Statistiques détaillées (pays, appareils, durée des visites…). Un bandeau demande l'accord des visiteurs, comme l'exige la loi. Créez une « propriété » sur analytics.google.com puis copiez son identifiant de mesure.${g.ga ? ` <a href="https://analytics.google.com/" target="_blank" rel="noopener">Ouvrir Google Analytics ↗</a>` : ""}</p>
+    <label class="f">Identifiant de mesure <small>ex. G-ABC123DEF4</small><input id="gGa" maxlength="14" value="${esc(g.ga || "")}" placeholder="G-…"></label>
     <h2 style="margin-top:10px">Publicité (Google AdSense)</h2>
     <p class="muted" style="margin:0;font-size:13px">Deux emplacements discrets, marqués « Publicité ». Laissez vide pour un site sans pub. AdSense exige votre propre nom de domaine.</p>
     <label class="f">Identifiant éditeur <small>ex. ca-pub-1234567890123456</small><input id="gPub" value="${esc(g.pub || "")}" placeholder="ca-pub-…"></label>
@@ -505,7 +508,7 @@ function settingsGithub(st) {
     <p class="muted" style="margin:0;font-size:13px">En ligne, GitHub met à jour les versions et les logos chaque nuit tout seul.</p>
   </div></div>`;
   $("gSave").onclick = async () => {
-    try { await guarded(() => api("PUT", "github", { formulaire: $("gForm").value.trim(), domaine: $("gDom").value.trim(), pub: $("gPub").value.trim(), slot: $("gSlot").value.trim(), stats: $("gSt").value.trim(), editeur: $("gEd").value.trim(), contact: $("gCt").value.trim() }), "Réglages enregistrés — publiez avec GitHub Desktop"); await refresh(); settings(); } catch (e) {}
+    try { await guarded(() => api("PUT", "github", { formulaire: $("gForm").value.trim(), domaine: $("gDom").value.trim(), pub: $("gPub").value.trim(), slot: $("gSlot").value.trim(), stats: $("gSt").value.trim(), ga: $("gGa").value.trim(), editeur: $("gEd").value.trim(), contact: $("gCt").value.trim() }), "Réglages enregistrés — publiez avec GitHub Desktop"); await refresh(); settings(); } catch (e) {}
   };
   $("sSave").onclick = async () => {
     if (!$("sGh").value) return;

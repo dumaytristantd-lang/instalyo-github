@@ -9,6 +9,7 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"html"
 	"io/fs"
 	"log"
 	"net/url"
@@ -73,6 +74,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		Pub     string `json:"pub"`
 		Slot    string `json:"slot"`
 		Stats   string `json:"stats"`
+		GA      string `json:"ga"`
 		Editeur string `json:"editeur"`
 		Contact string `json:"contact"`
 	}
@@ -92,6 +94,16 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		connect += " https://" + ads.Stats + ".goatcounter.com"
 		img += " https://" + ads.Stats + ".goatcounter.com"
 		adTag += `<script data-goatcounter="https://` + ads.Stats + `.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` + "\n"
+	}
+	if !reGA.MatchString(ads.GA) {
+		ads.GA = ""
+	}
+	if ads.GA != "" { // Google Analytics : chargé par consent.js seulement après accord du visiteur
+		g := " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
+		script += " https://www.googletagmanager.com"
+		connect += g
+		img += g
+		adTag += `<script src="consent.js" data-ga="` + ads.GA + `" data-privacy="confidentialite/" data-privacy-en="en/privacy/" defer></script>` + "\n"
 	}
 	if ads.Pub != "" {
 		// domaines exigés par Google pour afficher les annonces (et le message de consentement RGPD)
@@ -118,6 +130,14 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	extra := meta
 	if base != "" {
+		// nom du site pour Google (pris en compte sur un domaine ou un sous-domaine, pas sur un sous-dossier github.io)
+		siteName := "Instalyo"
+		if n := s.store.Site().Theme.SiteName; n != "" {
+			siteName = strings.ToUpper(n[:1]) + n[1:]
+		}
+		ld, _ := json.Marshal(map[string]any{"@context": "https://schema.org", "@type": "WebSite", "name": siteName, "alternateName": []string{siteName + " – installateur de logiciels Windows"}, "url": base})
+		extra += `<meta property="og:site_name" content="` + html.EscapeString(siteName) + `">` + "\n" +
+			`<script type="application/ld+json">` + strings.ReplaceAll(string(ld), "<", `\u003c`) + `</script>` + "\n"
 		extra += `<link rel="canonical" href="` + base + `">` + "\n" + `<meta property="og:url" content="` + base + `">` + "\n" +
 			`<meta property="og:image" content="` + base + `og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` + "\n" +
 			`<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="` + base + `og.png">` + "\n" +
@@ -125,7 +145,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	page := strings.Replace(string(idx), `<meta name="viewport"`, extra+`<meta name="viewport"`, 1)
 	// liens fixes vers les pages du catalogue (pour Google et pour les visiteurs)
-	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a></span>
+	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a>`+map[bool]string{true: ` · <a href="#" data-cookies data-i18n="cookies">Gérer les cookies</a>`, false: ""}[ads.GA != ""]+`</span>
   <span data-i18n="marks">`, 1)
 	if err := write("index.html", []byte(page)); err != nil {
 		return err
@@ -139,7 +159,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 			}
 		}
 	}
-	for _, f := range []string{"app.js", "favicon.svg", "og.png"} {
+	for _, f := range []string{"app.js", "consent.js", "favicon.svg", "og.png"} {
 		b, _ := fs.ReadFile(webFS, "web/"+f)
 		if err := write(f, b); err != nil {
 			return err
@@ -149,6 +169,9 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	stm := map[string]any{"form": form, "repo": repo}
 	if ads.Stats != "" {
 		stm["stats"] = true
+	}
+	if ads.GA != "" {
+		stm["ga"] = true
 	}
 	if ads.Pub != "" {
 		stm["ads"] = map[string]string{"pub": ads.Pub, "slot": ads.Slot}
@@ -189,7 +212,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 			}
 		}
 	}
-	opt := seoOpts{Stats: ads.Stats, Editor: ads.Editeur, Contact: ads.Contact, Form: form != "", Ads: ads.Pub != ""}
+	opt := seoOpts{Stats: ads.Stats, GA: ads.GA, Editor: ads.Editeur, Contact: ads.Contact, Form: form != "", Ads: ads.Pub != ""}
 	if b, err := os.ReadFile(filepath.Join(s.store.dir, "i18n-en.json")); err == nil {
 		json.Unmarshal(b, &opt.EN)
 	}

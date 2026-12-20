@@ -249,7 +249,9 @@
   "ArtCraft.GridCraft": "Spreadsheets and data analysis (preview)",
   "ArtCraft.CraftAnything": "Explore how software works and build your own (preview)",
   "ArtCraft.ArtCraft": "AI image and video creation studio",
-  "ArtCraft.CraftLauncher": "Installs and updates the whole ArtCraft suite, AniCraft included"
+  "ArtCraft.CraftLauncher": "Installs and updates the whole ArtCraft suite, AniCraft included",
+  "9PLM9XGG6VKS": "OpenAI's AI coding agent (desktop app)",
+  "OpenAI.Codex": "OpenAI's AI coding agent in the terminal"
  },
  "categories": {
   "nav": "Browsers",
@@ -280,7 +282,7 @@
   },
   "creatif": {
    "name": "Creative",
-   "desc": "Photo, drawing, video and 3D."
+   "desc": "Photo, drawing, video, audio and 3D, with the free ArtCraft apps."
   },
   "etudiant": {
    "name": "Student",

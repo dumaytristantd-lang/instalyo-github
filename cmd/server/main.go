@@ -440,6 +440,7 @@ type githubSettings struct {
 	Pub        string `json:"pub,omitempty"`     // AdSense : ca-pub-XXXXXXXXXXXXXXXX
 	Slot       string `json:"slot,omitempty"`    // AdSense : identifiant du bloc d'annonces
 	Stats      string `json:"stats,omitempty"`   // GoatCounter : nom du compte (xxx.goatcounter.com)
+	GA         string `json:"ga,omitempty"`      // Google Analytics 4 : G-XXXXXXXXXX (cookies, après accord)
 	Editeur    string `json:"editeur,omitempty"` // mentions légales
 	Contact    string `json:"contact,omitempty"` // mentions légales
 }
@@ -489,6 +490,11 @@ func (s *Server) adminPutGithub(w http.ResponseWriter, r *http.Request) {
 	in.Stats = strings.TrimSuffix(in.Stats, ".goatcounter.com")
 	if in.Stats != "" && !reStatsCode.MatchString(in.Stats) {
 		fail(w, 400, "compte GoatCounter invalide (ex. instalyo)")
+		return
+	}
+	in.GA = strings.ToUpper(strings.TrimSpace(in.GA))
+	if in.GA != "" && !reGA.MatchString(in.GA) {
+		fail(w, 400, "identifiant Google Analytics invalide (ex. G-ABC123DEF4)")
 		return
 	}
 	in.Editeur, in.Contact = strings.TrimSpace(in.Editeur), strings.TrimSpace(in.Contact)
