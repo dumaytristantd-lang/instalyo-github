@@ -42,7 +42,14 @@ if (EN_) {
     es:"Instala todos tus programas de Windows de una vez: márcalos, descarga un solo instalador e Instalyo instala la última versión estable de cada uno mediante winget, Chocolatey o el sitio oficial.",
     de:"Installieren Sie alle Windows-Programme auf einmal: auswählen, ein Installationsprogramm herunterladen, und Instalyo installiert jeweils die neueste stabile Version über winget, Chocolatey oder die offizielle Website."}[LANG];
 }
-{ const sl = document.getElementById("langSel"); if (sl) { sl.value = LANG; sl.addEventListener("change", ()=>{ const u = new URL(location.href); u.searchParams.set("lang", sl.value); location.href = u.pathname + u.search + location.hash; }); } }
+// changement de langue : la page se recharge en haut (sans ancre ni position de défilement gardée)
+{ const sl = document.getElementById("langSel"); if (sl) { sl.value = LANG; sl.addEventListener("change", ()=>{
+  const u = new URL(location.href); u.searchParams.set("lang", sl.value); u.hash = "";
+  try { sessionStorage.setItem("instalyo.top", "1"); } catch(e){}
+  location.href = u.pathname + u.search; }); } }
+{ let top = false; try { top = sessionStorage.getItem("instalyo.top") === "1"; sessionStorage.removeItem("instalyo.top"); } catch(e){}
+  if (top) { if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const up = () => window.scrollTo(0, 0); up(); addEventListener("load", up); setTimeout(up, 300); setTimeout(up, 1000); } }
 const CATS = (DATA.categories||[]).map(c=>[c.id,c.name]);
 const PACKS = (DATA.packs||[]).map(p=>({n:p.name,d:p.desc,ids:p.apps||[]}));
 const catName = Object.fromEntries(CATS);
