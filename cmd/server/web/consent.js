@@ -5,8 +5,15 @@
   if (!/^G-[A-Z0-9]{6,12}$/.test(ID || "")) return;
   var KEY = "instalyo.cookies", MAX = 395 * 864e5, loaded = false, box = null;
   var privacy = me.getAttribute("data-privacy") || "confidentialite/";
-  var en = function () { return (document.documentElement.lang || "").slice(0, 2) === "en"; };
-  var T = function (fr, e) { return en() ? e : fr; };
+  var lg = function () { return (document.documentElement.lang || "fr").slice(0, 2); };
+  var en = function () { return lg() !== "fr"; };
+  var X = {
+    es: { "Cookies": "Cookies", "Learn more": "Más información", "Decline": "Rechazar", "Accept": "Aceptar",
+      "msg": "Nos gustaría usar cookies de medición de audiencia (Google Analytics) para saber qué páginas y qué programas interesan a los visitantes. Sin publicidad. Puedes cambiar de opinión en cualquier momento." },
+    de: { "Cookies": "Cookies", "Learn more": "Mehr erfahren", "Decline": "Ablehnen", "Accept": "Akzeptieren",
+      "msg": "Wir möchten Cookies zur Reichweitenmessung (Google Analytics) verwenden, um zu erfahren, welche Seiten und Programme die Besucher interessieren. Keine Werbung. Sie können Ihre Meinung jederzeit ändern." }
+  };
+  var T = function (fr, e, key) { var l = lg(); if (l === "fr") return fr; if (X[l]) return X[l][key || e] || e; return e; };
 
   function read() {
     try {
@@ -60,7 +67,7 @@
     var p = document.createElement("p");
     p.style.margin = "0 0 12px";
     p.textContent = T("Nous aimerions utiliser des cookies de mesure d'audience (Google Analytics) pour savoir quelles pages et quels logiciels intéressent les visiteurs. Aucune publicité. Vous pouvez changer d'avis à tout moment.",
-      "We'd like to use audience measurement cookies (Google Analytics) to learn which pages and apps interest visitors. No advertising. You can change your mind at any time.");
+      "We'd like to use audience measurement cookies (Google Analytics) to learn which pages and apps interest visitors. No advertising. You can change your mind at any time.", "msg");
     var a = document.createElement("a");
     a.href = (en() && me.getAttribute("data-privacy-en")) || privacy;
     a.textContent = T("En savoir plus", "Learn more");

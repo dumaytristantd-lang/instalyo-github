@@ -44,8 +44,9 @@ type Payload struct {
 	V    int    `json:"v"`
 	Mode string `json:"mode"`
 	Demo bool   `json:"demo,omitempty"` // démonstration : montre la fenêtre sans rien installer
-	Lang string `json:"lang,omitempty"` // "en" : fenêtre en anglais (sinon français)
+	Lang string `json:"lang,omitempty"` // "en", "es", "de" : langue de la fenêtre (sinon français)
 	Apps []App  `json:"apps"`
+	Desk *Desk  `json:"desk,omitempty"` // mode Pro : icônes du bureau et leur place
 }
 
 // Construit à l'exécution pour que le marqueur n'apparaisse pas tel quel dans le binaire.
@@ -84,6 +85,10 @@ func readPayload() (*Payload, error) {
 	if err := json.Unmarshal(bytes.TrimSpace(buf[i+len(marker()):]), &p); err != nil {
 		return nil, fmt.Errorf("liste illisible : %v", err)
 	}
+	if p.Mode == "upgradeall" { // « tout mettre à jour » : la liste vient de winget et Chocolatey
+		p.Apps, p.Desk = nil, nil
+		return &p, nil
+	}
 	if p.Mode != "winget" && p.Mode != "choco" {
 		p.Mode = "auto"
 	}
@@ -117,6 +122,9 @@ func readPayload() (*Payload, error) {
 		return nil, errors.New("aucun logiciel valide dans la liste")
 	}
 	p.Apps = clean
+	if p.Desk != nil {
+		p.Desk.sanitize(p.Apps)
+	}
 	return &p, nil
 }
 
@@ -278,7 +286,8 @@ type UI interface {
 	Progress(done, total int)
 	Finish(summary string, ok bool)
 	Cancelled() bool
-	Wait() // attend la fermeture de la fenêtre
+	Wait()              // attend la fermeture de la fenêtre
+	SetApps(apps []App) // remplace la liste (mode « tout mettre à jour »)
 }
 
 func worker(ui UI, p *Payload, elevated bool) {
@@ -293,6 +302,13 @@ func worker(ui UI, p *Payload, elevated bool) {
 		}
 		ui.Finish(tr("winget est absent de ce PC. Installez « App Installer » depuis le Microsoft Store, ou relancez Instalyo avec la méthode Automatique ou Chocolatey.", "winget is missing on this PC. Install “App Installer” from the Microsoft Store, or run Instalyo again with the Automatic or Chocolatey method."), false)
 		return
+	}
+	var sd shellDirs
+	var before map[string]bool
+	if p.Desk != nil && !p.Demo {
+		if d, ok := getShellDirs(); ok {
+			sd, before = d, deskFiles(d)
+		}
 	}
 	start := time.Now()
 	ok, ko := 0, []string{}
@@ -325,28 +341,37 @@ func worker(ui UI, p *Payload, elevated bool) {
 		}
 		ui.Progress(i+1, n)
 	}
+	deskNote := ""
+	if before != nil && !ui.Cancelled() {
+		ui.Step(tr("Préparation du bureau…", "Arranging the desktop…"))
+		plan, summary := deskApply(p, sd, before)
+		deskNote = " " + summary
+		if p.Desk.hasPositions() && len(plan) > 0 {
+			if planPath != "" {
+				writePlan(planPath, plan) // le processus de l'utilisateur place les icônes
+			} else {
+				path := filepath.Join(os.TempDir(), fmt.Sprintf("instalyo-bureau-%d.txt", os.Getpid()))
+				writePlan(path, plan)
+				applyPositions(path)
+				os.Remove(path)
+			}
+		}
+	}
 	d := time.Since(start).Round(time.Second)
 	switch {
 	case ui.Cancelled():
 		ui.Finish(fmt.Sprintf(tr("Installation arrêtée : %d logiciel(s) installé(s).", "Installation stopped: %d app(s) installed."), ok), false)
 	case len(ko) == 0:
-		ui.Finish(fmt.Sprintf(tr("Terminé en %s : les %d logiciels sont installés et à jour. Gardez ce fichier : relancez-le plus tard pour tout mettre à jour.", "Done in %s: all %d apps are installed and up to date. Keep this file: run it again later to update everything."), d, n), true)
+		ui.Finish(fmt.Sprintf(tr("Terminé en %s : les %d logiciels sont installés et à jour. Gardez ce fichier : relancez-le plus tard pour tout mettre à jour.", "Done in %s: all %d apps are installed and up to date. Keep this file: run it again later to update everything."), d, n)+deskNote, true)
 	default:
-		ui.Finish(fmt.Sprintf(tr("Terminé en %s : %d sur %d installés. À finir à la main : %s.", "Done in %s: %d of %d installed. To finish by hand: %s."), d, ok, n, strings.Join(ko, ", ")), false)
+		ui.Finish(fmt.Sprintf(tr("Terminé en %s : %d sur %d installés. À finir à la main : %s.", "Done in %s: %d of %d installed. To finish by hand: %s."), d, ok, n, strings.Join(ko, ", "))+deskNote, false)
 	}
 }
 
 var cancelFlag atomic.Bool
 
-// Langue de la fenêtre : choisie sur le site et transmise dans la liste.
-var english bool
-
-func tr(fr, en string) string {
-	if english {
-		return en
-	}
-	return fr
-}
+// planPath : fichier où la copie administrateur écrit les positions des icônes (mode Pro).
+var planPath string
 
 func main() {
 	p, err := readPayload()
@@ -354,14 +379,55 @@ func main() {
 		fatal("Instalyo", "Erreur : "+err.Error()+"\n\nRetéléchargez votre installateur sur le site.")
 		return
 	}
-	english = p.Lang == "en"
+	setLang(p.Lang)
+	child := false
+	for _, a := range os.Args[1:] {
+		if a == "--elevated" {
+			child = true
+		}
+		if v, ok := strings.CutPrefix(a, "--plan="); ok && filepath.IsAbs(v) && strings.HasPrefix(filepath.Base(v), "instalyo-bureau-") {
+			planPath = v
+		}
+	}
 	elevated := isAdmin() || p.Demo
-	if !elevated && !(len(os.Args) > 1 && os.Args[1] == "--elevated") {
-		if relaunchElevated() {
-			return // la copie avec droits administrateur prend le relais
+	if !elevated && !child {
+		plan := ""
+		args := "--elevated"
+		if p.Desk != nil && p.Desk.hasPositions() {
+			plan = filepath.Join(os.TempDir(), fmt.Sprintf("instalyo-bureau-%d.txt", os.Getpid()))
+			args += ` "--plan=` + plan + `"`
+		}
+		if ok, wait := relaunchElevated(args); ok {
+			// la copie avec droits administrateur prend le relais ; ce processus (celui de l'utilisateur)
+			// attend seulement le plan des icônes pour les placer sur le bureau.
+			if plan != "" && wait != nil {
+				for {
+					if _, err := os.Stat(plan); err == nil {
+						applyPositions(plan)
+						os.Remove(plan)
+						break
+					}
+					if wait(1000) {
+						if _, err := os.Stat(plan); err == nil {
+							applyPositions(plan)
+							os.Remove(plan)
+						}
+						break
+					}
+				}
+			}
+			return
 		}
 	}
 	ui := newUI()
+	if p.Mode == "upgradeall" {
+		upgradeMode = true
+		ui.Start(tr("Mise à jour de vos logiciels", "Updating your apps"), tr("tous les logiciels installés · dernière version stable", "all installed apps · latest stable version"),
+			[]App{{Name: tr("Recherche des mises à jour…", "Looking for updates…")}})
+		go upgradeWorker(ui, p)
+		ui.Wait()
+		return
+	}
 	sub := fmt.Sprintf(tr("%d logiciel(s) · dernière version stable", "%d app(s) · latest stable version"), len(p.Apps))
 	if p.Demo {
 		sub = fmt.Sprintf(tr("%d logiciel(s) · DÉMONSTRATION, rien n'est installé", "%d app(s) · DEMO, nothing is installed"), len(p.Apps))

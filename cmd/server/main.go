@@ -26,6 +26,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -441,8 +442,18 @@ type githubSettings struct {
 	Slot       string `json:"slot,omitempty"`    // AdSense : identifiant du bloc d'annonces
 	Stats      string `json:"stats,omitempty"`   // GoatCounter : nom du compte (xxx.goatcounter.com)
 	GA         string `json:"ga,omitempty"`      // Google Analytics 4 : G-XXXXXXXXXX (cookies, après accord)
+	Don        string `json:"don,omitempty"`     // lien de don (Ko-fi, PayPal…)
 	Editeur    string `json:"editeur,omitempty"` // mentions légales
 	Contact    string `json:"contact,omitempty"` // mentions légales
+}
+
+// validDonURL : un lien https simple vers une page de dons (Ko-fi, PayPal.me, Liberapay, Buy Me a Coffee…).
+func validDonURL(u string) bool {
+	if len(u) > 200 || !httpsURL(u) || strings.ContainsAny(u, " \"'<>\\") {
+		return false
+	}
+	p, err := url.Parse(u)
+	return err == nil && p.Host != "" && p.User == nil
 }
 
 var (
@@ -490,6 +501,11 @@ func (s *Server) adminPutGithub(w http.ResponseWriter, r *http.Request) {
 	in.Stats = strings.TrimSuffix(in.Stats, ".goatcounter.com")
 	if in.Stats != "" && !reStatsCode.MatchString(in.Stats) {
 		fail(w, 400, "compte GoatCounter invalide (ex. instalyo)")
+		return
+	}
+	in.Don = strings.TrimSpace(in.Don)
+	if in.Don != "" && !validDonURL(in.Don) {
+		fail(w, 400, "lien de don invalide : une adresse https:// (ex. https://ko-fi.com/votrenom)")
 		return
 	}
 	in.GA = strings.ToUpper(strings.TrimSpace(in.GA))

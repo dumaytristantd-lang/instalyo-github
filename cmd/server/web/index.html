@@ -44,8 +44,8 @@ nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
 nav a:hover{background:var(--card)}
 nav a.cta{background:var(--ink);color:var(--bg)}
-nav a.lang{border:1px solid var(--line);font-weight:600}
-@media(max-width:700px){nav a.lang{display:inline-block}}
+nav select.lang{border:1px solid var(--line);font:600 14px Inter,sans-serif;background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;cursor:pointer}
+@media(max-width:700px){nav select.lang{display:inline-block}}
 @media(max-width:700px){nav a:not(.cta):not(.lang){display:none}}
 </style>
 <header><div class="wrap">
@@ -54,7 +54,7 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
     <a data-i18n="nav1" href="#logiciels">Logiciels</a>
     <a href="#packs">Packs</a>
     <a data-i18n="nav3" href="#fonctionnement">Comment ça marche</a>
-    <a class="lang" id="langBtn" href="?lang=en" hreflang="en" lang="en">EN</a>
+    <select class="lang" id="langSel" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option></select>
     <a data-i18n="nav4" class="cta" href="#demande">Proposer un logiciel</a>
   </nav>
 </div></header>
@@ -118,6 +118,32 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
   <h2 data-i18n="packsT">Packs prêts à l'emploi</h2>
   <p data-i18n="packsP" class="sub">Un clic pour cocher un ensemble de logiciels. Vous pouvez ensuite en ajouter ou en retirer.</p>
   <div class="packs" id="packList"></div>
+</div></section>
+
+<style>
+#maj .card{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card);padding:24px}
+#maj h2{font-size:clamp(24px,3vw,32px)}#maj p{margin:8px 0 0;color:var(--soft);max-width:40em}
+#pro{border-top:1px solid var(--line)}#pro ul{margin:0 0 20px;padding-left:20px;max-width:44em}#pro li{margin:6px 0}
+.badge{display:inline-block;font-size:13px;font-weight:700;background:var(--accent);color:var(--onMint);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0;cursor:pointer}.chk input{margin-top:3px}
+#proBox summary{cursor:pointer;font-weight:600}
+.proapps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.proapps label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;font-size:13px;cursor:pointer;background:var(--bg)}
+.desk{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:linear-gradient(135deg,#1e3a5f,#3b6b8f);border-radius:10px;padding:6px;margin:8px 0;user-select:none}
+.desk .cell{aspect-ratio:1/1;border-radius:6px;display:flex;align-items:center;justify-content:center;min-width:0}
+.desk .cell.over{background:rgba(255,255,255,.25)}
+.desk .tile{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;cursor:grab;color:#fff;font-size:10px;line-height:1.1;text-align:center;text-shadow:0 1px 2px #000;padding:2px;border-radius:6px}
+.desk .tile.sel{background:rgba(255,255,255,.3)}
+.desk .tile span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desk .av{width:26px;height:26px;border-radius:6px;font-size:10px}
+#donLink{font-weight:600}
+</style>
+<section class="sec" id="maj"><div class="wrap">
+  <div class="card">
+    <div><h2 data-i18n="updT">Déjà équipé ? Mettez tout à jour</h2>
+    <p data-i18n="updP">Un petit fichier met à jour d'un coup tous les logiciels installés sur votre PC, même ceux qui ne viennent pas d'Instalyo. Relancez-le quand vous voulez.</p></div>
+    <button data-i18n="updBtn" class="btn mint" id="updAll" type="button">Télécharger « Tout mettre à jour »</button>
+  </div>
 </div></section>
 
 <style>
@@ -201,6 +227,13 @@ nav a.lang{border:1px solid var(--line);font-weight:600}
       <ol data-i18n="ssL"><li>Cliquez sur <b>Informations complémentaires</b>.</li><li>Puis sur <b>Exécuter quand même</b>.</li></ol></div>
     <div data-i18n="ssImg" class="ss" aria-hidden="true"><strong>Windows a protégé votre ordinateur</strong>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.<br><u>Informations complémentaires</u><br><span>Exécuter quand même</span></div>
   </div>
+</div></section>
+
+<section class="sec" id="pro"><div class="wrap">
+  <h2><span data-i18n="proT">Mode Pro</span><span class="badge" data-i18n="free">gratuit</span></h2>
+  <p data-i18n="proP" class="sub">Pour les écoles, associations et entreprises : un seul installateur pour tous vos PC, avec les icônes du bureau que vous choisissez, placées où vous voulez.</p>
+  <ul data-i18n="proL"><li>Le même fichier sur 1 ou 100 PC : chacun reçoit les mêmes logiciels, toujours en dernière version.</li><li>Choisissez quelles icônes apparaissent sur le bureau, et placez-les sur une grille.</li><li>Les raccourcis ajoutés par les installations, mais pas voulus, sont retirés.</li><li>Gratuit, sans compte ni limite.</li></ul>
+  <button data-i18n="proBtn" class="btn mint" id="proGo" type="button">Préparer un installateur Pro</button>
 </div></section>
 
 <div class="wrap adwrap" id="ad2" hidden></div>
@@ -314,6 +347,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </style>
 <footer><div class="wrap">
   <span><b class="brand" style="font-size:16px" id="footName">instalyo</b> · <span data-i18n="tag">installez vos logiciels Windows en une fois</span></span>
+  <a id="donLink" href="#" target="_blank" rel="noopener" hidden data-i18n="don">☕ Soutenir Instalyo</a>
   <span data-i18n="marks">Les marques citées appartiennent à leurs propriétaires respectifs.</span>
 </div></footer>
 
@@ -338,6 +372,16 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <label class="mode"><input type="radio" name="mode" id="mWinget" value="winget"><span data-i18n="m3"><b>winget uniquement</b><span>Le gestionnaire intégré à Windows 10 et 11.</span></span></label>
     </div>
     <p class="warn" id="modeWarn"></p>
+    <details id="proBox" style="margin-top:12px"><summary data-i18n="proSum">Mode Pro : icônes du bureau (facultatif)</summary>
+      <label class="chk"><input type="checkbox" id="proOn"><span data-i18n="proOn">Choisir les icônes du bureau</span></label>
+      <div id="proBody" hidden>
+        <p class="warn" data-i18n="proHelp">Cochez les logiciels qui doivent avoir une icône sur le bureau, puis glissez les icônes sur la grille (ou touchez une icône, puis une case). Les icônes déjà présentes sur le bureau ne sont pas touchées.</p>
+        <div class="proapps" id="proApps"></div>
+        <label class="chk"><input type="checkbox" id="proPlace" checked><span data-i18n="proPlace">Placer les icônes aux endroits choisis</span></label>
+        <div class="desk" id="desk" aria-label="Bureau"></div>
+        <label class="chk"><input type="checkbox" id="proClean"><span data-i18n="proClean">Retirer aussi les autres raccourcis ajoutés pendant l'installation</span></label>
+      </div>
+    </details>
     <button data-i18n="exe" class="btn mint" id="getExe" type="button" style="margin-top:10px;width:100%">Télécharger l'installateur .exe</button>
   </section>
   <section>
@@ -357,6 +401,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <h3 id="dlgT">Votre installateur est prêt</h3>
   <p id="dlgP"></p>
   <ol id="dlgSteps"></ol>
+  <p id="dlgDon" hidden style="font-size:14px"><span data-i18n="donP">Instalyo vous a été utile ? Vous pouvez soutenir le projet :</span> <a id="dlgDonA" href="#" target="_blank" rel="noopener" data-i18n="don">☕ Soutenir Instalyo</a></p>
   <button data-i18n="close" class="btn" id="dlgClose" type="button">Fermer</button>
 </div></div>
 

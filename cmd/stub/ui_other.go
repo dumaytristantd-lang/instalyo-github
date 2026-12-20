@@ -9,11 +9,11 @@ import (
 	"os/exec"
 )
 
-func hideWindow(cmd *exec.Cmd) {}
-func fatal(title, text string) { fmt.Println(title + " : " + text) }
-func isAdmin() bool            { return false }
-func relaunchElevated() bool   { return false }
-func openURL(u string)         { fmt.Println("  (ouverture de", u+")") }
+func hideWindow(cmd *exec.Cmd)                               {}
+func fatal(title, text string)                               { fmt.Println(title + " : " + text) }
+func isAdmin() bool                                          { return false }
+func relaunchElevated(args string) (bool, func(uint32) bool) { return false, nil }
+func openURL(u string)                                       { fmt.Println("  (ouverture de", u+")") }
 
 type consoleUI struct {
 	apps []App
@@ -24,6 +24,7 @@ func newUI() UI { return &consoleUI{done: make(chan struct{})} }
 
 func (c *consoleUI) Start(t, s string, apps []App) { c.apps = apps; fmt.Println(t, "·", s) }
 func (c *consoleUI) Step(t string)                 { fmt.Println("»", t) }
+func (c *consoleUI) SetApps(apps []App)            { c.apps = apps }
 func (c *consoleUI) Item(i int, st Status, t string) {
 	fmt.Printf("  [%d] %s : %s\n", i+1, c.apps[i].Name, t)
 }

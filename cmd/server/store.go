@@ -215,36 +215,42 @@ func (s *Store) rebuildDataJS() {
 	// Neutralise toute séquence qui pourrait sortir du contexte JavaScript.
 	r := strings.NewReplacer("<", `\u003c`, ">", `\u003e`, "&", `\u0026`, "\u2028", `\u2028`, "\u2029", `\u2029`)
 	js := "window.INSTALYO_DATA=" + r.Replace(string(b)) + ";"
-	// traductions anglaises facultatives (i18n-en.json) : uniquement des textes, longueur bornée
-	if raw, err := os.ReadFile(s.path("i18n-en.json")); err == nil && len(raw) < 512<<10 {
-		var en struct {
-			Apps       map[string]string `json:"apps"`
-			Categories map[string]string `json:"categories"`
-			Packs      map[string]struct {
-				Name string `json:"name"`
-				Desc string `json:"desc"`
-			} `json:"packs"`
+	// traductions facultatives (i18n-en.json, i18n-es.json, i18n-de.json) : uniquement des textes, longueur bornée
+	all := map[string]enData{}
+	for _, l := range []string{"en", "es", "de"} {
+		raw, err := os.ReadFile(s.path("i18n-" + l + ".json"))
+		if err != nil || len(raw) >= 512<<10 {
+			continue
 		}
-		if json.Unmarshal(raw, &en) == nil {
-			clip := func(v string, n int) string {
-				if r := []rune(v); len(r) > n {
-					return string(r[:n])
-				}
-				return v
-			}
-			for k, v := range en.Apps {
-				en.Apps[k] = clip(v, 200)
-			}
-			for k, v := range en.Categories {
-				en.Categories[k] = clip(v, 60)
-			}
-			for k, v := range en.Packs {
-				v.Name, v.Desc = clip(v.Name, 60), clip(v.Desc, 200)
-				en.Packs[k] = v
-			}
-			eb, _ := json.Marshal(en)
-			js += "\nwindow.INSTALYO_EN=" + r.Replace(string(eb)) + ";"
+		var t enData
+		if json.Unmarshal(raw, &t) != nil {
+			continue
 		}
+		clip := func(v string, n int) string {
+			if r := []rune(v); len(r) > n {
+				return string(r[:n])
+			}
+			return v
+		}
+		for k, v := range t.Apps {
+			t.Apps[k] = clip(v, 200)
+		}
+		for k, v := range t.Categories {
+			t.Categories[k] = clip(v, 60)
+		}
+		for k, v := range t.Packs {
+			v.Name, v.Desc = clip(v.Name, 60), clip(v.Desc, 200)
+			t.Packs[k] = v
+		}
+		all[l] = t
+	}
+	if en, ok := all["en"]; ok {
+		eb, _ := json.Marshal(en)
+		js += "\nwindow.INSTALYO_EN=" + r.Replace(string(eb)) + ";"
+	}
+	if len(all) > 0 {
+		ib, _ := json.Marshal(all)
+		js += "\nwindow.INSTALYO_I18N=" + r.Replace(string(ib)) + ";"
 	}
 	s.dataJS = []byte(js)
 }

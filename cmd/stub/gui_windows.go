@@ -58,6 +58,9 @@ var (
 	pReleaseDC            = user32.NewProc("ReleaseDC")
 	pSetForegroundWindow  = user32.NewProc("SetForegroundWindow")
 	pCreateFontW          = gdi32.NewProc("CreateFontW")
+	pShellExecuteExW      = shell32.NewProc("ShellExecuteExW")
+	pWaitForSingleObject  = kernel32.NewProc("WaitForSingleObject")
+	pCloseHandle          = kernel32.NewProc("CloseHandle")
 	pCreateSolidBrush     = gdi32.NewProc("CreateSolidBrush")
 	pSetBkColor           = gdi32.NewProc("SetBkColor")
 	pSetTextColor         = gdi32.NewProc("SetTextColor")
@@ -116,6 +119,7 @@ const (
 	lvmInsertColW    = lvmFirst + 97
 	lvmSetItemW      = lvmFirst + 76
 	lvmSetItemTextW  = lvmFirst + 116
+	lvmDeleteAll     = lvmFirst + 9
 	lvifText         = 0x1
 	lvifImage        = 0x2
 	lvcfWidth        = 0x2
@@ -239,14 +243,45 @@ func isAdmin() bool {
 }
 
 // Relance le programme avec les droits administrateur (une seule demande Windows).
-func relaunchElevated() bool {
+// wait permet d'attendre la copie administrateur (pour placer les icônes sans droits élevés).
+func relaunchElevated(args string) (ok bool, wait func(ms uint32) bool) {
 	exe, err := os.Executable()
 	if err != nil {
-		return false
+		return false, nil
 	}
-	r, _, _ := pShellExecuteW.Call(0, uintptr(unsafe.Pointer(w16("runas"))), uintptr(unsafe.Pointer(w16(exe))),
-		uintptr(unsafe.Pointer(w16("--elevated"))), uintptr(unsafe.Pointer(w16(filepath.Dir(exe)))), 1)
-	return r > 32
+	type shellExecuteInfo struct {
+		cbSize       uint32
+		fMask        uint32
+		hwnd         uintptr
+		lpVerb       *uint16
+		lpFile       *uint16
+		lpParameters *uint16
+		lpDirectory  *uint16
+		nShow        int32
+		hInstApp     uintptr
+		lpIDList     uintptr
+		lpClass      *uint16
+		hkeyClass    uintptr
+		dwHotKey     uint32
+		hIcon        uintptr
+		hProcess     uintptr
+	}
+	sei := shellExecuteInfo{fMask: 0x40 /* SEE_MASK_NOCLOSEPROCESS */, lpVerb: w16("runas"), lpFile: w16(exe),
+		lpParameters: w16(args), lpDirectory: w16(filepath.Dir(exe)), nShow: 1}
+	sei.cbSize = uint32(unsafe.Sizeof(sei))
+	r, _, _ := pShellExecuteExW.Call(uintptr(unsafe.Pointer(&sei)))
+	if r == 0 {
+		return false, nil
+	}
+	h := sei.hProcess
+	if h == 0 {
+		return true, nil
+	}
+	// wait : attend au plus ms millisecondes ; true quand la copie administrateur est terminée.
+	return true, func(ms uint32) bool {
+		r, _, _ := pWaitForSingleObject.Call(h, uintptr(ms))
+		return r == 0 // WAIT_OBJECT_0
+	}
 }
 
 func openURL(u string) {
@@ -527,9 +562,25 @@ func (u *winUI) create(title, subtitle string, apps []App) {
 		col := lvColumn{mask: lvcfText | lvcfWidth, cx: u.s(c.w), pszText: w16(c.t)}
 		u.send(u.list, lvmInsertColW, uintptr(i), uintptr(unsafe.Pointer(&col)))
 	}
+	u.fill(apps)
+
+	u.summary = u.child("STATIC", tr("Vous pouvez continuer à utiliser votre PC pendant l'installation.", "You can keep using your PC during the installation."), ssLeft, 0, 24, 442, 380, 60, 0)
+	u.button = u.child("BUTTON", tr("Annuler", "Cancel"), bsPush|wsTabStop, 0, 416, 446, 120, 34, idButton)
+
+	pShowWindow.Call(u.hwnd, 1)
+	pUpdateWindow.Call(u.hwnd)
+	pSetForegroundWindow.Call(u.hwnd)
+}
+
+// fill remplit la liste : logo, nom et état « En attente » de chaque logiciel.
+func (u *winUI) fill(apps []App) {
+	u.apps = apps
+	u.send(u.list, lvmDeleteAll, 0, 0)
+	u.send(u.prog, pbmSetRange32, 0, uintptr(len(apps)))
+	u.send(u.prog, pbmSetPos, 0, 0)
 	// logos : liste d'images 32 bits (taille 28 px adaptée à l'écran)
 	sz := int(u.s(28))
-	himl, _, _ := pImageListCreate.Call(uintptr(sz), uintptr(sz), 0x20 /*ILC_COLOR32*/, uintptr(len(apps)), 4)
+	himl, _, _ := pImageListCreate.Call(uintptr(sz), uintptr(sz), 0x20 /*ILC_COLOR32*/, uintptr(len(apps)+1), 4)
 	for _, a := range apps {
 		hbm := u.iconBitmap(a, sz)
 		pImageListAdd.Call(himl, hbm, 0)
@@ -541,13 +592,13 @@ func (u *winUI) create(title, subtitle string, apps []App) {
 		u.send(u.list, lvmInsertItemW, 0, uintptr(unsafe.Pointer(&it)))
 		u.setStatus(i, tr("En attente", "Waiting"))
 	}
+}
 
-	u.summary = u.child("STATIC", tr("Vous pouvez continuer à utiliser votre PC pendant l'installation.", "You can keep using your PC during the installation."), ssLeft, 0, 24, 442, 380, 60, 0)
-	u.button = u.child("BUTTON", tr("Annuler", "Cancel"), bsPush|wsTabStop, 0, 416, 446, 120, 34, idButton)
-
-	pShowWindow.Call(u.hwnd, 1)
-	pUpdateWindow.Call(u.hwnd)
-	pSetForegroundWindow.Call(u.hwnd)
+// SetApps remplace la liste (mode « tout mettre à jour » : connue seulement après la recherche).
+func (u *winUI) SetApps(apps []App) {
+	done := make(chan struct{})
+	u.post(func() { u.fill(apps); close(done) })
+	<-done
 }
 
 func (u *winUI) setStatus(i int, text string) {
@@ -580,6 +631,12 @@ func (u *winUI) Finish(summary string, ok bool) {
 		step := tr("Installation terminée", "Installation complete")
 		if !ok {
 			step = tr("Installation terminée, avec des points à vérifier", "Installation complete, with items to check")
+		}
+		if upgradeMode {
+			step = tr("Mise à jour terminée", "Update complete")
+			if !ok {
+				step = tr("Mise à jour terminée, avec des points à vérifier", "Update complete, with items to check")
+			}
 		}
 		pSetWindowTextW.Call(u.step, uintptr(unsafe.Pointer(w16(step))))
 		pSetWindowTextW.Call(u.summary, uintptr(unsafe.Pointer(w16(summary))))

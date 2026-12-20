@@ -1,15 +1,18 @@
 package main
 
-// Pages fixes pour les moteurs de recherche (site statique), en français et en anglais :
+// Pages fixes pour les moteurs de recherche (site statique), en français, anglais, espagnol et allemand :
 //   logiciel/<nom>/  et en/app/<nom>/     une page par logiciel   (« Installer VLC sur Windows »)
 //   pack/<nom>/      et en/pack/<nom>/    une page par pack
 //   logiciels/       et en/apps/          la liste complète
-//   mentions-legales/, confidentialite/, en/legal/, en/privacy/
+//   alternative/<nom>/ et en/alternative/<nom>/  « alternatives gratuites à Photoshop »…
+//   es/… et de/…                          les mêmes pages en espagnol et en allemand
+//   mentions-legales/, confidentialite/, conditions/, en/legal/, en/privacy/, en/terms/
 //   sitemap.xml      si l'adresse publique du site est connue
 // Ces pages n'ont aucun script : chaque bouton renvoie vers l'accueil avec ?l=…, qui coche les logiciels.
 
 import (
 	"bytes"
+	"fmt"
 	"html/template"
 	"net/url"
 	"os"
@@ -54,14 +57,34 @@ func appKey(a App) string {
 
 // Réglages facultatifs des pages fixes.
 type seoOpts struct {
-	Stats   string // compte GoatCounter (statistiques sans cookies)
-	GA      string // Google Analytics 4 (cookies, après accord)
-	Editor  string // éditeur du site (mentions légales)
-	Contact string // adresse de contact
-	Form    bool   // formulaire de demandes actif (Formspree)
-	Ads     bool   // publicité active
-	EN      enData
+	Stats   string            // compte GoatCounter (statistiques sans cookies)
+	GA      string            // Google Analytics 4 (cookies, après accord)
+	Editor  string            // éditeur du site (mentions légales)
+	Contact string            // adresse de contact
+	Form    bool              // formulaire de demandes actif (Formspree)
+	Ads     bool              // publicité active
+	Don     string            // lien de don (Ko-fi, PayPal…), facultatif
+	I18N    map[string]enData // traductions : en, es, de
+	Alts    []altEntry        // alternatives gratuites aux logiciels payants
 }
+
+// altEntry : une page « alternatives gratuites à … » (data/alternatives.json).
+type altEntry struct {
+	Slug string            `json:"slug"`
+	Name string            `json:"name"`
+	Apps []string          `json:"apps"`
+	Lead map[string]string `json:"lead"`
+}
+
+type seoAlt struct {
+	Name, Slug, Lead, InstallURL string
+	Items                        []*seoApp
+	keys                         []string
+}
+
+type altLink struct{ Lang, Href, Label string }
+
+var reSlug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
 type enData struct {
 	Apps       map[string]string `json:"apps"`
@@ -96,55 +119,134 @@ type seoCat struct {
 }
 
 type seoPage struct {
-	Lang, Title, Desc, Canonical, Alt, AltLang, Root, Home, OG string
-	Accent, Dark, SiteName, Updated, Stats, GA                 string
-	T                                                          map[string]string
-	App                                                        *seoApp
-	Pack                                                       *seoPack
-	Cats                                                       []seoCat
-	Packs                                                      []*seoPack
-	Count                                                      int
-	Opt                                                        seoOpts
+	Lang, Title, Desc, Canonical, XDefault, Root, Home, OG string
+	Accent, Dark, SiteName, Updated, Stats, GA             string
+	T                                                      map[string]string
+	App                                                    *seoApp
+	Pack                                                   *seoPack
+	Alt                                                    *seoAlt
+	AltList                                                []*seoAlt
+	Alts                                                   []altLink
+	Cats                                                   []seoCat
+	Packs                                                  []*seoPack
+	Count                                                  int
+	Opt                                                    seoOpts
 }
 
 // Textes des pages, par langue.
 var seoText = map[string]map[string]string{
 	"fr": {
+		"packH1": "Pack %s : %d logiciels à installer d'un coup", "packBtn": "Installer le pack %s",
 		"allApps": "Tous les logiciels", "cookies": "Gérer les cookies", "choose": "Choisir mes logiciels", "home": "Accueil", "apps": "Logiciels",
-		"install": "Installer", "onWin": "sur Windows", "with": "avec", "official": "Site officiel ↗", "category": "Catégorie",
+		"appH": "Installer %s sur Windows", "appBtn": "Installer %s avec %s", "howH": "Comment installer %s",
+		"official": "Site officiel ↗", "category": "Catégorie",
 		"lastVer": "Dernière version repérée", "checked": "vérifiée le", "system": "Système", "price": "Prix", "free": "Instalyo est gratuit",
-		"how": "Comment installer", "step1": "est déjà coché.", "step2": "Ajoutez d'autres logiciels si vous le souhaitez, puis cliquez sur « Créer mon installateur ».",
+		"step1": "est déjà coché.", "step2": "Ajoutez d'autres logiciels si vous le souhaitez, puis cliquez sur « Créer mon installateur ».",
 		"step3": "Lancez le fichier téléchargé : il installe ou met à jour", "step3b": "vers la dernière version stable. Gardez-le : relancé plus tard, il remet tout à jour.",
 		"cli": "Ou en ligne de commande", "wg": "Avec winget (inclus dans Windows) :", "ch": "Avec Chocolatey :", "related": "Souvent installés avec",
 		"lead2": "Téléchargez %s dans sa dernière version stable, depuis la source officielle, seul ou avec vos autres logiciels en un seul installateur.",
 		"packs": "Packs", "pack": "Pack", "packH": "logiciels à installer d'un coup", "packLead": "Installez tous ces logiciels Windows en une seule fois, chacun dans sa dernière version stable.",
-		"packBtn": "Installer le pack", "packIn": "Ce que contient le pack", "packMore": "Vous pourrez ajouter ou retirer des logiciels avant de créer votre installateur.",
+		"packIn": "Ce que contient le pack", "packMore": "Vous pourrez ajouter ou retirer des logiciels avant de créer votre installateur.",
 		"otherPacks": "Autres packs", "nApps": "logiciels", "readyPacks": "Packs prêts à l'emploi",
 		"listH": "Les %d logiciels Windows à installer en une fois", "listLead": "Tout le catalogue %s, par catégorie. Chaque logiciel s'installe dans sa dernière version stable, depuis la source officielle.",
 		"foot":  "installez vos logiciels Windows en une fois, en dernière version stable, depuis les sources officielles. Les marques citées appartiennent à leurs propriétaires respectifs.",
-		"legal": "Mentions légales", "privacy": "Confidentialité", "terms": "Conditions d'utilisation", "other": "English",
+		"legal": "Mentions légales", "privacy": "Confidentialité", "terms": "Conditions d'utilisation",
+		"appTitle": "Installer %s sur Windows (dernière version) – %s", "appDesc": "Installez %s sur Windows 10 et 11 en dernière version stable, depuis la source officielle. %s.",
+		"packTitle": "Pack %s : %d logiciels Windows à installer d'un coup – %s",
+		"listTitle": "Les %d logiciels Windows à installer en une fois – %s", "listDesc": "Tout le catalogue : navigateurs, messagerie, musique, bureautique, développement, jeux… Chaque logiciel s'installe en dernière version stable.",
+		"alts": "Alternatives", "altTitle": "Alternatives gratuites à %s pour Windows – %s", "altH": "Alternatives gratuites à %s",
+		"altBtn": "Installer ces %d logiciels en une fois", "altIn": "Les alternatives gratuites", "altOther": "Autres alternatives gratuites",
+		"altMore":   "Chaque logiciel est gratuit et s'installe dans sa dernière version stable, depuis sa source officielle. Vous pourrez en retirer avant de créer votre installateur.",
+		"altsTitle": "Alternatives gratuites aux logiciels payants – %s", "altsH": "Alternatives gratuites aux logiciels payants",
+		"altsLead": "Remplacez les logiciels payants par des équivalents gratuits, et installez-les tous d'un coup.",
+		"don":      "Soutenir Instalyo", "legalEN": "",
 	},
 	"en": {
+		"packH1": "%s pack: %d apps to install in one go", "packBtn": "Install the %s pack",
 		"allApps": "All apps", "cookies": "Cookie settings", "choose": "Choose my apps", "home": "Home", "apps": "Apps",
-		"install": "Install", "onWin": "on Windows", "with": "with", "official": "Official site ↗", "category": "Category",
+		"appH": "Install %s on Windows", "appBtn": "Install %s with %s", "howH": "How to install %s",
+		"official": "Official site ↗", "category": "Category",
 		"lastVer": "Latest version seen", "checked": "checked on", "system": "System", "price": "Price", "free": "Instalyo is free",
-		"how": "How to install", "step1": "is already checked.", "step2": "Add other apps if you like, then click “Create my installer”.",
+		"step1": "is already checked.", "step2": "Add other apps if you like, then click “Create my installer”.",
 		"step3": "Run the downloaded file: it installs or updates", "step3b": "to the latest stable version. Keep it: run it again later to update everything.",
 		"cli": "Or from the command line", "wg": "With winget (built into Windows):", "ch": "With Chocolatey:", "related": "Often installed with",
 		"lead2": "Download %s in its latest stable version, from the official source, on its own or together with your other apps in a single installer.",
 		"packs": "Packs", "pack": "Pack", "packH": "apps to install in one go", "packLead": "Install all these Windows apps at once, each in its latest stable version.",
-		"packBtn": "Install the pack", "packIn": "What's in the pack", "packMore": "You can add or remove apps before creating your installer.",
+		"packIn": "What's in the pack", "packMore": "You can add or remove apps before creating your installer.",
 		"otherPacks": "Other packs", "nApps": "apps", "readyPacks": "Ready-made packs",
 		"listH": "%d Windows apps to install in one go", "listLead": "The whole %s catalog, by category. Every app installs in its latest stable version, from the official source.",
 		"foot":  "install your Windows apps in one go, in their latest stable version, from official sources. Trademarks belong to their respective owners.",
-		"legal": "Legal notice", "privacy": "Privacy", "terms": "Terms of use", "other": "Français",
+		"legal": "Legal notice", "privacy": "Privacy", "terms": "Terms of use",
+		"appTitle": "Install %s on Windows (latest version) – %s", "appDesc": "Install %s on Windows 10 and 11 in its latest stable version, from the official source. %s.",
+		"packTitle": "%s pack: %d Windows apps to install in one go – %s",
+		"listTitle": "%d Windows apps to install in one go – %s", "listDesc": "The whole catalog: browsers, messaging, music, office, development, games… Every app installs in its latest stable version.",
+		"alts": "Alternatives", "altTitle": "Free alternatives to %s for Windows – %s", "altH": "Free alternatives to %s",
+		"altBtn": "Install these %d apps in one go", "altIn": "The free alternatives", "altOther": "Other free alternatives",
+		"altMore":   "Every app is free and installs in its latest stable version, from its official source. You can remove some before creating your installer.",
+		"altsTitle": "Free alternatives to paid software – %s", "altsH": "Free alternatives to paid software",
+		"altsLead": "Replace paid software with free equivalents, and install them all in one go.",
+		"don":      "Support Instalyo", "legalEN": "",
+	},
+	"es": {
+		"packH1": "Pack %s: %d programas para instalar de una vez", "packBtn": "Instalar el pack %s",
+		"allApps": "Todos los programas", "cookies": "Configurar cookies", "choose": "Elegir mis programas", "home": "Inicio", "apps": "Programas",
+		"appH": "Instalar %s en Windows", "appBtn": "Instalar %s con %s", "howH": "Cómo instalar %s",
+		"official": "Sitio oficial ↗", "category": "Categoría",
+		"lastVer": "Última versión detectada", "checked": "comprobada el", "system": "Sistema", "price": "Precio", "free": "Instalyo es gratis",
+		"step1": "ya está marcado.", "step2": "Añade otros programas si quieres y haz clic en «Crear mi instalador».",
+		"step3": "Ejecuta el archivo descargado: instala o actualiza", "step3b": "a la última versión estable. Guárdalo: si lo ejecutas más tarde, lo actualiza todo.",
+		"cli": "O desde la línea de comandos", "wg": "Con winget (incluido en Windows):", "ch": "Con Chocolatey:", "related": "Se instala a menudo con",
+		"lead2": "Descarga %s en su última versión estable, desde la fuente oficial, solo o junto con tus otros programas en un único instalador.",
+		"packs": "Packs", "pack": "Pack", "packH": "programas para instalar de una vez", "packLead": "Instala todos estos programas de Windows de una vez, cada uno en su última versión estable.",
+		"packIn": "Qué contiene el pack", "packMore": "Podrás añadir o quitar programas antes de crear tu instalador.",
+		"otherPacks": "Otros packs", "nApps": "programas", "readyPacks": "Packs listos para usar",
+		"listH": "Los %d programas de Windows para instalar de una vez", "listLead": "Todo el catálogo de %s, por categoría. Cada programa se instala en su última versión estable, desde la fuente oficial.",
+		"foot":  "instala tus programas de Windows de una vez, en su última versión estable, desde las fuentes oficiales. Las marcas citadas pertenecen a sus respectivos propietarios.",
+		"legal": "Aviso legal (en inglés)", "privacy": "Privacidad (en inglés)", "terms": "Condiciones de uso (en inglés)",
+		"appTitle": "Instalar %s en Windows (última versión) – %s", "appDesc": "Instala %s en Windows 10 y 11 en su última versión estable, desde la fuente oficial. %s.",
+		"packTitle": "Pack %s: %d programas de Windows para instalar de una vez – %s",
+		"listTitle": "Los %d programas de Windows para instalar de una vez – %s", "listDesc": "Todo el catálogo: navegadores, mensajería, música, ofimática, desarrollo, juegos… Cada programa se instala en su última versión estable.",
+		"alts": "Alternativas", "altTitle": "Alternativas gratuitas a %s para Windows – %s", "altH": "Alternativas gratuitas a %s",
+		"altBtn": "Instalar estos %d programas de una vez", "altIn": "Las alternativas gratuitas", "altOther": "Otras alternativas gratuitas",
+		"altMore":   "Cada programa es gratuito y se instala en su última versión estable, desde su fuente oficial. Podrás quitar algunos antes de crear tu instalador.",
+		"altsTitle": "Alternativas gratuitas a los programas de pago – %s", "altsH": "Alternativas gratuitas a los programas de pago",
+		"altsLead": "Sustituye los programas de pago por equivalentes gratuitos e instálalos todos de una vez.",
+		"don":      "Apoyar Instalyo", "legalEN": "1",
+	},
+	"de": {
+		"packH1": "Paket %s: %d Programme auf einmal installieren", "packBtn": "Paket %s installieren",
+		"allApps": "Alle Programme", "cookies": "Cookie-Einstellungen", "choose": "Meine Programme wählen", "home": "Startseite", "apps": "Programme",
+		"appH": "%s unter Windows installieren", "appBtn": "%s mit %s installieren", "howH": "So installieren Sie %s",
+		"official": "Offizielle Website ↗", "category": "Kategorie",
+		"lastVer": "Zuletzt gesehene Version", "checked": "geprüft am", "system": "System", "price": "Preis", "free": "Instalyo ist kostenlos",
+		"step1": "ist bereits ausgewählt.", "step2": "Fügen Sie bei Bedarf weitere Programme hinzu und klicken Sie dann auf „Mein Installationsprogramm erstellen“.",
+		"step3": "Starten Sie die heruntergeladene Datei: Sie installiert oder aktualisiert", "step3b": "auf die neueste stabile Version. Behalten Sie sie: Später erneut gestartet, aktualisiert sie alles.",
+		"cli": "Oder über die Befehlszeile", "wg": "Mit winget (in Windows enthalten):", "ch": "Mit Chocolatey:", "related": "Oft zusammen installiert mit",
+		"lead2": "Laden Sie %s in der neuesten stabilen Version von der offiziellen Quelle herunter, allein oder zusammen mit Ihren anderen Programmen in einem einzigen Installationsprogramm.",
+		"packs": "Pakete", "pack": "Paket", "packH": "Programme auf einmal installieren", "packLead": "Installieren Sie alle diese Windows-Programme auf einmal, jedes in der neuesten stabilen Version.",
+		"packIn": "Was das Paket enthält", "packMore": "Sie können vor dem Erstellen Ihres Installationsprogramms Programme hinzufügen oder entfernen.",
+		"otherPacks": "Weitere Pakete", "nApps": "Programme", "readyPacks": "Fertige Pakete",
+		"listH": "%d Windows-Programme auf einmal installieren", "listLead": "Der gesamte %s-Katalog, nach Kategorien. Jedes Programm wird in der neuesten stabilen Version von der offiziellen Quelle installiert.",
+		"foot":  "Windows-Programme auf einmal installieren, in der neuesten stabilen Version, aus offiziellen Quellen. Die genannten Marken gehören ihren jeweiligen Inhabern.",
+		"legal": "Impressum (auf Englisch)", "privacy": "Datenschutz (auf Englisch)", "terms": "Nutzungsbedingungen (auf Englisch)",
+		"appTitle": "%s unter Windows installieren (neueste Version) – %s", "appDesc": "Installieren Sie %s unter Windows 10 und 11 in der neuesten stabilen Version, von der offiziellen Quelle. %s.",
+		"packTitle": "Paket %s: %d Windows-Programme auf einmal installieren – %s",
+		"listTitle": "%d Windows-Programme auf einmal installieren – %s", "listDesc": "Der gesamte Katalog: Browser, Messenger, Musik, Büro, Entwicklung, Spiele… Jedes Programm wird in der neuesten stabilen Version installiert.",
+		"alts": "Alternativen", "altTitle": "Kostenlose Alternativen zu %s für Windows – %s", "altH": "Kostenlose Alternativen zu %s",
+		"altBtn": "Diese %d Programme auf einmal installieren", "altIn": "Die kostenlosen Alternativen", "altOther": "Weitere kostenlose Alternativen",
+		"altMore":   "Jedes Programm ist kostenlos und wird in der neuesten stabilen Version von seiner offiziellen Quelle installiert. Sie können vor dem Erstellen Ihres Installationsprogramms einige entfernen.",
+		"altsTitle": "Kostenlose Alternativen zu kostenpflichtiger Software – %s", "altsH": "Kostenlose Alternativen zu kostenpflichtiger Software",
+		"altsLead": "Ersetzen Sie kostenpflichtige Software durch kostenlose Gegenstücke und installieren Sie alle auf einmal.",
+		"don":      "Instalyo unterstützen", "legalEN": "1",
 	},
 }
 
-// chemins par langue
+// chemins par langue (les pages légales espagnoles et allemandes renvoient aux pages anglaises)
 var seoPath = map[string]map[string]string{
-	"fr": {"app": "logiciel/", "pack": "pack/", "list": "logiciels/", "legal": "mentions-legales/", "privacy": "confidentialite/", "terms": "conditions/"},
-	"en": {"app": "en/app/", "pack": "en/pack/", "list": "en/apps/", "legal": "en/legal/", "privacy": "en/privacy/", "terms": "en/terms/"},
+	"fr": {"app": "logiciel/", "pack": "pack/", "list": "logiciels/", "legal": "mentions-legales/", "privacy": "confidentialite/", "terms": "conditions/", "alt": "alternative/", "alts": "alternatives/"},
+	"en": {"app": "en/app/", "pack": "en/pack/", "list": "en/apps/", "legal": "en/legal/", "privacy": "en/privacy/", "terms": "en/terms/", "alt": "en/alternative/", "alts": "en/alternatives/"},
+	"es": {"app": "es/programa/", "pack": "es/pack/", "list": "es/programas/", "legal": "en/legal/", "privacy": "en/privacy/", "terms": "en/terms/", "alt": "es/alternativa/", "alts": "es/alternativas/"},
+	"de": {"app": "de/programm/", "pack": "de/paket/", "list": "de/programme/", "legal": "en/legal/", "privacy": "en/privacy/", "terms": "en/terms/", "alt": "de/alternative/", "alts": "de/alternativen/"},
 }
 
 const seoCSS = `:root{color-scheme:light dark;--a:{{.Accent}};--d:{{.Dark}};--bg:light-dark(#fff,var(--d));--ink:light-dark(var(--d),#f4f4f4);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e6e6e6,#262626);--card:light-dark(#fafafa,#141414)}
@@ -154,7 +256,7 @@ header{border-bottom:1px solid var(--line)}header .w{display:flex;align-items:ce
 .brand{font:700 20px "Space Grotesk",Inter,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}.brand i:after{content:"";width:12px;height:12px;border-radius:3px;background:var(--a)}
 header nav{margin-left:auto;display:flex;gap:6px}header nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500}
-header nav a.cta{background:var(--ink);color:var(--bg)}
+header nav a.cta{background:var(--ink);color:var(--bg)}header nav a.lg{font-size:13px;padding:8px 6px;color:var(--soft)}@media(max-width:640px){header nav .hide-s,header nav a.lg{display:none}}
 main{padding:36px 0 64px}.crumb{font-size:14px;color:var(--soft);margin-bottom:18px}.crumb a{color:var(--soft)}
 h1{font:700 clamp(30px,4.4vw,46px)/1.08 "Space Grotesk",Inter,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 h2{font:700 24px/1.2 "Space Grotesk",Inter,sans-serif;margin:40px 0 14px}
@@ -184,7 +286,7 @@ const seoHead = `{{define "head"}}<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{.Title}}</title><meta name="description" content="{{.Desc}}">
 {{if .Canonical}}<link rel="canonical" href="{{.Canonical}}"><meta property="og:url" content="{{.Canonical}}">{{end}}
-{{if .Alt}}<link rel="alternate" hreflang="{{.AltLang}}" href="{{.Alt}}"><link rel="alternate" hreflang="{{.Lang}}" href="{{.Canonical}}">{{end}}
+{{range .Alts}}<link rel="alternate" hreflang="{{.Lang}}" href="{{.Href}}">{{end}}{{if .XDefault}}<link rel="alternate" hreflang="x-default" href="{{.XDefault}}">{{end}}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{{.SiteName}}"><meta property="og:title" content="{{.Title}}"><meta property="og:description" content="{{.Desc}}">
 {{if .OG}}<meta property="og:image" content="{{.OG}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{.OG}}">{{end}}
 <meta name="robots" content="index, follow"><link rel="icon" href="{{.Root}}favicon.svg" type="image/svg+xml">
@@ -192,26 +294,26 @@ const seoHead = `{{define "head"}}<!DOCTYPE html>
 ` + seoCSS + `</style>
 {{if .Stats}}<script data-goatcounter="https://{{.Stats}}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{{end}}
 {{if .GA}}<script src="{{.Root}}consent.js" data-ga="{{.GA}}" data-privacy="{{.Root}}{{index .T "privacyPath"}}" defer></script>{{end}}</head><body>
-<header><div class="w"><a class="brand" href="{{.Home}}"><i></i>{{.SiteName}}</a><nav><a href="{{.Root}}{{index .T "listPath"}}">{{index .T "allApps"}}</a>{{if .Alt}}<a href="{{.Alt}}" hreflang="{{.AltLang}}">{{index .T "other"}}</a>{{end}}<a class="cta" href="{{.Home}}">{{index .T "choose"}}</a></nav></div></header>
+<header><div class="w"><a class="brand" href="{{.Home}}"><i></i>{{.SiteName}}</a><nav><a href="{{.Root}}{{index .T "listPath"}}">{{index .T "allApps"}}</a><a class="hide-s" href="{{.Root}}{{index .T "altsPath"}}">{{index .T "alts"}}</a>{{range .Alts}}{{if ne .Lang $.Lang}}<a class="lg" href="{{.Href}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{.Label}}</a>{{end}}{{end}}<a class="cta" href="{{.Home}}">{{index .T "choose"}}</a></nav></div></header>
 <main><div class="w">{{end}}
 {{define "foot"}}</div></main>
-<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a> · <a href="{{.Root}}{{index .T "termsPath"}}">{{index .T "terms"}}</a>{{if .GA}} · <a href="#" data-cookies>{{index .T "cookies"}}</a>{{end}}</div></footer>
+<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a> · <a href="{{.Root}}{{index .T "termsPath"}}">{{index .T "terms"}}</a>{{if .GA}} · <a href="#" data-cookies>{{index .T "cookies"}}</a>{{end}}{{if .Opt.Don}} · <a href="{{.Opt.Don}}" rel="noopener" target="_blank">☕ {{index .T "don"}}</a>{{end}}</div></footer>
 </body></html>{{end}}
 {{define "av"}}<span class="av{{if .S}} s{{end}}" style="background:{{.A.Bg | safeCSS}}">{{if .A.IconRel}}<img src="{{.R}}{{.A.IconRel}}" alt="" loading="lazy">{{else}}{{.A.Initials}}{{end}}</span>{{end}}
 {{define "card"}}<a href="{{.R}}{{.P}}{{.A.Slug}}/">{{template "av" (dict "A" .A "S" true "R" .R)}}<span>{{.A.N}}<small>{{.A.D}}</small></span></a>{{end}}`
 
 const seoAppTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}{{$ap := index .T "appPath"}}{{with .App}}
 <p class="crumb"><a href="{{$.Home}}">{{index $t "home"}}</a> › <a href="{{$r}}{{index $t "listPath"}}">{{index $t "apps"}}</a> › {{.CatName}}</p>
-<div class="top">{{template "av" (dict "A" . "S" false "R" $r)}}<div><h1>{{index $t "install"}} {{.N}} {{index $t "onWin"}}</h1></div></div>
+<div class="top">{{template "av" (dict "A" . "S" false "R" $r)}}<div><h1>{{printf (index $t "appH") .N}}</h1></div></div>
 <p class="lead">{{.D}}. {{printf (index $t "lead2") .N}}</p>
-<div class="row"><a class="btn" href="{{.InstallURL}}">{{index $t "install"}} {{.N}} {{index $t "with"}} {{$.SiteName}}</a>{{if .U}}<a class="btn g" href="{{.U}}" rel="noopener nofollow">{{index $t "official"}}</a>{{end}}</div>
+<div class="row"><a class="btn" href="{{.InstallURL}}">{{printf (index $t "appBtn") .N $.SiteName}}</a>{{if .U}}<a class="btn g" href="{{.U}}" rel="noopener nofollow">{{index $t "official"}}</a>{{end}}</div>
 <div class="facts">
 <div><small>{{index $t "category"}}</small>{{.CatName}}</div>
 {{if .V}}<div><small>{{index $t "lastVer"}}</small>{{.V}}{{if $.Updated}} <small>{{index $t "checked"}} {{$.Updated}}</small>{{end}}</div>{{end}}
 <div><small>{{index $t "system"}}</small>Windows 10 &amp; 11</div>
 <div><small>{{index $t "price"}}</small>{{index $t "free"}}</div>
 </div>
-<h2>{{index $t "how"}} {{.N}}</h2>
+<h2>{{printf (index $t "howH") .N}}</h2>
 <ol class="st"><li>{{.N}} {{index $t "step1"}}</li><li>{{index $t "step2"}}</li><li>{{index $t "step3"}} {{.N}} {{index $t "step3b"}}</li></ol>
 {{if or .Winget .Choco}}<h2>{{index $t "cli"}}</h2>
 {{if .Winget}}<p style="margin:0">{{index $t "wg"}}</p><pre>{{.Winget}}</pre>{{end}}
@@ -222,9 +324,9 @@ const seoAppTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}{{$ap := inde
 
 const seoPackTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}{{$ap := index .T "appPath"}}{{with .Pack}}
 <p class="crumb"><a href="{{$.Home}}">{{index $t "home"}}</a> › {{index $t "packs"}} › {{.Name}}</p>
-<h1>{{index $t "pack"}} {{.Name}} : {{len .Items}} {{index $t "packH"}}</h1>
+<h1>{{printf (index $t "packH1") .Name (len .Items)}}</h1>
 <p class="lead">{{.Desc}} {{index $t "packLead"}}</p>
-<div class="row"><a class="btn" href="{{.InstallURL}}">{{index $t "packBtn"}} {{.Name}}</a></div>
+<div class="row"><a class="btn" href="{{.InstallURL}}">{{printf (index $t "packBtn") .Name}}</a></div>
 <h2>{{index $t "packIn"}}</h2>
 <div class="grid">{{range .Items}}{{template "card" (dict "A" . "R" $r "P" $ap)}}{{end}}</div>
 <p style="color:var(--soft);margin-top:18px">{{index $t "packMore"}}</p>
@@ -235,7 +337,25 @@ const seoListTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}{{$ap := ind
 <h1>{{printf (index $t "listH") .Count}}</h1>
 <p class="lead">{{printf (index $t "listLead") .SiteName}}</p>
 {{if .Packs}}<h2>{{index $t "readyPacks"}}</h2><div class="grid">{{range .Packs}}<a href="{{$r}}{{index $t "packPath"}}{{.Slug}}/"><span>{{.Name}}<small>{{len .Items}} {{index $t "nApps"}}</small></span></a>{{end}}</div>{{end}}
+{{if .AltList}}<h2>{{index $t "altsH"}}</h2><div class="grid">{{range .AltList}}<a href="{{$r}}{{index $t "altPath"}}{{.Slug}}/"><span>{{.Name}}<small>{{len .Items}} {{index $t "nApps"}}</small></span></a>{{end}}</div>{{end}}
 <div class="cats">{{range .Cats}}<h2>{{.Name}}</h2><div class="grid">{{range .Apps}}{{template "card" (dict "A" . "R" $r "P" $ap)}}{{end}}</div>{{end}}</div>
+{{template "foot" .}}`
+
+const seoAltTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}{{$ap := index .T "appPath"}}{{with .Alt}}
+<p class="crumb"><a href="{{$.Home}}">{{index $t "home"}}</a> › <a href="{{$r}}{{index $t "altsPath"}}">{{index $t "alts"}}</a> › {{.Name}}</p>
+<h1>{{printf (index $t "altH") .Name}}</h1>
+<p class="lead">{{.Lead}}</p>
+<div class="row"><a class="btn" href="{{.InstallURL}}">{{printf (index $t "altBtn") (len .Items)}}</a></div>
+<h2>{{index $t "altIn"}}</h2>
+<div class="grid">{{range .Items}}{{template "card" (dict "A" . "R" $r "P" $ap)}}{{end}}</div>
+<p style="color:var(--soft);margin-top:18px">{{index $t "altMore"}}</p>
+{{end}}{{if .AltList}}<h2>{{index $t "altOther"}}</h2><div class="grid">{{range .AltList}}<a href="{{$r}}{{index $t "altPath"}}{{.Slug}}/"><span>{{.Name}}<small>{{len .Items}} {{index $t "nApps"}}</small></span></a>{{end}}</div>{{end}}{{template "foot" .}}`
+
+const seoAltsTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}
+<p class="crumb"><a href="{{.Home}}">{{index $t "home"}}</a> › {{index $t "alts"}}</p>
+<h1>{{index $t "altsH"}}</h1>
+<p class="lead">{{index $t "altsLead"}}</p>
+<div class="grid">{{range .AltList}}<a href="{{$r}}{{index $t "altPath"}}{{.Slug}}/"><span>{{.Name}}<small>{{range $i, $a := .Items}}{{if $i}}, {{end}}{{$a.N}}{{end}}</small></span></a>{{end}}</div>
 {{template "foot" .}}`
 
 const seoLegalTpl = `{{template "head" .}}<div class="legal">{{if eq .Lang "fr"}}
@@ -374,7 +494,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		},
 	}
 	tpl := template.Must(template.New("x").Funcs(funcs).Parse(seoHead))
-	for name, src := range map[string]string{"app": seoAppTpl, "pack": seoPackTpl, "list": seoListTpl, "legal": seoLegalTpl, "privacy": seoPrivacyTpl, "terms": seoTermsTpl} {
+	for name, src := range map[string]string{"app": seoAppTpl, "pack": seoPackTpl, "list": seoListTpl, "legal": seoLegalTpl, "privacy": seoPrivacyTpl, "terms": seoTermsTpl, "alt": seoAltTpl, "alts": seoAltsTpl} {
 		template.Must(tpl.New(name).Parse(src))
 	}
 	accent, dark := "#b8f5d0", "#0b0b0b"
@@ -398,27 +518,54 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 	opt.GA = ga
 	var urls []string
 	count := 0
+	langs := []string{"fr", "en", "es", "de"}
+	// noms traduits des packs, et leur adresse dans chaque langue
+	packText := func(lang string, p Pack) (string, string) {
+		n, d := p.Name, p.Desc
+		if t, ok := opt.I18N[lang].Packs[p.ID]; ok && lang != "fr" {
+			if t.Name != "" {
+				n = t.Name
+			}
+			if t.Desc != "" {
+				d = t.Desc
+			}
+		}
+		return n, d
+	}
+	packSlug := map[string]map[string]string{}
+	for _, l := range langs {
+		packSlug[l] = map[string]string{}
+		for _, p := range site.Packs {
+			n, _ := packText(l, p)
+			packSlug[l][p.ID] = slugify(n)
+		}
+	}
 
-	for _, lang := range []string{"fr", "en"} {
+	for _, lang := range langs {
 		P := seoPath[lang]
-		other := map[string]string{"fr": "en", "en": "fr"}[lang]
 		T := map[string]string{}
 		for k, v := range seoText[lang] {
 			T[k] = v
 		}
-		T["listPath"], T["appPath"], T["packPath"], T["legalPath"], T["privacyPath"], T["termsPath"] = P["list"], P["app"], P["pack"], P["legal"], P["privacy"], P["terms"]
+		T["listPath"], T["appPath"], T["packPath"], T["legalPath"], T["privacyPath"], T["termsPath"], T["altPath"], T["altsPath"] =
+			P["list"], P["app"], P["pack"], P["legal"], P["privacy"], P["terms"], P["alt"], P["alts"]
+		tr := opt.I18N[lang]
 		catName := map[string]string{}
 		for _, c := range site.Categories {
 			catName[c.ID] = c.Name
-			if lang == "en" && opt.EN.Categories[c.ID] != "" {
-				catName[c.ID] = opt.EN.Categories[c.ID]
+			if lang != "fr" && tr.Categories[c.ID] != "" {
+				catName[c.ID] = tr.Categories[c.ID]
 			}
 		}
 		updated := ""
 		if len(site.Updated) == 10 {
-			if lang == "fr" {
-				updated = site.Updated[8:10] + "/" + site.Updated[5:7] + "/" + site.Updated[0:4]
-			} else {
+			y, m, d := site.Updated[0:4], site.Updated[5:7], site.Updated[8:10]
+			switch lang {
+			case "fr", "es":
+				updated = d + "/" + m + "/" + y
+			case "de":
+				updated = d + "." + m + "." + y
+			default:
 				updated = site.Updated
 			}
 		}
@@ -429,8 +576,8 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 			if a.Hidden || a.N == "" || (a.W == "" && a.Ch == "") {
 				continue
 			}
-			if lang == "en" && opt.EN.Apps[appKey(a)] != "" {
-				a.D = opt.EN.Apps[appKey(a)]
+			if lang != "fr" && tr.Apps[appKey(a)] != "" {
+				a.D = tr.Apps[appKey(a)]
 			}
 			sa := &seoApp{App: a, CatName: catName[a.Cat], Key: appKey(a)}
 			sl := slugify(a.N)
@@ -481,17 +628,8 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		}
 		var packs []*seoPack
 		for _, p := range site.Packs {
-			if lang == "en" {
-				if t, ok := opt.EN.Packs[p.ID]; ok {
-					if t.Name != "" {
-						p.Name = t.Name
-					}
-					if t.Desc != "" {
-						p.Desc = t.Desc
-					}
-				}
-			}
-			sp := &seoPack{Pack: p, Slug: slugify(p.Name)}
+			p.Name, p.Desc = packText(lang, p)
+			sp := &seoPack{Pack: p, Slug: packSlug[lang][p.ID]}
 			var keys []string
 			for _, k := range p.Apps {
 				if a := byKey[k]; a != nil {
@@ -505,26 +643,54 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 			sp.Keys = strings.Join(keys, ",")
 			packs = append(packs, sp)
 		}
+		var altList []*seoAlt
+		for _, e := range opt.Alts {
+			sa := &seoAlt{Name: e.Name, Slug: e.Slug, Lead: e.Lead[lang]}
+			if sa.Lead == "" {
+				sa.Lead = e.Lead["en"]
+			}
+			var keys []string
+			for _, k := range e.Apps {
+				if a := byKey[k]; a != nil {
+					sa.Items = append(sa.Items, a)
+					keys = append(keys, k)
+				}
+			}
+			if len(sa.Items) == 0 || !reSlug.MatchString(e.Slug) {
+				continue
+			}
+			sa.keys = keys
+			altList = append(altList, sa)
+		}
 
-		// page : rel = chemin de la page, otherRel = la même page dans l'autre langue
-		page := func(title, desc, rel, otherRel string) seoPage {
+		// page : relOf donne l'adresse de la même page dans chaque langue ("" si elle n'existe pas)
+		page := func(title, desc string, relOf func(l string) string) seoPage {
+			rel := relOf(lang)
 			depth := strings.Count(rel, "/")
 			root := strings.Repeat("../", depth)
 			home := root
-			if lang == "en" {
-				home = root + "?lang=en"
+			if lang != "fr" {
+				home = root + "?lang=" + lang
 			}
 			p := seoPage{Lang: lang, Title: title, Desc: desc, Root: root, Home: home, Accent: accent, Dark: dark, SiteName: name,
-				Updated: updated, Stats: stats, GA: ga, T: T, Opt: opt, AltLang: other}
-			if otherRel != "" {
-				p.Alt = root + otherRel
+				Updated: updated, Stats: stats, GA: ga, T: T, Opt: opt}
+			for _, l := range langs {
+				r := relOf(l)
+				if r == "" {
+					continue
+				}
+				href := root + r
+				if base != "" {
+					href = base + r
+				}
+				p.Alts = append(p.Alts, altLink{Lang: l, Href: href, Label: strings.ToUpper(l)})
+				if l == "fr" {
+					p.XDefault = href
+				}
 			}
 			if base != "" {
 				p.Canonical = base + rel
 				p.OG = base + "og.png"
-				if otherRel != "" {
-					p.Alt = base + otherRel
-				}
 			}
 			return p
 		}
@@ -541,35 +707,23 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 			count++
 			return os.WriteFile(filepath.Join(d, "index.html"), buf.Bytes(), 0o644)
 		}
-		OP := seoPath[other]
+		same := func(kind, suffix string) func(string) string {
+			return func(l string) string { return seoPath[l][kind] + suffix }
+		}
 		for _, a := range apps {
-			var title, desc string
-			if lang == "fr" {
-				title = "Installer " + a.N + " sur Windows (dernière version) – " + name
-				desc = "Installez " + a.N + " sur Windows 10 et 11 en dernière version stable, depuis la source officielle. " + a.D + "."
-			} else {
-				title = "Install " + a.N + " on Windows (latest version) – " + name
-				desc = "Install " + a.N + " on Windows 10 and 11 in its latest stable version, from the official source. " + a.D + "."
-			}
-			p := page(title, desc, P["app"]+a.Slug+"/", OP["app"]+a.Slug+"/")
+			title := fmt.Sprintf(T["appTitle"], a.N, name)
+			desc := fmt.Sprintf(T["appDesc"], a.N, a.D)
+			p := page(title, desc, same("app", a.Slug+"/"))
 			a.InstallURL = installURL(p.Home, []string{a.Key})
 			p.App = a
 			if err := render("app", P["app"]+a.Slug+"/", p); err != nil {
 				return 0, err
 			}
 		}
-		for i, sp := range packs {
-			var title string
-			if lang == "fr" {
-				title = "Pack " + sp.Name + " : " + itoa(len(sp.Items)) + " logiciels Windows à installer d'un coup – " + name
-			} else {
-				title = sp.Name + " pack: " + itoa(len(sp.Items)) + " Windows apps to install in one go – " + name
-			}
-			otherSlug := ""
-			if i < len(site.Packs) {
-				otherSlug = slugOtherPack(site.Packs, sp.ID, other, opt)
-			}
-			p := page(title, sp.Desc+" "+T["packLead"], P["pack"]+sp.Slug+"/", OP["pack"]+otherSlug+"/")
+		for _, sp := range packs {
+			title := fmt.Sprintf(T["packTitle"], sp.Name, len(sp.Items), name)
+			id := sp.ID
+			p := page(title, sp.Desc+" "+T["packLead"], func(l string) string { return seoPath[l]["pack"] + packSlug[l][id] + "/" })
 			p.Pack = sp
 			sp.InstallURL = installURL(p.Home, strings.Split(sp.Keys, ","))
 			for _, o := range packs {
@@ -581,16 +735,8 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 				return 0, err
 			}
 		}
-		var lt, ld string
-		if lang == "fr" {
-			lt = "Les " + itoa(len(apps)) + " logiciels Windows à installer en une fois – " + name
-			ld = "Tout le catalogue : navigateurs, messagerie, musique, bureautique, développement, jeux… Chaque logiciel s'installe en dernière version stable."
-		} else {
-			lt = itoa(len(apps)) + " Windows apps to install in one go – " + name
-			ld = "The whole catalog: browsers, messaging, music, office, development, games… Every app installs in its latest stable version."
-		}
-		lp := page(lt, ld, P["list"], OP["list"])
-		lp.Count, lp.Packs = len(apps), packs
+		lp := page(fmt.Sprintf(T["listTitle"], len(apps), name), T["listDesc"], same("list", ""))
+		lp.Count, lp.Packs, lp.AltList = len(apps), packs, altList
 		for _, c := range site.Categories {
 			sc := seoCat{Name: catName[c.ID]}
 			for _, a := range apps {
@@ -606,17 +752,44 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		if err := render("list", P["list"], lp); err != nil {
 			return 0, err
 		}
-		legalT := map[string]string{"fr": "Mentions légales – " + name, "en": "Legal notice – " + name}[lang]
-		privT := map[string]string{"fr": "Confidentialité – " + name, "en": "Privacy – " + name}[lang]
-		if err := render("legal", P["legal"], page(legalT, legalT, P["legal"], OP["legal"])); err != nil {
-			return 0, err
+		// alternatives gratuites aux logiciels payants
+		for _, sa := range altList {
+			title := fmt.Sprintf(T["altTitle"], sa.Name, name)
+			p := page(title, sa.Lead, same("alt", sa.Slug+"/"))
+			sa.InstallURL = installURL(p.Home, sa.keys)
+			p.Alt = sa
+			for _, o := range altList {
+				if o != sa {
+					p.AltList = append(p.AltList, o)
+				}
+			}
+			if err := render("alt", P["alt"]+sa.Slug+"/", p); err != nil {
+				return 0, err
+			}
 		}
-		if err := render("privacy", P["privacy"], page(privT, privT, P["privacy"], OP["privacy"])); err != nil {
-			return 0, err
+		if len(altList) > 0 {
+			ap := page(fmt.Sprintf(T["altsTitle"], name), T["altsLead"], same("alts", ""))
+			ap.AltList = altList
+			if err := render("alts", P["alts"], ap); err != nil {
+				return 0, err
+			}
 		}
-		termsT := map[string]string{"fr": "Conditions d'utilisation – " + name, "en": "Terms of use – " + name}[lang]
-		if err := render("terms", P["terms"], page(termsT, termsT, P["terms"], OP["terms"])); err != nil {
-			return 0, err
+		// pages légales : en français et en anglais (les versions espagnole et allemande renvoient à l'anglais)
+		if lang == "fr" || lang == "en" {
+			legalOnly := func(kind string) func(string) string {
+				return func(l string) string {
+					if l != "fr" && l != "en" {
+						return ""
+					}
+					return seoPath[l][kind]
+				}
+			}
+			for _, k := range []string{"legal", "privacy", "terms"} {
+				t := T[k] + " – " + name
+				if err := render(k, P[k], page(t, t, legalOnly(k))); err != nil {
+					return 0, err
+				}
+			}
 		}
 	}
 
@@ -646,22 +819,6 @@ func installURL(home string, keys []string) string {
 		sep = "&"
 	}
 	return home + sep + "l=" + strings.Join(q, ",")
-}
-
-// slugOtherPack : l'adresse du même pack dans l'autre langue.
-func slugOtherPack(packs []Pack, id, lang string, opt seoOpts) string {
-	for _, p := range packs {
-		if p.ID != id {
-			continue
-		}
-		if lang == "en" {
-			if t, ok := opt.EN.Packs[p.ID]; ok && t.Name != "" {
-				return slugify(t.Name)
-			}
-		}
-		return slugify(p.Name)
-	}
-	return ""
 }
 
 var reIconPath = regexp.MustCompile(`^/icons/[a-f0-9]{32}\.(png|jpg|webp)$`)

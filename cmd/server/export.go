@@ -75,6 +75,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		Slot    string `json:"slot"`
 		Stats   string `json:"stats"`
 		GA      string `json:"ga"`
+		Don     string `json:"don"`
 		Editeur string `json:"editeur"`
 		Contact string `json:"contact"`
 	}
@@ -97,6 +98,9 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	if !reGA.MatchString(ads.GA) {
 		ads.GA = ""
+	}
+	if !validDonURL(ads.Don) {
+		ads.Don = ""
 	}
 	if ads.GA != "" { // Google Analytics : chargé par consent.js seulement après accord du visiteur
 		g := " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
@@ -147,6 +151,24 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	// liens fixes vers les pages du catalogue (pour Google et pour les visiteurs)
 	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a> · <a href="conditions/" id="termsLink" data-i18n="terms">Conditions d'utilisation</a>`+map[bool]string{true: ` · <a href="#" data-cookies data-i18n="cookies">Gérer les cookies</a>`, false: ""}[ads.GA != ""]+`</span>
   <span data-i18n="marks">`, 1)
+	// accueil : liens vers les pages « alternatives gratuites à … »
+	var altLinks []altEntry
+	if b, err := os.ReadFile(filepath.Join(s.store.dir, "alternatives.json")); err == nil {
+		json.Unmarshal(b, &altLinks)
+	}
+	if len(altLinks) > 0 {
+		var ab strings.Builder
+		ab.WriteString(`<style>.altc{display:flex;flex-wrap:wrap;gap:8px}.altc a{border:var(--bw) solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;background:var(--card)}.altc a:hover{border-color:var(--ink)}</style>` + "\n")
+		ab.WriteString(`<section class="sec" id="alternatives"><div class="wrap"><h2 data-i18n="altT">Alternatives gratuites aux logiciels payants</h2><p data-i18n="altP" class="sub">Remplacez Photoshop, Office, WinRAR… par des équivalents gratuits, installés d'un coup.</p><div class="altc">`)
+		for _, a := range altLinks {
+			if !reSlug.MatchString(a.Slug) || a.Name == "" {
+				continue
+			}
+			ab.WriteString(`<a data-alt="` + a.Slug + `" href="alternative/` + a.Slug + `/">` + html.EscapeString(a.Name) + `</a>`)
+		}
+		ab.WriteString("</div></div></section>\n\n")
+		page = strings.Replace(page, `<section class="sec" id="logiciels">`, ab.String()+`<section class="sec" id="logiciels">`, 1)
+	}
 	// avant le téléchargement : l'installateur accepte les licences des logiciels pour l'utilisateur
 	exeBtn := `<button data-i18n="exe" class="btn mint" id="getExe"`
 	if i := strings.Index(page, exeBtn); i >= 0 {
@@ -188,6 +210,9 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	if ads.GA != "" {
 		stm["ga"] = true
 	}
+	if ads.Don != "" {
+		stm["don"] = ads.Don
+	}
 	if ads.Pub != "" {
 		stm["ads"] = map[string]string{"pub": ads.Pub, "slot": ads.Slot}
 		write("ads.txt", []byte("google.com, "+strings.TrimPrefix(ads.Pub, "ca-")+", DIRECT, f08c47fec0942fa0\n"))
@@ -227,9 +252,17 @@ func exportStatic(s *Server, dir, form, cname string) error {
 			}
 		}
 	}
-	opt := seoOpts{Stats: ads.Stats, GA: ads.GA, Editor: ads.Editeur, Contact: ads.Contact, Form: form != "", Ads: ads.Pub != ""}
-	if b, err := os.ReadFile(filepath.Join(s.store.dir, "i18n-en.json")); err == nil {
-		json.Unmarshal(b, &opt.EN)
+	opt := seoOpts{Stats: ads.Stats, GA: ads.GA, Don: ads.Don, Editor: ads.Editeur, Contact: ads.Contact, Form: form != "", Ads: ads.Pub != "",
+		I18N: map[string]enData{}}
+	for _, l := range []string{"en", "es", "de"} {
+		var t enData
+		if b, err := os.ReadFile(filepath.Join(s.store.dir, "i18n-"+l+".json")); err == nil {
+			json.Unmarshal(b, &t)
+		}
+		opt.I18N[l] = t
+	}
+	if b, err := os.ReadFile(filepath.Join(s.store.dir, "alternatives.json")); err == nil {
+		json.Unmarshal(b, &opt.Alts)
 	}
 	pages, err := writeSEO(s, dir, base, opt)
 	if err != nil {
