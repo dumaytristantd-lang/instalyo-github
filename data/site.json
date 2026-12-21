@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "theme": {
   "siteName": "instalyo",
   "heroTitle": "Tous vos logiciels.\nUn seul installateur.",
@@ -219,7 +219,7 @@
    "w": "AgileBits.1Password",
    "ch": "1password",
    "u": "https://1password.com/downloads/windows",
-   "v": "8.12.50",
+   "v": "8.12.50.20",
    "icon": "/icons/118dd48472b03e9aa4bc8d66a7e495fb.png"
   },
   {
@@ -230,7 +230,7 @@
    "w": "7zip.7zip",
    "ch": "7zip",
    "u": "https://7-zip.org/download.html",
-   "v": "26.6.0",
+   "v": "26.06",
    "icon": "/icons/62c3be18535d915b26d5c837e599bdab.png"
   },
   {
@@ -274,7 +274,7 @@
    "w": "Amazon.Games",
    "ch": "amazongames",
    "u": "https://gaming.amazon.com/",
-   "v": "2.3.8425.2",
+   "v": "3.0.9700.3",
    "icon": "/icons/49b6a3f0cc4ebc87d4a73213eabb29d9.png"
   },
   {
@@ -307,7 +307,7 @@
    "w": "Anki.Anki",
    "ch": "anki",
    "u": "https://apps.ankiweb.net/",
-   "v": "26.11.0",
+   "v": "26.11",
    "icon": "/icons/f05395d70462d2884e3639b34358bc26.png"
   },
   {
@@ -360,7 +360,7 @@
    "w": "Audacity.Audacity",
    "ch": "audacity",
    "u": "https://www.audacityteam.org/download/",
-   "v": "3.7.9",
+   "v": "4.0.2.263060742",
    "icon": "/icons/583b06904f7f640ebadaf8ec91188f5f.png"
   },
   {
@@ -382,7 +382,7 @@
    "w": "Microsoft.Sysinternals.Autoruns",
    "ch": "autoruns",
    "u": "https://learn.microsoft.com/sysinternals/downloads/autoruns",
-   "v": "14.31.0"
+   "v": "14.31"
   },
   {
    "key": "Balena.Etcher",
@@ -424,7 +424,7 @@
    "w": "BleachBit.BleachBit",
    "ch": "bleachbit",
    "u": "https://www.bleachbit.org/download/windows",
-   "v": "6.0.6",
+   "v": "6.0.6.633",
    "icon": "/icons/792a8bf6179f64daed13030584afb87a.png"
   },
   {
@@ -435,7 +435,7 @@
    "w": "BlenderFoundation.Blender",
    "ch": "blender",
    "u": "https://www.blender.org/download/",
-   "v": "5.3.0",
+   "v": "5.3.1",
    "icon": "/icons/672015d5a8a7be784f876c3cccf5e61a.png"
   },
   {
@@ -457,7 +457,7 @@
    "w": "Brave.Brave",
    "ch": "brave",
    "u": "https://brave.com/download/",
-   "v": "1.101.67",
+   "v": "159.1.101.67",
    "icon": "/icons/15bcdc5d25bb101adb5782162514f429.png"
   },
   {
@@ -479,7 +479,7 @@
    "w": "Klocman.BulkCrapUninstaller",
    "ch": "bulk-crap-uninstaller",
    "u": "https://www.bcuninstaller.com/",
-   "v": "6.3.0",
+   "v": "6.3.0.0",
    "icon": "/icons/791677e728ee1c30f7e04685bbbdfe47.png"
   },
   {
@@ -533,7 +533,7 @@
    "w": "Piriform.CCleaner",
    "ch": "ccleaner",
    "u": "https://www.ccleaner.com/",
-   "v": "6.41.11567",
+   "v": "7.11.1522.1958",
    "icon": "/icons/53aa3f82dff43310b4c2e0f4e54391b9.png"
   },
   {
@@ -566,7 +566,7 @@
    "w": "Hibbiki.Chromium",
    "ch": "chromium",
    "u": "https://www.chromium.org/",
-   "v": "152.0.7977.65",
+   "v": "159.0.8154.113",
    "icon": "/icons/c2900f24303914f9acbeadd1f67a1fc3.png"
   },
   {
@@ -596,7 +596,8 @@
    "n": "Codex CLI",
    "d": "Agent de code IA d'OpenAI dans le terminal",
    "w": "OpenAI.Codex",
-   "u": "https://github.com/openai/codex"
+   "u": "https://github.com/openai/codex",
+   "v": "0.179.0"
   },
   {
    "key": "CPUID.CPU-Z",
@@ -606,7 +607,7 @@
    "w": "CPUID.CPU-Z",
    "ch": "cpu-z",
    "u": "https://www.cpuid.com/softwares/cpu-z.html",
-   "v": "3.2.1",
+   "v": "3.02.1",
    "icon": "/icons/f8a76691b58c4a59ac6dbee61c4d117c.png"
   },
   {
@@ -682,7 +683,7 @@
    "w": "darktable.darktable",
    "ch": "darktable",
    "u": "https://www.darktable.org/install/",
-   "v": "5.4.1",
+   "v": "5.8.0",
    "icon": "/icons/67d50d18916a9301eea6945b788110e1.png"
   },
   {
@@ -693,7 +694,7 @@
    "w": "DBeaver.DBeaver.Community",
    "ch": "dbeaver",
    "u": "https://dbeaver.io/",
-   "v": "26.3.0",
+   "v": "26.3.1",
    "icon": "/icons/decc8f39744f689796cb2ff51de18265.png"
   },
   {
@@ -714,7 +715,7 @@
    "w": "Deezer.Deezer",
    "ch": "deezer",
    "u": "https://www.deezer.com/",
-   "v": "7.1.200.441",
+   "v": "8.0.10",
    "icon": "/icons/1a2849c023b87783617249cc2efe686f.png"
   },
   {
@@ -757,7 +758,7 @@
    "w": "Discord.Discord",
    "ch": "discord",
    "u": "https://discord.com/download",
-   "v": "1.0.9274",
+   "v": "1.0.9275",
    "icon": "/icons/902b54ce69a4e6e63fdf710cc468168d.png"
   },
   {
@@ -768,7 +769,7 @@
    "w": "Ditto.Ditto",
    "ch": "ditto",
    "u": "https://ditto-cp.sourceforge.io/",
-   "v": "3.25.113",
+   "v": "3.25.113.0",
    "icon": "/icons/7e3c03a53ed693142d82d32f734ab430.png"
   },
   {
@@ -779,7 +780,7 @@
    "w": "Docker.DockerDesktop",
    "ch": "docker-desktop",
    "u": "https://www.docker.com/products/docker-desktop/",
-   "v": "4.102.0",
+   "v": "4.103.0",
    "icon": "/icons/95ed49749e1c2f7eb85530fae172fa04.png"
   },
   {
@@ -801,7 +802,7 @@
    "w": "ElectronicArts.EADesktop",
    "ch": "ea-app",
    "u": "https://www.ea.com/ea-app",
-   "v": "13.813.1.6327",
+   "v": "13.847.2.6362",
    "icon": "/icons/1661be933b51594eb1d35803dcf43a76.png"
   },
   {
@@ -812,7 +813,7 @@
    "w": "File-New-Project.EarTrumpet",
    "ch": "eartrumpet",
    "u": "https://eartrumpet.app/",
-   "v": "2.3.0"
+   "v": "2.3.0.0"
   },
   {
    "key": "ArtCraft.EffectCraft",
@@ -821,7 +822,7 @@
    "d": "Animation graphique et effets visuels (préversion)",
    "w": "ArtCraft.EffectCraft",
    "u": "https://getartcraft.com/apps/effectcraft",
-   "v": "0.26.0",
+   "v": "0.27.0",
    "icon": "/icons/b278b67f20121af71d1fcd83733196d8.png"
   },
   {
@@ -1186,7 +1187,7 @@
    "w": "HandBrake.HandBrake",
    "ch": "handbrake",
    "u": "https://handbrake.fr/downloads.php",
-   "v": "1.11.2",
+   "v": "1.12.0",
    "icon": "/icons/86b798c2c802aa85ae695220d2342ee6.png"
   },
   {
@@ -1296,7 +1297,7 @@
    "w": "JetBrains.IntelliJIDEA.Community",
    "ch": "intellijidea-community",
    "u": "https://www.jetbrains.com/idea/download/",
-   "v": "2026.3.1",
+   "v": "2026.3.2",
    "icon": "/icons/a66443162bbf1636611d881c157d3280.png"
   },
   {
@@ -1406,7 +1407,7 @@
    "w": "Joplin.Joplin",
    "ch": "joplin",
    "u": "https://joplinapp.org/download/",
-   "v": "3.7.24",
+   "v": "3.7.27",
    "icon": "/icons/ca4ad610540bfe2ac8be7bce9a932d7f.png"
   },
   {
@@ -1999,7 +2000,7 @@
    "w": "Postman.Postman",
    "ch": "postman",
    "u": "https://www.postman.com/downloads/",
-   "v": "12.41.3",
+   "v": "12.42.1",
    "icon": "/icons/2d263b48385abbeaab579b884e69982b.png"
   },
   {
