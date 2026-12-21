@@ -89,6 +89,7 @@ nav select.lang{border:1px solid var(--line);font:600 14px Inter,sans-serif;back
     <h1 data-i18n="heroT" id="heroTitle">Tous vos logiciels.<br>Un seul installateur.</h1>
     <p data-i18n="heroP" id="heroText">Cochez ce dont vous avez besoin, puis installez tout d'un coup avec notre .exe, avec Chocolatey ou depuis les sites officiels. Toujours la dernière version stable.</p>
     <label class="search" for="q"><input id="q" type="search" placeholder="Chercher : VLC, Discord, Python…" data-i18n-ph="qph" autocomplete="off"><span id="qcount"></span></label>
+    <button class="wizb" id="wizGo" type="button"><i aria-hidden="true">✨</i> <span data-x="wizBtn">Pas sûr ? Aidez-moi à choisir (3 questions)</span></button>
     <p data-i18n="trust" class="trustline">Gratuit · <span class="noads">sans publicité · </span>aucun logiciel ajouté · <a href="#confiance">code source public</a></p>
     <div class="stats"><div><b id="stApps">0</b><small data-i18n="st1">logiciels</small></div><div><b id="stCats">0</b><small data-i18n="st2">catégories</small></div><div><b>3</b><small data-i18n="st3">façons d'installer</small></div></div>
   </div>
@@ -140,6 +141,28 @@ nav select.lang{border:1px solid var(--line);font:600 14px Inter,sans-serif;back
 .desk .tile *{pointer-events:none}.desk img{-webkit-user-drag:none;user-drag:none}
 .desk .tile:active{cursor:grabbing}.desk .tile.drag{opacity:.4}
 #donLink{font-weight:600}
+.wizb{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;background:transparent;border:var(--bw) dashed var(--ink);border-radius:999px;padding:10px 16px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:44px;text-align:left}
+.wizb:hover{background:var(--card)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gcards a{display:block;border:var(--bw) solid var(--line);border-radius:var(--r);padding:16px 18px;text-decoration:none;color:var(--ink);background:var(--card)}
+.gcards a:hover{border-color:var(--ink)}.gcards b{display:block;font-size:16px}.gcards small{color:var(--soft);font-size:14px}
+.altc.gprof{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.altc.gprof a{border:var(--bw) solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;background:var(--card);color:var(--ink)}
+.xdlg .box2{max-width:560px;max-height:calc(100vh - 40px);overflow:auto;position:relative}
+.xdlg .x{position:absolute;top:8px;right:8px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--soft);min-width:44px;min-height:44px}
+.xdlg h3{margin:0 40px 4px 0}.wstep{margin:0;color:var(--soft);font-size:13px;font-weight:600}
+.wopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0}
+.wopt{display:flex;cursor:pointer}.wopt input{position:absolute;opacity:0;pointer-events:none}
+.wopt span{flex:1;display:flex;align-items:center;gap:10px;border:var(--bw) solid var(--line);border-radius:var(--r);padding:12px 14px;font-weight:600;min-height:52px}
+.wopt i{font-style:normal;font-size:20px}.wopt input:checked+span{border-color:var(--ink);background:var(--accent);color:var(--onMint)}
+.wopt input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.wres{display:grid;gap:6px;margin:12px 0;max-height:46vh;overflow:auto}
+.wres label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.wres input{width:18px;height:18px;accent-color:var(--dark);flex:none}.wres span{min-width:0}.wres small{display:block;color:var(--soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}.btn.ghost{background:transparent;color:var(--ink);border:var(--bw) solid var(--line)}
+.shrow{display:flex;gap:8px}.shrow input{flex:1;min-width:0;font:14px ui-monospace,Consolas,monospace;padding:10px 12px;border:var(--bw) solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.shqr{display:flex;gap:14px;align-items:center;margin-top:8px}#shQR{width:132px;height:132px;flex:none;background:#fff;border-radius:10px;padding:4px}#shQR svg{width:100%;height:100%}
+#platSec summary{cursor:pointer;list-style:none}#platSec summary::before{content:"▸ ";color:var(--soft)}#platSec details[open] summary::before{content:"▾ "}
+@media(max-width:600px){.xdlg .box2{max-height:92dvh}.wopts{grid-template-columns:1fr 1fr}.shqr{flex-direction:column;align-items:flex-start}}
 </style>
 <section class="sec" id="maj"><div class="wrap">
   <div class="card">
@@ -240,6 +263,22 @@ nav select.lang{border:1px solid var(--line);font:600 14px Inter,sans-serif;back
 </div></section>
 
 <div class="wrap adwrap" id="ad2" hidden></div>
+<section class="sec" id="guides"><div class="wrap">
+  <h2 data-x="gT">Guides pratiques</h2>
+  <p class="sub" data-x="gP">Équiper un PC neuf, réinstaller Windows, désinstaller proprement, suivre les nouveautés.</p>
+  <div class="gcards">
+    <a data-g="pc" href="guides/pc-neuf/"><b data-x="g1">PC neuf : quoi installer ?</b><small data-x="g1s">Les listes par profil</small></a>
+    <a data-g="reinstall" href="guides/reinstaller-windows/"><b data-x="g2">Réinstaller Windows sans rien perdre</b><small data-x="g2s">La liste de contrôle complète</small></a>
+    <a data-g="uninstall" href="guides/desinstaller-un-logiciel/"><b data-x="g3">Désinstaller un logiciel proprement</b><small data-x="g3s">Sans laisser de traces</small></a>
+    <a data-g="news" href="nouveautes/"><b data-x="g4">Nouveautés</b><small data-x="g4s">Les dernières versions du catalogue</small></a>
+    <a data-g="maclinux" href="mac-linux/"><b data-x="g5">Mac et Linux</b><small data-x="g5s">Commandes Homebrew et Flatpak</small></a>
+    <a data-g="badge" href="badge/"><b data-x="g6">Badge pour les éditeurs</b><small data-x="g6s">« Disponible sur Instalyo »</small></a>
+  </div>
+  <div class="altc gprof">
+    <a data-gp="gamer" href="guides/pc-neuf/gamer/" data-x="pGamer">Gamer</a><a data-gp="student" href="guides/pc-neuf/etudiant/" data-x="pStudent">Étudiant</a><a data-gp="family" href="guides/pc-neuf/famille/" data-x="pFamily">Famille</a><a data-gp="remote" href="guides/pc-neuf/teletravail/" data-x="pRemote">Télétravail</a><a data-gp="creator" href="guides/pc-neuf/createur/" data-x="pCreator">Créateur</a><a data-gp="dev" href="guides/pc-neuf/developpeur/" data-x="pDev">Développeur</a>
+  </div>
+</div></section>
+
 <section class="sec" id="fonctionnement"><div class="wrap">
   <h2 data-i18n="howT">Comment ça marche</h2>
   <p data-i18n="howP" class="sub">Instalyo s'appuie sur winget (le gestionnaire de paquets de Windows) et sur Chocolatey. Les deux téléchargent les installateurs depuis les serveurs officiels des éditeurs.</p>
@@ -324,7 +363,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--accent);color:var(--onMint);padding:12px 18px;border-radius:12px;font-weight:600;z-index:40;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media(max-width:520px){.dock{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.dock .in{gap:10px;padding:10px 10px 10px 14px}.dock #dClear{display:none}.dock #dShare{padding:10px}.dock .btn{padding:12px 14px;font-size:15px}.toast{bottom:104px;max-width:calc(100% - 32px);text-align:center}}
-@media(max-width:380px){.dock .lbl small{display:none}.dock #dShare{display:none}}
+@media(max-width:400px){.dock .lbl{display:none}.dock .in{justify-content:space-between}}
 /* téléphone : la fenêtre de téléchargement occupe tout l'écran */
 @media(max-width:600px){.dlg{padding:0;place-items:end stretch}.dlg .box2{border-radius:var(--r) var(--r) 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
   .get .box2{max-height:92dvh;max-width:none}.desk{grid-template-columns:repeat(8,1fr);padding:4px}.desk .tile span:last-child{display:none}.desk .av{width:24px;height:24px}}
@@ -415,5 +454,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

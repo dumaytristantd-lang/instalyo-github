@@ -29,6 +29,14 @@ func refreshAll(s *Server) {
 		}
 	}
 	log.Println("vérification du catalogue et des versions…")
+	before := versionsOf(s.store.Site())
+	defer func() {
+		if n, err := recordHistory(s.store.dir, before, versionsOf(s.store.Site()), time.Now()); err != nil {
+			log.Printf("historique des versions : %v", err)
+		} else if n > 0 {
+			log.Printf("historique des versions : %d nouveauté(s)", n)
+		}
+	}()
 	if s.checker.Run(true) {
 		time.Sleep(time.Second)
 		for s.checker.Report().Running {
@@ -149,7 +157,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	page := strings.Replace(string(idx), `<meta name="viewport"`, extra+`<meta name="viewport"`, 1)
 	// liens fixes vers les pages du catalogue (pour Google et pour les visiteurs)
-	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a> · <a href="conditions/" id="termsLink" data-i18n="terms">Conditions d'utilisation</a>`+map[bool]string{true: ` · <a href="#" data-cookies data-i18n="cookies">Gérer les cookies</a>`, false: ""}[ads.GA != ""]+`</span>
+	page = strings.Replace(page, `<span data-i18n="marks">`, `<span><a href="logiciels/" data-i18n="allsw" id="allLink">Tous les logiciels</a> · <a href="guides/" data-g="hub" data-x="guides">Guides</a> · <a href="nouveautes/" data-g="news" data-x="newsN">Nouveautés</a>`+map[bool]string{true: ` · <a href="` + repo + `" rel="noopener" data-i18n="src">Code source</a>`, false: ""}[repo != ""]+` · <a href="mentions-legales/" id="legalLink" data-i18n="legal">Mentions légales</a> · <a href="confidentialite/" id="privLink" data-i18n="priv">Confidentialité</a> · <a href="conditions/" id="termsLink" data-i18n="terms">Conditions d'utilisation</a>`+map[bool]string{true: ` · <a href="#" data-cookies data-i18n="cookies">Gérer les cookies</a>`, false: ""}[ads.GA != ""]+`</span>
   <span data-i18n="marks">`, 1)
 	// accueil : liens vers les pages « alternatives gratuites à … »
 	var altLinks []altEntry
@@ -197,7 +205,7 @@ func exportStatic(s *Server, dir, form, cname string) error {
 			}
 		}
 	}
-	for _, f := range []string{"app.js", "consent.js", "favicon.svg", "og.png"} {
+	for _, f := range []string{"app.js", "extras.js", "qr.js", "guide.js", "consent.js", "favicon.svg", "og.png", "badge-fr.svg", "badge-en.svg", "badge-es.svg", "badge-de.svg"} {
 		b, _ := fs.ReadFile(webFS, "web/"+f)
 		if err := write(f, b); err != nil {
 			return err
@@ -220,6 +228,22 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	}
 	st, _ := json.Marshal(stm)
 	data := strings.TrimSuffix(string(s.store.PublicData()), ";") + ";\nwindow.INSTALYO_STATIC=" + string(st) + ";\n"
+	// équivalents Mac (Homebrew) et Linux (Flathub), pour la fenêtre « Installer »
+	if pl := loadPlatforms(s.store.dir); len(pl) > 0 {
+		short := map[string]map[string]string{}
+		for k, p := range pl {
+			m := map[string]string{}
+			if p.Mac != "" {
+				m["m"] = p.Mac
+			}
+			if p.Linux != "" {
+				m["l"] = p.Linux
+			}
+			short[k] = m
+		}
+		pb, _ := json.Marshal(short)
+		data += "window.INSTALYO_PLAT=" + strings.ReplaceAll(string(pb), "<", `\u003c`) + ";\n"
+	}
 	if err := write("data.js", []byte(data)); err != nil {
 		return err
 	}
@@ -265,6 +289,8 @@ func exportStatic(s *Server, dir, form, cname string) error {
 	if b, err := os.ReadFile(filepath.Join(s.store.dir, "alternatives.json")); err == nil {
 		json.Unmarshal(b, &opt.Alts)
 	}
+	opt.Plat = loadPlatforms(s.store.dir)
+	opt.Hist = loadHistory(s.store.dir)
 	pages, err := writeSEO(s, dir, base, opt)
 	if err != nil {
 		return err

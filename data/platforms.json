@@ -1,0 +1,647 @@
+{
+ "7zip.7zip": {
+  "mac": "f:sevenzip"
+ },
+ "9NKSQGP7F2NH": {
+  "mac": "c:whatsapp"
+ },
+ "9PLM9XGG6VKS": {
+  "mac": "c:codex-app"
+ },
+ "Ablaze.Floorp": {
+  "mac": "c:floorp",
+  "linux": "one.ablaze.floorp"
+ },
+ "Adobe.Acrobat.Reader.64-bit": {
+  "mac": "c:adobe-acrobat-reader"
+ },
+ "AgileBits.1Password": {
+  "mac": "c:1password",
+  "linux": "com.onepassword.OnePassword"
+ },
+ "Anki.Anki": {
+  "mac": "c:anki",
+  "linux": "net.ankiweb.Anki"
+ },
+ "AnyDesk.AnyDesk": {
+  "mac": "c:anydesk",
+  "linux": "com.anydesk.Anydesk"
+ },
+ "AppWork.JDownloader": {
+  "mac": "c:jdownloader",
+  "linux": "org.jdownloader.JDownloader"
+ },
+ "ArduinoSA.IDE.stable": {
+  "mac": "c:arduino-ide",
+  "linux": "cc.arduino.IDE2"
+ },
+ "ArtCraft.ArtCraft": {
+  "mac": "c:artcraft"
+ },
+ "ArtCraft.CadCraft": {
+  "mac": "c:cadcraft"
+ },
+ "ArtCraft.CraftAnything": {
+  "mac": "c:craft-anything"
+ },
+ "ArtCraft.CraftLauncher": {
+  "mac": "c:artcraft-launcher"
+ },
+ "ArtCraft.DeckCraft": {
+  "mac": "c:deckcraft"
+ },
+ "ArtCraft.DesignCraft": {
+  "mac": "c:designcraft"
+ },
+ "ArtCraft.EffectCraft": {
+  "mac": "c:effectcraft"
+ },
+ "ArtCraft.FigCraft": {
+  "mac": "c:figcraft"
+ },
+ "ArtCraft.FilmCraft": {
+  "mac": "c:filmcraft"
+ },
+ "ArtCraft.GridCraft": {
+  "mac": "c:gridcraft"
+ },
+ "ArtCraft.LightCraft": {
+  "mac": "c:lightcraft"
+ },
+ "ArtCraft.MaterialCraft": {
+  "mac": "c:materialcraft"
+ },
+ "ArtCraft.PdfCraft": {
+  "mac": "c:pdfcraft"
+ },
+ "ArtCraft.PhotoCraft": {
+  "mac": "c:photocraft"
+ },
+ "ArtCraft.SoundCraft": {
+  "mac": "c:soundcraft"
+ },
+ "ArtCraft.TextureCraft": {
+  "mac": "c:texturecraft"
+ },
+ "ArtCraft.VectorCraft": {
+  "mac": "c:vectorcraft"
+ },
+ "ArtCraft.WordCraft": {
+  "mac": "c:wordcraft"
+ },
+ "Atlassian.Sourcetree": {
+  "mac": "c:sourcetree"
+ },
+ "Audacity.Audacity": {
+  "mac": "c:audacity",
+  "linux": "org.audacityteam.Audacity"
+ },
+ "Axosoft.GitKraken": {
+  "mac": "c:gitkraken",
+  "linux": "com.axosoft.GitKraken"
+ },
+ "Balena.Etcher": {
+  "mac": "c:etcher"
+ },
+ "Bitwarden.Bitwarden": {
+  "mac": "c:bitwarden",
+  "linux": "com.bitwarden.desktop"
+ },
+ "BleachBit.BleachBit": {
+  "linux": "org.bleachbit.BleachBit"
+ },
+ "BlenderFoundation.Blender": {
+  "mac": "c:blender",
+  "linux": "org.blender.Blender"
+ },
+ "Blizzard.BattleNet": {
+  "mac": "c:battle-net"
+ },
+ "Box.Box": {
+  "mac": "c:box-drive"
+ },
+ "Brave.Brave": {
+  "mac": "c:brave-browser",
+  "linux": "com.brave.Browser"
+ },
+ "Bruno.Bruno": {
+  "mac": "c:bruno",
+  "linux": "com.usebruno.Bruno"
+ },
+ "Canva.Canva": {
+  "mac": "c:canva"
+ },
+ "Cockos.REAPER": {
+  "mac": "c:reaper",
+  "linux": "fm.reaper.Reaper"
+ },
+ "Cryptomator.Cryptomator": {
+  "mac": "c:cryptomator",
+  "linux": "org.cryptomator.Cryptomator"
+ },
+ "Cyanfish.NAPS2": {
+  "mac": "c:naps2",
+  "linux": "com.naps2.Naps2"
+ },
+ "DBeaver.DBeaver.Community": {
+  "mac": "c:dbeaver-community",
+  "linux": "io.dbeaver.DBeaverCommunity"
+ },
+ "Deezer.Deezer": {
+  "mac": "c:deezer",
+  "linux": "dev.aunetx.deezer"
+ },
+ "DenoLand.Deno": {
+  "mac": "f:deno"
+ },
+ "DigitalScholar.Zotero": {
+  "mac": "c:zotero",
+  "linux": "org.zotero.Zotero"
+ },
+ "Discord.Discord": {
+  "mac": "c:discord",
+  "linux": "com.discordapp.Discord"
+ },
+ "Docker.DockerDesktop": {
+  "mac": "c:docker-desktop"
+ },
+ "Dropbox.Dropbox": {
+  "mac": "c:dropbox",
+  "linux": "com.dropbox.Client"
+ },
+ "EclipseAdoptium.Temurin.17.JRE": {
+  "mac": "c:temurin@17"
+ },
+ "EclipseAdoptium.Temurin.21.JDK": {
+  "mac": "c:temurin@21"
+ },
+ "ElectronicArts.EADesktop": {
+  "mac": "c:ea"
+ },
+ "Element.Element": {
+  "mac": "c:element",
+  "linux": "im.riot.Riot"
+ },
+ "EpicGames.EpicGamesLauncher": {
+  "mac": "c:epic-games"
+ },
+ "Evernote.Evernote": {
+  "mac": "c:evernote"
+ },
+ "Figma.Figma": {
+  "mac": "c:figma",
+  "linux": "io.github.Figma_Linux.figma_linux"
+ },
+ "Flameshot.Flameshot": {
+  "mac": "c:flameshot",
+  "linux": "org.flameshot.Flameshot"
+ },
+ "Foundry376.Mailspring": {
+  "mac": "c:mailspring",
+  "linux": "com.getmailspring.Mailspring"
+ },
+ "Foxit.FoxitReader": {
+  "mac": "c:foxitreader"
+ },
+ "FreeCAD.FreeCAD": {
+  "mac": "c:freecad",
+  "linux": "org.freecad.FreeCAD"
+ },
+ "GIMP.GIMP": {
+  "mac": "c:gimp",
+  "linux": "org.gimp.GIMP"
+ },
+ "GOG.Galaxy": {
+  "mac": "c:gog-galaxy"
+ },
+ "Giorgiotani.Peazip": {
+  "linux": "io.github.peazip.PeaZip"
+ },
+ "Git.Git": {
+  "mac": "f:git"
+ },
+ "GitHub.GitHubDesktop": {
+  "mac": "c:github",
+  "linux": "io.github.shiftey.Desktop"
+ },
+ "GitHub.cli": {
+  "mac": "f:gh"
+ },
+ "GnuPG.Gpg4win": {
+  "mac": "c:gpg-suite"
+ },
+ "GoLang.Go": {
+  "mac": "f:go"
+ },
+ "GodotEngine.GodotEngine": {
+  "mac": "c:godot",
+  "linux": "org.godotengine.Godot"
+ },
+ "Google.AndroidStudio": {
+  "mac": "c:android-studio",
+  "linux": "com.google.AndroidStudio"
+ },
+ "Google.Chrome": {
+  "mac": "c:google-chrome",
+  "linux": "com.google.Chrome"
+ },
+ "Google.ChromeRemoteDesktopHost": {
+  "mac": "c:chrome-remote-desktop-host"
+ },
+ "Google.GoogleDrive": {
+  "mac": "c:google-drive"
+ },
+ "Gyan.FFmpeg": {
+  "mac": "f:ffmpeg"
+ },
+ "HandBrake.HandBrake": {
+  "mac": "c:handbrake-app",
+  "linux": "fr.handbrake.ghb"
+ },
+ "HeroicGamesLauncher.HeroicGamesLauncher": {
+  "mac": "c:heroic",
+  "linux": "com.heroicgameslauncher.hgl"
+ },
+ "Hibbiki.Chromium": {
+  "mac": "c:chromium",
+  "linux": "org.chromium.Chromium"
+ },
+ "IDRIX.VeraCrypt": {
+  "mac": "c:veracrypt"
+ },
+ "Inkscape.Inkscape": {
+  "mac": "c:inkscape",
+  "linux": "org.inkscape.Inkscape"
+ },
+ "Insecure.Nmap": {
+  "mac": "f:nmap"
+ },
+ "Insomnia.Insomnia": {
+  "mac": "c:insomnia",
+  "linux": "rest.insomnia.Insomnia"
+ },
+ "ItchIo.Itch": {
+  "mac": "c:itch",
+  "linux": "io.itch.itch"
+ },
+ "Jellyfin.JellyfinMediaPlayer": {
+  "mac": "c:jellyfin-media-player",
+  "linux": "com.github.iwalton3.jellyfin-media-player"
+ },
+ "JetBrains.IntelliJIDEA.Community": {
+  "mac": "c:intellij-idea-ce",
+  "linux": "com.jetbrains.IntelliJ-IDEA-Community"
+ },
+ "JetBrains.PyCharm.Community": {
+  "mac": "c:pycharm",
+  "linux": "com.jetbrains.PyCharm-Community"
+ },
+ "JetBrains.Toolbox": {
+  "mac": "c:jetbrains-toolbox"
+ },
+ "Joplin.Joplin": {
+  "mac": "c:joplin",
+  "linux": "net.cozic.joplin_desktop"
+ },
+ "KDE.Kdenlive": {
+  "mac": "c:kdenlive",
+  "linux": "org.kde.kdenlive"
+ },
+ "KDE.Krita": {
+  "mac": "c:krita",
+  "linux": "org.kde.krita"
+ },
+ "KeePassXCTeam.KeePassXC": {
+  "mac": "c:keepassxc",
+  "linux": "org.keepassxc.KeePassXC"
+ },
+ "Kingsoft.WPSOffice": {
+  "mac": "c:wpsoffice",
+  "linux": "com.wps.Office"
+ },
+ "Kitware.CMake": {
+  "mac": "f:cmake"
+ },
+ "LMMS.LMMS": {
+  "mac": "c:lmms",
+  "linux": "io.lmms.LMMS"
+ },
+ "LibreWolf.LibreWolf": {
+  "mac": "c:librewolf",
+  "linux": "io.gitlab.librewolf-community"
+ },
+ "Libretro.RetroArch": {
+  "mac": "c:retroarch",
+  "linux": "org.libretro.RetroArch"
+ },
+ "LocalSend.LocalSend": {
+  "mac": "c:localsend",
+  "linux": "org.localsend.localsend_app"
+ },
+ "Logseq.Logseq": {
+  "mac": "c:logseq",
+  "linux": "com.logseq.Logseq"
+ },
+ "Malwarebytes.Malwarebytes": {
+  "mac": "c:malwarebytes"
+ },
+ "MediaArea.MediaInfo.GUI": {
+  "mac": "c:mediainfo",
+  "linux": "net.mediaarea.MediaInfo"
+ },
+ "Mega.MEGASync": {
+  "mac": "c:megasync",
+  "linux": "nz.mega.MEGAsync"
+ },
+ "Meltytech.Shotcut": {
+  "mac": "c:shotcut",
+  "linux": "org.shotcut.Shotcut"
+ },
+ "Microsoft.DotNet.SDK.8": {
+  "mac": "c:dotnet-sdk@8"
+ },
+ "Microsoft.OneDrive": {
+  "mac": "c:onedrive"
+ },
+ "Microsoft.PowerShell": {
+  "mac": "f:powershell"
+ },
+ "Microsoft.Teams": {
+  "mac": "c:microsoft-teams",
+  "linux": "com.github.IsmaelMartinez.teams_for_linux"
+ },
+ "Microsoft.VisualStudioCode": {
+  "mac": "c:visual-studio-code",
+  "linux": "com.visualstudio.code"
+ },
+ "Mojang.MinecraftLauncher": {
+  "mac": "c:minecraft",
+  "linux": "com.mojang.Minecraft"
+ },
+ "MoonlightGameStreamingProject.Moonlight": {
+  "mac": "c:moonlight",
+  "linux": "com.moonlight_stream.Moonlight"
+ },
+ "Mozilla.Firefox": {
+  "mac": "c:firefox",
+  "linux": "org.mozilla.firefox"
+ },
+ "Mozilla.Thunderbird": {
+  "mac": "c:thunderbird",
+  "linux": "org.mozilla.Thunderbird"
+ },
+ "MullvadVPN.MullvadVPN": {
+  "mac": "c:mullvad-vpn"
+ },
+ "Mumble.Mumble.Client": {
+  "mac": "c:mumble",
+  "linux": "info.mumble.Mumble"
+ },
+ "Musescore.Musescore": {
+  "mac": "c:musescore",
+  "linux": "org.musescore.MuseScore"
+ },
+ "Neovim.Neovim": {
+  "mac": "f:neovim",
+  "linux": "io.neovim.nvim"
+ },
+ "Nextcloud.NextcloudDesktop": {
+  "mac": "c:nextcloud",
+  "linux": "com.nextcloud.desktopclient.nextcloud"
+ },
+ "NordSecurity.NordVPN": {
+  "mac": "c:nordvpn"
+ },
+ "Notion.Notion": {
+  "mac": "c:notion"
+ },
+ "OBSProject.OBSStudio": {
+  "mac": "c:obs",
+  "linux": "com.obsproject.Studio"
+ },
+ "ONLYOFFICE.DesktopEditors": {
+  "mac": "c:onlyoffice",
+  "linux": "org.onlyoffice.desktopeditors"
+ },
+ "Obsidian.Obsidian": {
+  "mac": "c:obsidian",
+  "linux": "md.obsidian.Obsidian"
+ },
+ "OpenAI.Codex": {
+  "mac": "c:codex"
+ },
+ "OpenJS.NodeJS.LTS": {
+  "mac": "f:node"
+ },
+ "OpenWhisperSystems.Signal": {
+  "mac": "c:signal",
+  "linux": "org.signal.Signal"
+ },
+ "Opera.Opera": {
+  "mac": "c:opera",
+  "linux": "com.opera.Opera"
+ },
+ "Opera.OperaGX": {
+  "mac": "c:opera-gx"
+ },
+ "Oven-sh.Bun": {
+  "mac": "f:bun"
+ },
+ "Overwolf.CurseForge": {
+  "mac": "c:curseforge"
+ },
+ "PDFsam.PDFsam": {
+  "mac": "c:pdfsam-basic"
+ },
+ "Parsec.Parsec": {
+  "mac": "c:parsec",
+  "linux": "com.parsecgaming.parsec"
+ },
+ "PeterPawlowski.foobar2000": {
+  "mac": "c:foobar2000"
+ },
+ "Piriform.CCleaner": {
+  "mac": "c:ccleaner"
+ },
+ "Plex.Plex": {
+  "mac": "c:plex",
+  "linux": "tv.plex.PlexDesktop"
+ },
+ "Postman.Postman": {
+  "mac": "c:postman",
+  "linux": "com.getpostman.Postman"
+ },
+ "PrismLauncher.PrismLauncher": {
+  "mac": "c:prismlauncher",
+  "linux": "org.prismlauncher.PrismLauncher"
+ },
+ "Proton.ProtonDrive": {
+  "mac": "c:proton-drive"
+ },
+ "Proton.ProtonMail": {
+  "mac": "c:proton-mail",
+  "linux": "me.proton.Mail"
+ },
+ "Proton.ProtonPass": {
+  "mac": "c:proton-pass",
+  "linux": "me.proton.Pass"
+ },
+ "Proton.ProtonVPN": {
+  "mac": "c:protonvpn",
+  "linux": "com.protonvpn.www"
+ },
+ "PuTTY.PuTTY": {
+  "mac": "f:putty",
+  "linux": "uk.org.greenend.chiark.sgtatham.putty"
+ },
+ "Python.Python.3.13": {
+  "mac": "f:python@3.13"
+ },
+ "Rakuten.Viber": {
+  "mac": "c:viber",
+  "linux": "com.viber.Viber"
+ },
+ "RawTherapee.RawTherapee": {
+  "mac": "c:rawtherapee",
+  "linux": "com.rawtherapee.RawTherapee"
+ },
+ "Rustlang.Rustup": {
+  "mac": "f:rustup"
+ },
+ "SlackTechnologies.Slack": {
+  "mac": "c:slack",
+  "linux": "com.slack.Slack"
+ },
+ "SoftDeluxe.FreeDownloadManager": {
+  "mac": "c:free-download-manager"
+ },
+ "Spotify.Spotify": {
+  "mac": "c:spotify",
+  "linux": "com.spotify.Client"
+ },
+ "Stremio.Stremio": {
+  "mac": "c:stremio",
+  "linux": "com.stremio.Stremio"
+ },
+ "SublimeHQ.SublimeText.4": {
+  "mac": "c:sublime-text",
+  "linux": "com.sublimetext.three"
+ },
+ "Tailscale.Tailscale": {
+  "mac": "c:tailscale-app"
+ },
+ "TeamSpeakSystems.TeamSpeakClient": {
+  "mac": "c:teamspeak-client",
+  "linux": "com.teamspeak.TeamSpeak"
+ },
+ "TeamViewer.TeamViewer": {
+  "mac": "c:teamviewer"
+ },
+ "Telegram.TelegramDesktop": {
+  "mac": "c:telegram",
+  "linux": "org.telegram.desktop"
+ },
+ "Termius.Termius": {
+  "mac": "c:termius",
+  "linux": "com.termius.Termius"
+ },
+ "TheDocumentFoundation.LibreOffice": {
+  "mac": "c:libreoffice",
+  "linux": "org.libreoffice.LibreOffice"
+ },
+ "TorProject.TorBrowser": {
+  "mac": "c:tor-browser",
+  "linux": "org.torproject.torbrowser-launcher"
+ },
+ "Unity.UnityHub": {
+  "mac": "c:unity-hub",
+  "linux": "com.unity.UnityHub"
+ },
+ "Upscayl.Upscayl": {
+  "mac": "c:upscayl",
+  "linux": "org.upscayl.Upscayl"
+ },
+ "Valve.Steam": {
+  "mac": "c:steam",
+  "linux": "com.valvesoftware.Steam"
+ },
+ "VideoLAN.VLC": {
+  "mac": "c:vlc",
+  "linux": "org.videolan.VLC"
+ },
+ "Vivaldi.Vivaldi": {
+  "mac": "c:vivaldi",
+  "linux": "com.vivaldi.Vivaldi"
+ },
+ "Waterfox.Waterfox": {
+  "mac": "c:waterfox",
+  "linux": "net.waterfox.waterfox"
+ },
+ "WiresharkFoundation.Wireshark": {
+  "mac": "c:wireshark-app",
+  "linux": "org.wireshark.Wireshark"
+ },
+ "XBMCFoundation.Kodi": {
+  "mac": "c:kodi",
+  "linux": "tv.kodi.Kodi"
+ },
+ "XnSoft.XnViewMP": {
+  "mac": "c:xnviewmp",
+  "linux": "com.xnview.XnViewMP"
+ },
+ "Xournal++.Xournal++": {
+  "mac": "c:xournal++",
+  "linux": "com.github.xournalpp.xournalpp"
+ },
+ "ZedIndustries.Zed": {
+  "mac": "c:zed",
+  "linux": "dev.zed.Zed"
+ },
+ "Zen-Team.Zen-Browser": {
+  "mac": "c:zen",
+  "linux": "app.zen_browser.zen"
+ },
+ "ZeroTier.ZeroTierOne": {
+  "mac": "c:zerotier-one"
+ },
+ "Zoom.Zoom": {
+  "mac": "c:zoom",
+  "linux": "us.zoom.Zoom"
+ },
+ "angryziber.AngryIPScanner": {
+  "mac": "c:angry-ip-scanner",
+  "linux": "org.angryip.ipscan"
+ },
+ "appmakes.Typora": {
+  "mac": "c:typora",
+  "linux": "io.typora.Typora"
+ },
+ "calibre.calibre": {
+  "mac": "c:calibre",
+  "linux": "com.calibre_ebook.calibre"
+ },
+ "darktable.darktable": {
+  "mac": "c:darktable",
+  "linux": "org.darktable.Darktable"
+ },
+ "eMClient.eMClient": {
+  "mac": "c:emclient"
+ },
+ "filezilla": {
+  "linux": "org.filezillaproject.Filezilla"
+ },
+ "flux.flux": {
+  "mac": "c:flux-app"
+ },
+ "qBittorrent.qBittorrent": {
+  "mac": "c:qbittorrent",
+  "linux": "org.qbittorrent.qBittorrent"
+ },
+ "rustdesk": {
+  "mac": "c:rustdesk",
+  "linux": "com.rustdesk.RustDesk"
+ },
+ "yt-dlp.yt-dlp": {
+  "mac": "f:yt-dlp"
+ }
+}

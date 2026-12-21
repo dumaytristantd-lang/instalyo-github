@@ -57,15 +57,17 @@ func appKey(a App) string {
 
 // Réglages facultatifs des pages fixes.
 type seoOpts struct {
-	Stats   string            // compte GoatCounter (statistiques sans cookies)
-	GA      string            // Google Analytics 4 (cookies, après accord)
-	Editor  string            // éditeur du site (mentions légales)
-	Contact string            // adresse de contact
-	Form    bool              // formulaire de demandes actif (Formspree)
-	Ads     bool              // publicité active
-	Don     string            // lien de don (Ko-fi, PayPal…), facultatif
-	I18N    map[string]enData // traductions : en, es, de
-	Alts    []altEntry        // alternatives gratuites aux logiciels payants
+	Stats   string              // compte GoatCounter (statistiques sans cookies)
+	GA      string              // Google Analytics 4 (cookies, après accord)
+	Editor  string              // éditeur du site (mentions légales)
+	Contact string              // adresse de contact
+	Form    bool                // formulaire de demandes actif (Formspree)
+	Ads     bool                // publicité active
+	Don     string              // lien de don (Ko-fi, PayPal…), facultatif
+	I18N    map[string]enData   // traductions : en, es, de
+	Alts    []altEntry          // alternatives gratuites aux logiciels payants
+	Plat    map[string]platform // équivalents Mac (Homebrew) et Linux (Flathub)
+	Hist    []histEntry         // historique des versions (page Nouveautés)
 }
 
 // altEntry : une page « alternatives gratuites à … » (data/alternatives.json).
@@ -104,6 +106,7 @@ type seoApp struct {
 	Slug, Key, CatName, IconRel, Initials, Bg string
 	InstallURL                                string
 	Winget, Choco                             string
+	WgUn, ChUn, Mac, Lin                      string
 	Related                                   []*seoApp
 }
 
@@ -131,6 +134,9 @@ type seoPage struct {
 	Packs                                                  []*seoPack
 	Count                                                  int
 	Opt                                                    seoOpts
+	Guide                                                  *guidePage
+	Script                                                 string
+	Hub, Platforms                                         bool
 }
 
 // Textes des pages, par langue.
@@ -286,7 +292,7 @@ footer a{color:var(--soft)}
 
 const seoHead = `{{define "head"}}<!DOCTYPE html>
 <html lang="{{.Lang}}"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:{{if .Stats}} https://{{.Stats}}.goatcounter.com{{end}}{{if .GA}} https://*.google-analytics.com https://*.googletagmanager.com{{end}}; {{if or .Stats .GA}}script-src{{if .Stats}} https://gc.zgo.at{{end}}{{if .GA}} 'self' https://www.googletagmanager.com{{end}}; connect-src{{if .Stats}} https://{{.Stats}}.goatcounter.com{{end}}{{if .GA}} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com{{end}}; {{end}}base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:{{if .Stats}} https://{{.Stats}}.goatcounter.com{{end}}{{if .GA}} https://*.google-analytics.com https://*.googletagmanager.com{{end}}; {{if or .Stats .GA .Script}}script-src{{if or .GA .Script}} 'self'{{end}}{{if .Stats}} https://gc.zgo.at{{end}}{{if .GA}} https://www.googletagmanager.com{{end}}; {{end}}{{if or .Stats .GA}}connect-src{{if .Stats}} https://{{.Stats}}.goatcounter.com{{end}}{{if .GA}} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com{{end}}; {{end}}base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{.Title}}</title><meta name="description" content="{{.Desc}}">
 {{if .Canonical}}<link rel="canonical" href="{{.Canonical}}"><meta property="og:url" content="{{.Canonical}}">{{end}}
@@ -295,13 +301,13 @@ const seoHead = `{{define "head"}}<!DOCTYPE html>
 {{if .OG}}<meta property="og:image" content="{{.OG}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{.OG}}">{{end}}
 <meta name="robots" content="index, follow"><link rel="icon" href="{{.Root}}favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url({{.Root}}fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url({{.Root}}fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url({{.Root}}fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
-` + seoCSS + `</style>
+` + seoCSS + guideCSS + `</style>
 {{if .Stats}}<script data-goatcounter="https://{{.Stats}}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{{end}}
 {{if .GA}}<script src="{{.Root}}consent.js" data-ga="{{.GA}}" data-privacy="{{.Root}}{{index .T "privacyPath"}}" defer></script>{{end}}</head><body>
-<header><div class="w"><a class="brand" href="{{.Home}}"><i></i>{{.SiteName}}</a><nav><a href="{{.Root}}{{index .T "listPath"}}">{{index .T "allApps"}}</a><a class="hide-s" href="{{.Root}}{{index .T "altsPath"}}">{{index .T "alts"}}</a>{{range .Alts}}{{if ne .Lang $.Lang}}<a class="lg" href="{{.Href}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{.Label}}</a>{{end}}{{end}}<a class="cta" href="{{.Home}}">{{index .T "choose"}}</a></nav></div></header>
+<header><div class="w"><a class="brand" href="{{.Home}}"><i></i>{{.SiteName}}</a><nav><a href="{{.Root}}{{index .T "listPath"}}">{{index .T "allApps"}}</a><a class="hide-s" href="{{.Root}}{{index .T "altsPath"}}">{{index .T "alts"}}</a><a class="hide-s" href="{{.Root}}{{index .T "hubPath"}}">{{index .T "guides"}}</a>{{range .Alts}}{{if ne .Lang $.Lang}}<a class="lg" href="{{.Href}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{.Label}}</a>{{end}}{{end}}<a class="cta" href="{{.Home}}">{{index .T "choose"}}</a></nav></div></header>
 <main><div class="w">{{end}}
 {{define "foot"}}</div></main>
-<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a> · <a href="{{.Root}}{{index .T "termsPath"}}">{{index .T "terms"}}</a>{{if .GA}} · <a href="#" data-cookies>{{index .T "cookies"}}</a>{{end}}{{if .Opt.Don}} · <a href="{{.Opt.Don}}" rel="noopener" target="_blank">☕ {{index .T "don"}}</a>{{end}}</div></footer>
+<footer><div class="w">{{.SiteName}} · {{index .T "foot"}}<br><a href="{{.Root}}{{index .T "hubPath"}}">{{index .T "guides"}}</a> · <a href="{{.Root}}{{index .T "newsPath"}}">{{index .T "newsName"}}</a> · <a href="{{.Root}}{{index .T "mlPath"}}">{{index .T "mlName"}}</a> · <a href="{{.Root}}{{index .T "badgePath"}}">{{index .T "badgeName"}}</a><br><a href="{{.Root}}{{index .T "legalPath"}}">{{index .T "legal"}}</a> · <a href="{{.Root}}{{index .T "privacyPath"}}">{{index .T "privacy"}}</a> · <a href="{{.Root}}{{index .T "termsPath"}}">{{index .T "terms"}}</a>{{if .GA}} · <a href="#" data-cookies>{{index .T "cookies"}}</a>{{end}}{{if .Opt.Don}} · <a href="{{.Opt.Don}}" rel="noopener" target="_blank">☕ {{index .T "don"}}</a>{{end}}</div></footer>
 </body></html>{{end}}
 {{define "av"}}<span class="av{{if .S}} s{{end}}" style="background:{{.A.Bg | safeCSS}}">{{if .A.IconRel}}<img src="{{.R}}{{.A.IconRel}}" alt="" loading="lazy">{{else}}{{.A.Initials}}{{end}}</span>{{end}}
 {{define "card"}}<a href="{{.R}}{{.P}}{{.A.Slug}}/">{{template "av" (dict "A" .A "S" true "R" .R)}}<span>{{.A.N}}<small>{{.A.D}}</small></span></a>{{end}}`
@@ -322,6 +328,12 @@ const seoAppTpl = `{{template "head" .}}{{$t := .T}}{{$r := .Root}}{{$ap := inde
 {{if or .Winget .Choco}}<h2>{{index $t "cli"}}</h2>
 {{if .Winget}}<p style="margin:0">{{index $t "wg"}}</p><pre>{{.Winget}}</pre>{{end}}
 {{if .Choco}}<p style="margin:16px 0 0">{{index $t "ch"}}</p><pre>{{.Choco}}</pre>{{end}}{{end}}
+{{if or .Mac .Lin}}<h2>{{index $t "mlInApp"}}</h2>
+{{if .Mac}}<p style="margin:0">Mac (Homebrew) :</p><pre>{{.Mac}}</pre>{{end}}
+{{if .Lin}}<p style="margin:16px 0 0">Linux (Flatpak) :</p><pre>{{.Lin}}</pre>{{end}}
+<p style="color:var(--soft);font-size:14px"><a href="{{$r}}{{index $t "mlPath"}}">{{index $t "mlName"}} →</a></p>{{end}}
+<h2>{{printf (index $t "unInApp") .N}}</h2>
+<ol class="st"><li>{{printf (index $t "unInApp1") .N}}</li>{{if or .WgUn .ChUn}}<li>{{index $t "unInApp2"}}{{if .WgUn}}<pre>{{.WgUn}}</pre>{{end}}{{if .ChUn}}<pre>{{.ChUn}}</pre>{{end}}</li>{{end}}<li>{{index $t "unInApp3"}} : <a href="{{$r}}{{index $t "unPath"}}">{{index $t "unName"}}</a>.</li></ol>
 {{if .Related}}<h2>{{index $t "related"}} {{.N}}</h2>
 <div class="grid">{{range .Related}}{{template "card" (dict "A" . "R" $r "P" $ap)}}{{end}}</div>{{end}}
 {{end}}{{template "foot" .}}`
@@ -498,7 +510,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		},
 	}
 	tpl := template.Must(template.New("x").Funcs(funcs).Parse(seoHead))
-	for name, src := range map[string]string{"app": seoAppTpl, "pack": seoPackTpl, "list": seoListTpl, "legal": seoLegalTpl, "privacy": seoPrivacyTpl, "terms": seoTermsTpl, "alt": seoAltTpl, "alts": seoAltsTpl} {
+	for name, src := range map[string]string{"app": seoAppTpl, "pack": seoPackTpl, "list": seoListTpl, "legal": seoLegalTpl, "privacy": seoPrivacyTpl, "terms": seoTermsTpl, "alt": seoAltTpl, "alts": seoAltsTpl, "guide": seoGuideTpl} {
 		template.Must(tpl.New(name).Parse(src))
 	}
 	accent, dark := "#b8f5d0", "#0b0b0b"
@@ -553,6 +565,11 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		}
 		T["listPath"], T["appPath"], T["packPath"], T["legalPath"], T["privacyPath"], T["termsPath"], T["altPath"], T["altsPath"] =
 			P["list"], P["app"], P["pack"], P["legal"], P["privacy"], P["terms"], P["alt"], P["alts"]
+		for k, v := range guideText[lang] {
+			T[k] = v
+		}
+		GPl := guidePath[lang]
+		T["hubPath"], T["newsPath"], T["mlPath"], T["badgePath"], T["unPath"] = GPl["hub"], GPl["news"], GPl["maclinux"], GPl["badge"], GPl["uninstall"]
 		tr := opt.I18N[lang]
 		catName := map[string]string{}
 		for _, c := range site.Categories {
@@ -619,6 +636,13 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 			}
 			if a.Ch != "" {
 				sa.Choco = "choco install " + a.Ch + " -y"
+				sa.ChUn = "choco uninstall " + a.Ch + " -y"
+			}
+			if a.W != "" {
+				sa.WgUn = "winget uninstall --id " + a.W + " -e"
+			}
+			if pl, ok := opt.Plat[appKey(a)]; ok {
+				sa.Mac, sa.Lin = brewCmd(pl.Mac), flatpakCmd(pl.Linux)
 			}
 			apps = append(apps, sa)
 			byKey[appKey(a)] = sa
@@ -797,6 +821,9 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 					return 0, err
 				}
 			}
+		}
+		if err := writeGuides(lang, T, apps, byKey, opt.Plat, opt.Hist, name, func(p seoPage) string { return p.Home }, page, render); err != nil {
+			return 0, err
 		}
 	}
 

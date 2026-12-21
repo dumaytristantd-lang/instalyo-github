@@ -166,7 +166,7 @@ function refreshMarks(){
   byId = new Map(APPS.map(a=>[keyOf(a),a]));
   // lien partagé : ?l=id1,id2 coche ces logiciels (prioritaire sur la sélection gardée)
   const shared = (new URLSearchParams(location.search).get("l")||"").split(",").filter(id=>byId.has(id));
-  if (shared.length) { shared.forEach(id=>sel.add(id)); { const u = new URL(location.href); u.searchParams.delete("l"); history.replaceState(null,"",u.pathname+u.search+u.hash); } setTimeout(()=>{ toast(L(`${shared.length} logiciel${shared.length>1?"s":""} coché${shared.length>1?"s":""} grâce au lien partagé`, `${shared.length} app${shared.length>1?"s":""} checked from the shared link`, `${nApps(shared.length)} marcado${shared.length>1?"s":""} gracias al enlace compartido`, `${nApps(shared.length)} über den geteilten Link ausgewählt`));; }, 300); }
+  if (shared.length) { shared.forEach(id=>sel.add(id)); { const u = new URL(location.href); if (u.searchParams.get("go")==="1") setTimeout(()=>{ try { openGet(); } catch(e){} }, 400); u.searchParams.delete("l"); u.searchParams.delete("go"); history.replaceState(null,"",u.pathname+u.search+u.hash); } setTimeout(()=>{ toast(L(`${shared.length} logiciel${shared.length>1?"s":""} coché${shared.length>1?"s":""} grâce au lien partagé`, `${shared.length} app${shared.length>1?"s":""} checked from the shared link`, `${nApps(shared.length)} marcado${shared.length>1?"s":""} gracias al enlace compartido`, `${nApps(shared.length)} über den geteilten Link ausgewählt`));; }, 300); }
   else saved.forEach(id=>byId.has(id)&&sel.add(id));
   loaded = true;
   if (!APPS.length) { $("catalog").innerHTML = `<div class="empty">${L("Le catalogue est vide pour le moment.","The catalog is empty for now.")}</div>`; }
@@ -204,6 +204,7 @@ let toastT;
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"), 2600); }
 $("dShare").addEventListener("click", async ()=>{
   if (!sel.size) return;
+  if (window.instalyoShare) { window.instalyoShare(); return; } // fenêtre de partage (lien, QR code, favori) : extras.js
   try { if (window.INSTALYO_STATIC?.stats) window.goatcounter?.count?.({path:"partage", title:"Lien de sélection partagé", event:true}); } catch(e){}
   window.instalyoTrack?.("share");
   const url = location.origin + location.pathname + "?l=" + [...sel].map(encodeURIComponent).join(",");
@@ -313,7 +314,7 @@ $("proGo").addEventListener("click", ()=>{
   desk.wanted = true;
   if (sel.size) openGet(); else { document.getElementById("logiciels").scrollIntoView({behavior:"smooth"}); toast(L("Cochez vos logiciels, puis cliquez sur « Installer » : les options Pro seront ouvertes.","Check your apps, then click “Install”: the Pro options will be open.","Marca tus programas y haz clic en «Instalar»: las opciones Pro estarán abiertas.","Wählen Sie Ihre Programme und klicken Sie auf „Installieren“: Die Pro-Optionen sind dann geöffnet.")); }
 });
-function openGet(){ if(!sel.size) return; renderGet(); if (desk.wanted) { $("proBox").open = true; if (!desk.on) { $("proOn").checked = true; $("proOn").dispatchEvent(new Event("change")); } desk.wanted = false; } renderDesk(); $("get").classList.add("show"); $("getClose").focus(); }
+function openGet(){ if(!sel.size) return; renderGet(); try { window.instalyoOnGet?.(); } catch(e){} if (desk.wanted) { $("proBox").open = true; if (!desk.on) { $("proOn").checked = true; $("proOn").dispatchEvent(new Event("change")); } desk.wanted = false; } renderDesk(); $("get").classList.add("show"); $("getClose").focus(); }
 function closeGet(){ $("get").classList.remove("show"); }
 $("dGo").addEventListener("click", openGet);
 $("getClose").addEventListener("click", closeGet);
@@ -325,6 +326,9 @@ $("get").addEventListener("click", async e=>{
   catch(err){ const r=document.createRange(); r.selectNodeContents($(b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = L("Sélectionné","Selected"); }
   setTimeout(()=>b.textContent=L("Copier","Copy"), 1600);
 });
+
+// interface pour extras.js (assistant, partage, Mac et Linux)
+window.InstalyoAPI = { sel, byId, refreshMarks, openGet, L, LANG, esc, av, keyOf, toast, chosen, nApps, get apps(){ return APPS; } };
 
 // ---------- génération de l'installateur ----------
 const MARK = "#INSTALYO" + "-PAYLOAD#";
