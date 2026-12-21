@@ -39,3 +39,13 @@ func TestLoadPlatforms(t *testing.T) {
 		t.Fatal("brewCmd")
 	}
 }
+
+func TestRecordHistoryOnce(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Date(2026, 12, 21, 3, 0, 0, 0, time.UTC)
+	recordHistory(dir, map[string]string{"a": "1.0"}, map[string]string{"a": "1.1"}, now)
+	n, _ := recordHistory(dir, map[string]string{"a": "1.0"}, map[string]string{"a": "1.1"}, now.AddDate(0, 0, 1))
+	if n != 0 || len(loadHistory(dir)) != 1 {
+		t.Fatalf("la même mise à jour ne doit être notée qu'une fois (n=%d)", n)
+	}
+}

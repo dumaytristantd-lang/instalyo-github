@@ -525,11 +525,13 @@ func writeGuides(lang string, T map[string]string, apps []*seoApp, byKey map[str
 			Btns: []gBtn{{homeOf(pg) + "#maj", G["newsUpd"]}}}
 		byDate := map[string][]gRow{}
 		var dates []string
+		shown := map[string]bool{}
 		for _, e := range hist {
 			a := byKey[e.Key]
-			if a == nil || len(e.Date) != 10 {
+			if a == nil || len(e.Date) != 10 || shown[e.Key+"\x00"+e.To] {
 				continue
 			}
+			shown[e.Key+"\x00"+e.To] = true
 			if _, ok := byDate[e.Date]; !ok {
 				dates = append(dates, e.Date)
 			}

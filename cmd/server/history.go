@@ -50,9 +50,13 @@ func recordHistory(dir string, before, after map[string]string, now time.Time) (
 	h := loadHistory(dir)
 	day := now.UTC().Format("2006-01-02")
 	added := 0
+	seen := map[string]bool{}
+	for _, e := range h {
+		seen[e.Key+"\x00"+e.To] = true
+	}
 	for k, v := range after {
 		old, ok := before[k]
-		if !ok || old == v || !versionLess(old, v) { // seulement les vraies mises à jour
+		if !ok || old == v || !versionLess(old, v) || seen[k+"\x00"+v] { // seulement les vraies mises à jour, une fois
 			continue
 		}
 		h = append(h, histEntry{Date: day, Key: k, From: old, To: v})
