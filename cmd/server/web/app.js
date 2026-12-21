@@ -38,9 +38,9 @@ if (EN_) {
   { const h = document.getElementById("getT"); if (h && h.firstChild) h.firstChild.textContent = L("Installer ","Install ","Instalar ","Installieren: "); }
   [["allLink","list"],["legalLink","legal"],["privLink","priv"],["termsLink","terms"],["altsLink","alts"]].forEach(([id,k])=>{ const e=document.getElementById(id); if (e) e.setAttribute("href", PATHS[k]); });
   document.querySelectorAll("a[data-alt]").forEach(a=>a.setAttribute("href", PATHS.alt + a.dataset.alt + "/"));
-  const md = document.querySelector('meta[name=description]'); if (md) md.content = {en:"Install all your Windows apps at once: check them, download one installer, and Instalyo installs the latest stable version of each via winget, Chocolatey or the official website.",
-    es:"Instala todos tus programas de Windows de una vez: márcalos, descarga un solo instalador e Instalyo instala la última versión estable de cada uno mediante winget, Chocolatey o el sitio oficial.",
-    de:"Installieren Sie alle Windows-Programme auf einmal: auswählen, ein Installationsprogramm herunterladen, und Instalyo installiert jeweils die neueste stabile Version über winget, Chocolatey oder die offizielle Website."}[LANG];
+  const md = document.querySelector('meta[name=description]'); if (md) md.content = {en:"Install all your Windows apps at once: check them, download one installer, and each one installs in its latest stable version. Free.",
+    es:"Instala todos tus programas de Windows de una vez: márcalos, descarga un solo instalador y cada uno se instala en su última versión estable. Gratis.",
+    de:"Alle Windows-Programme auf einmal installieren: auswählen, ein Installationsprogramm laden, jedes Programm in der neuesten stabilen Version. Kostenlos."}[LANG];
 }
 // changement de langue : la page se recharge en haut (sans ancre ni position de défilement gardée)
 { const sl = document.getElementById("langSel"); if (sl) { sl.value = LANG; sl.addEventListener("change", ()=>{
@@ -124,6 +124,7 @@ function appHtml(a){
   const tags = (a.ms?'<span class="tag">Store</span>':"") + (!a.w&&a.ch?'<span class="tag">Chocolatey</span>':"");
   return `<label class="app${on?" on":""}" data-id="${esc(k)}"><input type="checkbox"${on?" checked":""}><span class="box"></span>${av(a)}<span><b>${esc(a.n)}${tags}</b><span class="d">${esc(a.d)}</span>${a.v?`<span class="v">v${esc(a.v)}</span>`:""}</span></label>`;
 }
+const openCats = new Set();
 function renderCatalog(){
   if (!loaded) return;
   const nq = norm(q.trim());
@@ -133,10 +134,14 @@ function renderCatalog(){
     $("catalog").innerHTML = L(`<div class="empty">Aucun logiciel trouvé pour « ${esc(q)} ». <a href="#demande" id="askAdd">Proposez-le au catalogue</a></div>`, `<div class="empty">No app found for “${esc(q)}”. <a href="#demande" id="askAdd">Suggest it for the catalog</a></div>`, `<div class="empty">Ningún programa encontrado para «${esc(q)}». <a href="#demande" id="askAdd">Propónlo para el catálogo</a></div>`, `<div class="empty">Kein Programm für „${esc(q)}“ gefunden. <a href="#demande" id="askAdd">Für den Katalog vorschlagen</a></div>`);
     return;
   }
+  // téléphone, vue « Tout » sans recherche : 6 logiciels par catégorie (plus ceux cochés), le reste derrière un bouton
+  const compact = !nq && cat==="all" && matchMedia("(max-width:700px)").matches;
   $("catalog").innerHTML = CATS.filter(([k])=>list.some(a=>a.cat===k)).map(([k,v])=>{
     const items = list.filter(a=>a.cat===k);
-    return `<div class="cat"><h3>${esc(v)} <small>${items.length}</small></h3><div class="grid">${items.map(appHtml).join("")}</div></div>`;
-  }).join("") + (UPDATED ? `<p class="sub" style="margin-top:20px;font-size:14px">${L("Versions vérifiées le","Versions checked on")} ${esc(UPDATED)}.</p>` : "");
+    let shown = items, more = 0;
+    if (compact && !openCats.has(k) && items.length > 8) { shown = items.filter((a,i)=>i<6 || sel.has(keyOf(a))); more = items.length - shown.length; }
+    return `<div class="cat"><h3>${esc(v)} <small>${items.length}</small></h3><div class="grid">${shown.map(appHtml).join("")}</div>${more ? `<button class="more" type="button" data-more="${esc(k)}">${L(`Voir les ${more} autres`,`Show ${more} more`,`Ver ${more} más`,`${more} weitere anzeigen`)}</button>` : ""}</div>`;
+  }).join("") + (UPDATED ? `<p class="sub" style="margin-top:20px;font-size:14px">${L("Versions vérifiées le","Versions checked on","Versiones comprobadas el","Versionen geprüft am")} ${esc(UPDATED)}.</p>` : "");
 }
 function renderDock(){
   const n = sel.size;
@@ -157,11 +162,11 @@ function refreshMarks(){
 // ---------- chargement du catalogue ----------
 (function boot(){
   APPS = (DATA.apps||[]).filter(a=>a && a.n && (a.w||a.ch));
-  UPDATED = DATA.updated ? new Date(DATA.updated+"T12:00:00").toLocaleDateString(L("fr-FR","en-US")) : "";
+  UPDATED = DATA.updated ? new Date(DATA.updated+"T12:00:00").toLocaleDateString(L("fr-FR","en-US","es-ES","de-DE")) : "";
   byId = new Map(APPS.map(a=>[keyOf(a),a]));
   // lien partagé : ?l=id1,id2 coche ces logiciels (prioritaire sur la sélection gardée)
   const shared = (new URLSearchParams(location.search).get("l")||"").split(",").filter(id=>byId.has(id));
-  if (shared.length) { shared.forEach(id=>sel.add(id)); history.replaceState(null,"",location.pathname+location.hash); setTimeout(()=>{ toast(L(`${shared.length} logiciel${shared.length>1?"s":""} coché${shared.length>1?"s":""} grâce au lien partagé`, `${shared.length} app${shared.length>1?"s":""} checked from the shared link`, `${nApps(shared.length)} marcado${shared.length>1?"s":""} gracias al enlace compartido`, `${nApps(shared.length)} über den geteilten Link ausgewählt`));; }, 300); }
+  if (shared.length) { shared.forEach(id=>sel.add(id)); { const u = new URL(location.href); u.searchParams.delete("l"); history.replaceState(null,"",u.pathname+u.search+u.hash); } setTimeout(()=>{ toast(L(`${shared.length} logiciel${shared.length>1?"s":""} coché${shared.length>1?"s":""} grâce au lien partagé`, `${shared.length} app${shared.length>1?"s":""} checked from the shared link`, `${nApps(shared.length)} marcado${shared.length>1?"s":""} gracias al enlace compartido`, `${nApps(shared.length)} über den geteilten Link ausgewählt`));; }, 300); }
   else saved.forEach(id=>byId.has(id)&&sel.add(id));
   loaded = true;
   if (!APPS.length) { $("catalog").innerHTML = `<div class="empty">${L("Le catalogue est vide pour le moment.","The catalog is empty for now.")}</div>`; }
@@ -171,6 +176,7 @@ function refreshMarks(){
 })();
 
 // ---------- interactions ----------
+$("catalog").addEventListener("click", e=>{ const b = e.target.closest("[data-more]"); if (!b) return; openCats.add(b.dataset.more); renderCatalog(); refreshMarks(); });
 $("catalog").addEventListener("change", e=>{
   const el = e.target.closest(".app"); if(!el) return;
   e.target.checked ? sel.add(el.dataset.id) : sel.delete(el.dataset.id);

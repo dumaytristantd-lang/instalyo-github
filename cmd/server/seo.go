@@ -136,6 +136,7 @@ type seoPage struct {
 // Textes des pages, par langue.
 var seoText = map[string]map[string]string{
 	"fr": {
+		"legalDesc": "Mentions légales de %s : éditeur du site, hébergement, propriété intellectuelle et signalement d'un contenu.", "privacyDesc": "Politique de confidentialité de %s : données traitées, cookies, durées de conservation et vos droits (RGPD).", "termsDesc": "Conditions d'utilisation de %s : le service, les licences des logiciels installés, garanties et droit applicable.",
 		"packH1": "Pack %s : %d logiciels à installer d'un coup", "packBtn": "Installer le pack %s",
 		"allApps": "Tous les logiciels", "cookies": "Gérer les cookies", "choose": "Choisir mes logiciels", "home": "Accueil", "apps": "Logiciels",
 		"appH": "Installer %s sur Windows", "appBtn": "Installer %s avec %s", "howH": "Comment installer %s",
@@ -152,7 +153,7 @@ var seoText = map[string]map[string]string{
 		"foot":  "installez vos logiciels Windows en une fois, en dernière version stable, depuis les sources officielles. Les marques citées appartiennent à leurs propriétaires respectifs.",
 		"legal": "Mentions légales", "privacy": "Confidentialité", "terms": "Conditions d'utilisation",
 		"appTitle": "Installer %s sur Windows (dernière version) – %s", "appDesc": "Installez %s sur Windows 10 et 11 en dernière version stable, depuis la source officielle. %s.",
-		"packTitle": "Pack %s : %d logiciels Windows à installer d'un coup – %s",
+		"packTitle": "Pack %s : %d logiciels à installer d'un coup – %s",
 		"listTitle": "Les %d logiciels Windows à installer en une fois – %s", "listDesc": "Tout le catalogue : navigateurs, messagerie, musique, bureautique, développement, jeux… Chaque logiciel s'installe en dernière version stable.",
 		"alts": "Alternatives", "altTitle": "Alternatives gratuites à %s pour Windows – %s", "altH": "Alternatives gratuites à %s",
 		"altBtn": "Installer ces %d logiciels en une fois", "altIn": "Les alternatives gratuites", "altOther": "Autres alternatives gratuites",
@@ -162,6 +163,7 @@ var seoText = map[string]map[string]string{
 		"don":      "Soutenir Instalyo", "legalEN": "",
 	},
 	"en": {
+		"legalDesc": "Legal notice for %s: publisher, hosting, intellectual property and how to report content.", "privacyDesc": "Privacy policy for %s: data processed, cookies, retention periods and your rights (GDPR).", "termsDesc": "Terms of use for %s: the service, licenses of the installed apps, warranty and governing law.",
 		"packH1": "%s pack: %d apps to install in one go", "packBtn": "Install the %s pack",
 		"allApps": "All apps", "cookies": "Cookie settings", "choose": "Choose my apps", "home": "Home", "apps": "Apps",
 		"appH": "Install %s on Windows", "appBtn": "Install %s with %s", "howH": "How to install %s",
@@ -188,6 +190,7 @@ var seoText = map[string]map[string]string{
 		"don":      "Support Instalyo", "legalEN": "",
 	},
 	"es": {
+		"legalDesc": "", "privacyDesc": "", "termsDesc": "",
 		"packH1": "Pack %s: %d programas para instalar de una vez", "packBtn": "Instalar el pack %s",
 		"allApps": "Todos los programas", "cookies": "Configurar cookies", "choose": "Elegir mis programas", "home": "Inicio", "apps": "Programas",
 		"appH": "Instalar %s en Windows", "appBtn": "Instalar %s con %s", "howH": "Cómo instalar %s",
@@ -204,7 +207,7 @@ var seoText = map[string]map[string]string{
 		"foot":  "instala tus programas de Windows de una vez, en su última versión estable, desde las fuentes oficiales. Las marcas citadas pertenecen a sus respectivos propietarios.",
 		"legal": "Aviso legal (en inglés)", "privacy": "Privacidad (en inglés)", "terms": "Condiciones de uso (en inglés)",
 		"appTitle": "Instalar %s en Windows (última versión) – %s", "appDesc": "Instala %s en Windows 10 y 11 en su última versión estable, desde la fuente oficial. %s.",
-		"packTitle": "Pack %s: %d programas de Windows para instalar de una vez – %s",
+		"packTitle": "Pack %s: %d programas de Windows de una vez – %s",
 		"listTitle": "Los %d programas de Windows para instalar de una vez – %s", "listDesc": "Todo el catálogo: navegadores, mensajería, música, ofimática, desarrollo, juegos… Cada programa se instala en su última versión estable.",
 		"alts": "Alternativas", "altTitle": "Alternativas gratuitas a %s para Windows – %s", "altH": "Alternativas gratuitas a %s",
 		"altBtn": "Instalar estos %d programas de una vez", "altIn": "Las alternativas gratuitas", "altOther": "Otras alternativas gratuitas",
@@ -214,6 +217,7 @@ var seoText = map[string]map[string]string{
 		"don":      "Apoyar Instalyo", "legalEN": "1",
 	},
 	"de": {
+		"legalDesc": "", "privacyDesc": "", "termsDesc": "",
 		"packH1": "Paket %s: %d Programme auf einmal installieren", "packBtn": "Paket %s installieren",
 		"allApps": "Alle Programme", "cookies": "Cookie-Einstellungen", "choose": "Meine Programme wählen", "home": "Startseite", "apps": "Programme",
 		"appH": "%s unter Windows installieren", "appBtn": "%s mit %s installieren", "howH": "So installieren Sie %s",
@@ -230,7 +234,7 @@ var seoText = map[string]map[string]string{
 		"foot":  "Windows-Programme auf einmal installieren, in der neuesten stabilen Version, aus offiziellen Quellen. Die genannten Marken gehören ihren jeweiligen Inhabern.",
 		"legal": "Impressum (auf Englisch)", "privacy": "Datenschutz (auf Englisch)", "terms": "Nutzungsbedingungen (auf Englisch)",
 		"appTitle": "%s unter Windows installieren (neueste Version) – %s", "appDesc": "Installieren Sie %s unter Windows 10 und 11 in der neuesten stabilen Version, von der offiziellen Quelle. %s.",
-		"packTitle": "Paket %s: %d Windows-Programme auf einmal installieren – %s",
+		"packTitle": "Paket %s: %d Windows-Programme auf einmal – %s",
 		"listTitle": "%d Windows-Programme auf einmal installieren – %s", "listDesc": "Der gesamte Katalog: Browser, Messenger, Musik, Büro, Entwicklung, Spiele… Jedes Programm wird in der neuesten stabilen Version installiert.",
 		"alts": "Alternativen", "altTitle": "Kostenlose Alternativen zu %s für Windows – %s", "altH": "Kostenlose Alternativen zu %s",
 		"altBtn": "Diese %d Programme auf einmal installieren", "altIn": "Die kostenlosen Alternativen", "altOther": "Weitere kostenlose Alternativen",
@@ -256,7 +260,7 @@ header{border-bottom:1px solid var(--line)}header .w{display:flex;align-items:ce
 .brand{font:700 20px "Space Grotesk",Inter,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}.brand i:after{content:"";width:12px;height:12px;border-radius:3px;background:var(--a)}
 header nav{margin-left:auto;display:flex;gap:6px}header nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500}
-header nav a.cta{background:var(--ink);color:var(--bg)}header nav a.lg{font-size:13px;padding:8px 6px;color:var(--soft)}@media(max-width:640px){header nav .hide-s,header nav a.lg{display:none}}
+header nav a.cta{background:var(--ink);color:var(--bg);white-space:nowrap}header nav a.lg{font-size:13px;padding:8px 6px;color:var(--soft)}@media(max-width:640px){header nav .hide-s,header nav a.lg{display:none}header nav a:not(.cta){display:none}header .w{height:58px}header nav a.cta{padding:9px 12px;font-size:14px}}
 main{padding:36px 0 64px}.crumb{font-size:14px;color:var(--soft);margin-bottom:18px}.crumb a{color:var(--soft)}
 h1{font:700 clamp(30px,4.4vw,46px)/1.08 "Space Grotesk",Inter,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
 h2{font:700 24px/1.2 "Space Grotesk",Inter,sans-serif;margin:40px 0 14px}
@@ -712,7 +716,10 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		}
 		for _, a := range apps {
 			title := fmt.Sprintf(T["appTitle"], a.N, name)
-			desc := fmt.Sprintf(T["appDesc"], a.N, a.D)
+			if len([]rune(title)) > 65 { // titre court pour Google : sans « (dernière version) »
+				title = fmt.Sprintf(T["appH"], a.N) + " – " + name
+			}
+			desc := clipText(fmt.Sprintf(T["appDesc"], a.N, a.D), 158)
 			p := page(title, desc, same("app", a.Slug+"/"))
 			a.InstallURL = installURL(p.Home, []string{a.Key})
 			p.App = a
@@ -723,7 +730,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		for _, sp := range packs {
 			title := fmt.Sprintf(T["packTitle"], sp.Name, len(sp.Items), name)
 			id := sp.ID
-			p := page(title, sp.Desc+" "+T["packLead"], func(l string) string { return seoPath[l]["pack"] + packSlug[l][id] + "/" })
+			p := page(title, clipText(sp.Desc+" "+T["packLead"], 158), func(l string) string { return seoPath[l]["pack"] + packSlug[l][id] + "/" })
 			p.Pack = sp
 			sp.InstallURL = installURL(p.Home, strings.Split(sp.Keys, ","))
 			for _, o := range packs {
@@ -755,7 +762,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 		// alternatives gratuites aux logiciels payants
 		for _, sa := range altList {
 			title := fmt.Sprintf(T["altTitle"], sa.Name, name)
-			p := page(title, sa.Lead, same("alt", sa.Slug+"/"))
+			p := page(title, clipText(sa.Lead+" "+fmt.Sprintf(T["altBtn"], len(sa.Items))+".", 158), same("alt", sa.Slug+"/"))
 			sa.InstallURL = installURL(p.Home, sa.keys)
 			p.Alt = sa
 			for _, o := range altList {
@@ -786,7 +793,7 @@ func writeSEO(s *Server, dir, base string, opt seoOpts) (int, error) {
 			}
 			for _, k := range []string{"legal", "privacy", "terms"} {
 				t := T[k] + " – " + name
-				if err := render(k, P[k], page(t, t, legalOnly(k))); err != nil {
+				if err := render(k, P[k], page(t, fmt.Sprintf(T[k+"Desc"], name), legalOnly(k))); err != nil {
 					return 0, err
 				}
 			}
@@ -840,4 +847,17 @@ func itoa(n int) string {
 		b = append([]byte{'-'}, b...)
 	}
 	return string(b)
+}
+
+// clipText coupe un texte à n caractères au plus, sur un mot, avec « … ».
+func clipText(t string, n int) string {
+	r := []rune(t)
+	if len(r) <= n {
+		return t
+	}
+	cut := string(r[:n-1])
+	if i := strings.LastIndex(cut, " "); i > n/2 {
+		cut = cut[:i]
+	}
+	return strings.TrimRight(cut, " ,;:.–-") + "…"
 }

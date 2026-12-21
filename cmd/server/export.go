@@ -178,10 +178,11 @@ func exportStatic(s *Server, dir, form, cname string) error {
 		}
 	}
 	// sous le formulaire : lien vers la politique de confidentialité
+	// (une ligne à part de la liste de conseils, après celle de l'e-mail)
 	if i := strings.Index(page, `<p data-i18n="w3"`); i >= 0 {
-		if j := strings.Index(page[i:], "</p>"); j >= 0 {
-			k := i + j + len("</p>")
-			page = page[:k] + `<p data-i18n="w4" style="margin:4px 0 0"><a href="confidentialite/">Politique de confidentialité</a></p>` + page[k:]
+		if j := strings.Index(page[i:], "</div>"); j >= 0 {
+			k := i + j + len("</div>")
+			page = page[:k] + `<div><b></b><p data-i18n="w4" style="margin:0"><a href="confidentialite/">Politique de confidentialité</a></p></div>` + page[k:]
 		}
 	}
 	if err := write("index.html", []byte(page)); err != nil {
